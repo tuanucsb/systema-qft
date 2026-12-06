@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Stops 13–24 of the 24-Stop Graduate QFT & Standard Model Journey (Acts V–VII)."""
+"""Stops 13–24 of the 24-Stop Graduate QFT & Standard Model Journey (Acts V–VII, Variant A 6-Beat Student Spine)."""
 
 STOPS_PART2 = [
     {
@@ -10,16 +10,46 @@ STOPS_PART2 = [
         "plate_id": "p04",
         "lab_id": "feynman",
         "title": "Tree-Level QED Masterclass: e⁺e⁻ → μ⁺μ⁻, Helicity & R-Ratio",
-        "plain_hook": "Every QED collider calculation boils down to one glorious assembly line: draw the tree diagram, write spinor chains following fermion arrows backward, average over initial spins (¼), sum over final spins via Casimir’s trace trick, contract Lorentz indices, and integrate (1 + cos²θ)! Even better: in the relativistic limit E ≫ m, the 1 + cos²θ angular distribution comes straight from spin-1 angular momentum conservation along the beam axis!",
-        "book_merge": "Merged Peskin & Schroeder §5.1 (iconic step-by-step calculation of e⁺e⁻ → μ⁺μ⁻ and hadronic R-ratio) with Schwartz Ch. 13 (chiral helicity-amplitude shortcut that bypasses 4×4 traces!).",
+        "digest": [
+            "Turns the complete QED Feynman rules into a repeatable 4-step collider assembly line, deriving the iconic (1 + cos²θ) spin-1 angular curve and the quark-color-counting R-ratio.",
+            "Merges Peskin & Schroeder §5.1 (trace calculation of e⁺e⁻ → μ⁺μ⁻ and R_had) with Schwartz Ch. 13 (chiral helicity amplitudes that bypass 4×4 traces).",
+        ],
+        "prereqs": [{"stop": "stop-09", "label": "Stop 09 · Cross Sections dσ/dΩ"}, {"stop": "stop-11", "label": "Stop 11 · Casimir Spin Traces"}, {"stop": "stop-12", "label": "Stop 12 · Photon Propagator"}],
+        "history": {
+            "era": "1974–1979 · SLAC SPEAR & DESY PETRA",
+            "headline": "Measuring σ(e⁺e⁻ → hadrons) / σ(e⁺e⁻ → μ⁺μ⁻) counted 3 quark colors and sparked the November Revolution",
+            "story": "In November 1974 at SLAC (Burton Richter) and Brookhaven (Samuel Ting), e⁺e⁻ collisions revealed a towering resonance—the J/ψ charm-anticharm bound state—above which the hadronic R-ratio jumped and settled near 11/3 ≈ 3.67 instead of 11/9 ≈ 1.22. That factor of 3 gave direct collider proof that every quark flavor comes in N_c = 3 colors!",
+        },
+        "subtopics": [
+            {
+                "num": "13.1",
+                "title": "The 4-step QED trace pipeline: average ¼, trace γ-rings, contract, integrate",
+                "body": r"For unpolarized \(e^-e^+ \to \mu^-\mu^+\), write \(i\mathcal{M}\) following each fermion arrow backward, average over \(2\times 2 = 4\) incoming spin pairs (\(\frac{1}{4}\)), use Casimir's trace trick to turn the electron and muon lines into two decoupled 4×4 traces, and contract with \(4(\eta^{\alpha\mu}\eta^{\beta\nu} - \eta^{\alpha\beta}\eta^{\mu\nu} + \eta^{\alpha\nu}\eta^{\mu\beta})\).",
+                "hist_note": "Before Feynman & Casimir, computing Compton or Bhabha scattering took weeks of explicit 4×4 matrix multiplication.",
+            },
+            {
+                "num": "13.2",
+                "title": "Why (1 + cos²θ) is the fingerprint of a spin-1 mediator",
+                "body": r"At \(E \gg m_e\), the vector vertex \(\bar{\psi}\gamma^\mu\psi\) preserves chirality, forcing \(e^-_L\) to annihilate only \(e^+_R\) into total spin \(J_z = \pm 1\) along the beam! Rotating a \(J=1, J_z=\pm 1\) state by angle \(\theta\) into final muons of \(J_{z'} = \pm 1\) gives Wigner d-matrix amplitudes \(\frac{1}{2}(1 \pm \cos\theta)\), whose squares sum directly to \(1 + \cos^2\theta\)!",
+                "hist_note": "If the photon had spin 0, dσ/dΩ would be flat (isotropic); if muons were spin-0 pions, dσ/dΩ would be sin²θ!",
+            },
+            {
+                "num": "13.3",
+                "title": "The hadronic R-ratio counts quark colors N_c = 3 directly from total rates",
+                "body": r"At short distances \(\sqrt{s} \gg \Lambda_{\text{QCD}}\), an s-channel virtual photon produces a quark pair \(q\bar{q}\) by the exact same tree diagram as \(\mu^+\mu^-\), rescaled only by fractional charge \(Q_q^2\) and summed over \(N_c = 3\) colors: \(R = N_c \sum_{2m_q < \sqrt{s}} Q_q^2\).",
+                "hist_note": "Every time collider energy √s crosses 2m_c or 2m_b, R steps upward by 3 × (2/3)² = 4/3 or 3 × (−1/3)² = 1/3.",
+            },
+        ],
         "eq_title": "Unpolarized QED Annihilation Amplitude & Total Cross Section",
         "eq_west": r"\frac{1}{4}\sum_{\text{spins}}|\mathcal{M}|^2 = 2e^4\,\frac{t^2 + u^2}{s^2} = e^4(1 + \cos^2\theta), \qquad \sigma(e^+e^-\to\mu^+\mu^-) = \frac{4\pi\alpha^2}{3s}",
         "eq_east": r"\frac{1}{4}\sum_{\text{spins}}|\mathcal{M}|^2 = 2e^4\,\frac{t^2 + u^2}{s^2} = e^4(1 + \cos^2\theta), \qquad \sigma(e^+e^-\to\mu^+\mu^-) = \frac{4\pi\alpha^2}{3s}",
         "eq_plain_read": "An electron and positron annihilate into a virtual s-channel spin-1 photon of invariant mass √s, producing muon pairs with a (1 + cos²θ) angular curve and a 1/s dimensional cross section.",
-        "eq_terms": [
-            (r"\alpha \equiv \frac{e^2}{4\pi} \approx \frac{1}{137.036}", "[E]^0", "Dimensionless fine-structure constant governing the strength of each QED photon emission/absorption."),
-            (r"1 + \cos^2\theta", "Spin-1 signature", "At θ = π/2, dσ/dΩ ≠ 0; if the mediator were spin-0, dσ/dΩ would be flat! If external particles were scalars (e⁺e⁻→π⁺π⁻), sin²θ!"),
-            (r"R \equiv \frac{\sigma(e^+e^-\to\text{hadrons})}{\sigma(e^+e^-\to\mu^+\mu^-)} = N_c \sum_q Q_q^2", "Color counter", "Replacing μ⁺μ⁻ by quark pairs q̄q multiplies σ by N_c = 3 colors × Q_q²—direct experimental proof of 3 quark colors!"),
+        "symbol_rows": [
+            {"sym_id": "sym-inv-amp", "west": r"\frac{1}{4}\sum_{\text{spins}}|\mathcal{M}|^2", "east": r"\frac{1}{4}\sum_{\text{spins}}|\mathcal{M}|^2", "plain": "Spin-averaged (¼ for 2×2 incoming spins) and final-spin-summed squared QED amplitude."},
+            {"sym_id": "sym-qed-e-alpha", "plain": "Electric vertex coupling e and fine-structure constant α = e²/(4π) ≈ 1/137.036."},
+            {"sym_id": "sym-mandelstam", "plain": "s = E_cm², t = −½s(1 − cosθ), u = −½s(1 + cosθ) in the ultra-relativistic limit."},
+            {"sym_id": "sym-theta-cm", "plain": "CM polar angle θ between incoming electron e⁻ and outgoing muon μ⁻."},
+            {"sym_id": "sym-dsigma", "west": r"\sigma(e^+e^-\to\mu^+\mu^-)", "east": r"\sigma(e^+e^-\to\mu^+\mu^-)", "plain": "Total integrated cross section (= 86.8 nb / s[GeV²]), scaling as 1/s by dimensional analysis!"},
         ],
         "grad_derivation": [
             r"1. Read off \(i\mathcal{M} = \bar{v}^{s'}(p_2)(-ie\gamma^\mu)u^s(p_1)\,\frac{-i\eta_{\mu\nu}}{s}\,\bar{u}^{r}(k_1)(-ie\gamma^\nu)v^{r'}(k_2)\) where \(s = (p_1+p_2)^2 = 4E^2\).",
@@ -43,6 +73,11 @@ STOPS_PART2 = [
             "hint": "Use Q_u = Q_c = +2/3 and Q_d = Q_s = Q_b = −1/3.",
             "solution": r"Sum squared charges of the 5 active flavors \((u,d,s,c,b)\): \(\sum Q_q^2 = \left(\frac{2}{3}\right)^2 + \left(-\frac{1}{3}\right)^2 + \left(-\frac{1}{3}\right)^2 + \left(\frac{2}{3}\right)^2 + \left(-\frac{1}{3}\right)^2 = \frac{4+1+1+4+1}{9} = \frac{11}{9}\). Without color (\(N_c=1\)), \(R = \frac{11}{9} \approx 1.22\). With \(N_c = 3\) colors, \(R = 3 \times \frac{11}{9} = \frac{11}{3} \approx 3.67\) (plus a tiny \(1 + \alpha_s/\pi\) QCD correction ≈ 3.81), matching PETRA/PEP data dead-on!",
         },
+        "readings": [
+            {"badge": "Free PDF · Tong Ch.6", "title": "David Tong QFT Ch. 6.4–6.5: QED Scattering Processes (Compton, Bhabha, Annihilation)", "why": "Complete worked QED tree amplitudes and trace identities.", "url": "https://www.damtp.cam.ac.uk/user/tong/qft/six.pdf"},
+            {"badge": "Free PDF · Srednicki Ch.58–60", "title": "Mark Srednicki QFT Draft (Ch. 58–60: Spinor Electrodynamics & Scattering)", "why": "Shows both trace and 2-spinor helicity routes for tree-level QED.", "url": "https://web.physics.ucsb.edu/~mark/ms-qft-DRAFT.pdf"},
+            {"badge": "PDG", "title": "PDG Plots of Cross-Section Ratio R(√s) in e⁺e⁻ Collisions", "why": "World experimental R-ratio curve across ρ, ω, φ, J/ψ, Υ, and Z⁰ peaks.", "url": "https://pdg.lbl.gov/"},
+        ],
     },
     {
         "id": "stop-14",
@@ -50,18 +85,50 @@ STOPS_PART2 = [
         "act": "act6",
         "crisis_flag": True,
         "plate_id": "p06",
-        "lab_id": "units",
+        "lab_id": "poles",
         "title": "1-Loop Anatomy: Feynman Parameters, Wick Rotation & DimReg (d = 4 − ε)",
-        "plain_hook": "At 1-loop, internal momentum k^μ isn’t fixed by 4-momentum conservation—you must integrate ∫ d⁴k/(2π)⁴! Two obstacles hit immediately: Minkowski denominators k_0² − |k⃗|² have hyperbolic poles, and integrals diverge as |k| → ∞. Three surgical tools—Feynman parameters, Wick rotation k⁰ = i k_E⁰, and ’t Hooft–Veltman Dimensional Regularization d = 4 − ε—turn EVERY 1-loop diagram into an elementary Euler Gamma function while preserving gauge & Lorentz symmetry!",
-        "book_merge": "Merged Srednicki Ch. 14 (cleanest step-by-step derivation of the d-dimensional master loop integral) with Schwartz Ch. 16 & Appendix B and Peskin §7.5.",
+        "digest": [
+            "Equips you with the 3-step surgical toolkit that evaluates ANY divergent 1-loop integral without breaking Lorentz or non-Abelian gauge symmetry.",
+            "Merges Srednicki Ch. 14 (d-dimensional master loop integral) with Schwartz Ch. 16 & Appendix B and Peskin §7.5.",
+        ],
+        "prereqs": [{"stop": "stop-05", "label": "Stop 05 · +iε Contour Poles"}, {"stop": "stop-12", "label": "Stop 12 · Gauge Invariance"}],
+        "history": {
+            "era": "1971–1972 · UTRECHT & LA PLATA",
+            "headline": "A hard momentum cutoff |k| < Λ broke gauge invariance—so 't Hooft and Veltman made dimension 3.999!",
+            "story": "In the 1930s, Robert Oppenheimer and Julius Waller found that 1-loop electron self-energy integrals diverge, nearly causing Dirac and Heisenberg to abandon QFT. Worse, slicing momenta at |k| < Λ breaks gauge shifts k → k + q! In 1972, Gerard 't Hooft and Martinus Veltman (and independently Bollini & Giambiagi) analytically continued spacetime to d = 4 − ε dimensions, preserving gauge symmetry at every step and winning the 1999 Nobel Prize.",
+        },
+        "subtopics": [
+            {
+                "num": "14.1",
+                "title": "Step 1: Feynman parameters merge multiple propagators into one sphere",
+                "body": r"A 1-loop integral has products like \(1/[A B]\) with different shifted momenta \(k\) and \(k+p\). Using \(\frac{1}{AB} = \int_0^1 dx\,[xA + (1-x)B]^{-2}\) and shifting \(\ell = k + xp\) completes the square into a single denominator \((\ell^2 - \Delta + i\epsilon)^2\) depending only on \(\ell^2\)!",
+                "hist_note": "Julian Schwinger's proper-time trick 1/A = ∫_0^∞ ds e^{−sA} is the parent identity behind Feynman parameters.",
+            },
+            {
+                "num": "14.2",
+                "title": "Step 2: Wick rotation turns hyperbolic Minkowski space into 4D Euclidean spheres",
+                "body": r"Because the \(+i\epsilon\) prescription places poles in the 2nd and 4th quadrants of the complex \(\ell^0\) plane, rotating the real \(\ell^0\) contour \(90^\circ\) counterclockwise through the empty 1st and 3rd quadrants (\(\ell^0 = i\ell_E^0\)) crosses zero poles! Minkowski \(\ell^2 = (\ell^0)^2 - \vec{\ell}^2\) becomes negative-definite \(-\ell_E^2\).",
+                "hist_note": "Every 4D loop picks up a factor of +i from dℓ^0 = i dℓ_E^0 and 1/(16π²) ≈ 0.00633 from 4D solid angles!",
+            },
+            {
+                "num": "14.3",
+                "title": "Step 3: Dimensional Regularization d = 4 − ε isolates UV poles as 2/ε",
+                "body": r"In \(d = 4 - \epsilon\) Euclidean dimensions, radial integrals converge for \(\epsilon > 0\) and evaluate to Euler's Gamma function \(\Gamma(\epsilon/2) = \frac{2}{\epsilon} - \gamma_E + \mathcal{O}(\epsilon)\). Introducing \(\mu^{4-d}\) keeps couplings dimensionless and births the physical logarithm \(\ln(\mu^2/\Delta)\).",
+                "hist_note": "Watch out in spinor algebra: η_μ^μ = d = 4 − ε in DimReg, so γ_μ γ^ν γ^μ = −(2 − ε)γ^ν contributes finite pieces when hitting 2/ε!",
+            },
+        ],
         "eq_title": "Wick-Rotated Dimensional Regularization Master Formula",
         "eq_west": r"\mu^{4-d}\!\int \frac{d^dk}{(2\pi)^d}\frac{1}{(k^2 - \Delta + i\epsilon)^2} = \frac{i}{(4\pi)^{d/2}}\,\Gamma\!\left(2-\tfrac{d}{2}\right)\left(\frac{\mu^2}{\Delta}\right)^{\!\epsilon/2} = \frac{i}{16\pi^2}\!\left(\frac{2}{\epsilon} - \gamma_E + \ln\frac{4\pi\mu^2}{\Delta} + \mathcal{O}(\epsilon)\right)",
         "eq_east": r"\mu^{4-d}\!\int \frac{d^dk}{(2\pi)^d}\frac{1}{(k^2 + \Delta - i\epsilon)^2} = \frac{i}{(4\pi)^{d/2}}\,\Gamma\!\left(2-\tfrac{d}{2}\right)\left(\frac{\mu^2}{\Delta}\right)^{\!\epsilon/2} = \frac{i}{16\pi^2}\!\left(\frac{2}{\epsilon} - \gamma_E + \ln\frac{4\pi\mu^2}{\Delta} + \mathcal{O}(\epsilon)\right)",
         "eq_plain_read": "Rotating time into Euclidean 4-space and analytically continuing d = 4 − ε isolates every logarithmic UV infinity into a clean 2/ε pole alongside a finite ln(μ²/Δ) physical logarithm!",
-        "eq_terms": [
-            (r"\frac{1}{AB} = \int_0^1 dx\,\frac{1}{[xA + (1-x)B]^2}", "Feynman trick", "Merges multiple propagator denominators into one spherically symmetric shifted denominator (ℓ² − Δ)^n!"),
-            (r"k^0 = i k_E^0", "Wick rotation", "The +iε pole locations let us rotate the real k⁰ contour 90° counterclockwise without crossing ANY poles, turning k² = −k_E²!"),
-            (r"\mu^\epsilon", "DimReg scale", "Keeps coupling g dimensionless in d = 4 − ε dimensions ([L] = E^d → g_0 = μ^{ε/2} g), birthing the RG sliding scale μ!"),
+        "symbol_rows": [
+            {"sym_id": "sym-rg-mu", "west": r"\mu^{4-d},\; \mu", "east": r"\mu^{4-d},\; \mu", "plain": "Arbitrary DimReg mass scale keeping 4D coupling units intact in d = 4 − ε dimensions."},
+            {"sym_id": "sym-ddk-measure", "plain": "Unconstrained d-dimensional virtual loop momentum integral."},
+            {"sym_id": "sym-delta-dimreg", "plain": "Feynman-parameterized effective squared mass (e.g. m² − x(1−x)p² in West Coast)."},
+            {"sym_id": "sym-ieps", "plain": "Causal pole shift keeping 1st and 3rd quadrants pole-free during 90° Wick rotation."},
+            {"sym_id": "sym-dimreg-eps", "plain": "Spacetime regulator ε = 4 − d → 0⁺ (distinct from the pole-router iε!)."},
+            {"sym_id": "sym-loop-16pi2", "plain": "Universal 4D 1-loop factor from Wick +i and 4D angular integration."},
+            {"sym_id": "sym-gamma-euler", "plain": "Euler Gamma function and Mascheroni constant γ_E ≈ 0.5772 inside the MS-bar pole bundle."},
         ],
         "grad_derivation": [
             r"1. Combine denominators via Feynman parameters \(\frac{1}{A_1\cdots A_n} = (n-1)!\int_0^1 dx_1\cdots dx_n\,\frac{\delta(\sum x_i - 1)}{(\sum x_i A_i)^n}\) and shift loop momentum \(\ell = k + x p\) to complete the square into \((\ell^2 - \Delta + i\epsilon)^n\).",
@@ -85,6 +152,11 @@ STOPS_PART2 = [
             "hint": "Write x(k+p)² + (1−x)k² = k² + 2x k·p + x p² and complete the square in k.",
             "solution": r"Using \(\frac{1}{AB} = \int_0^1 dx\,\frac{1}{[xA + (1-x)B]^2}\) with \(A = (k+p)^2\) and \(B = k^2\): \(x(k+p)^2 + (1-x)k^2 = k^2 + 2x\,k\cdot p + x p^2 = (k + xp)^2 - x^2 p^2 + x p^2 = \ell^2 + x(1-x)p^2\). Matching \(\ell^2 - \Delta\) gives \(\Delta = -x(1-x)p^2\)! Notice that when \(p^2 = s > 0\) (timelike s-channel), \(\Delta < 0\), so \(\ln(\Delta - i\epsilon)\) acquires an imaginary part \(-i\pi\)—reproducing the Optical Theorem!",
         },
+        "readings": [
+            {"badge": "Free PDF · Srednicki Ch.14", "title": "Mark Srednicki QFT Draft (Ch. 14: Loop Corrections to the Propagator)", "why": "Step-by-step evaluation of the d-dimensional master integral with zero hand-waving.", "url": "https://web.physics.ucsb.edu/~mark/ms-qft-DRAFT.pdf"},
+            {"badge": "Nobel", "title": "Gerard 't Hooft's 1999 Nobel Lecture: A Confrontation with Infinity", "why": "First-hand account of inventing Dimensional Regularization for gauge theories.", "url": "https://www.nobelprize.org/prizes/physics/1999/thooft/lecture/"},
+            {"badge": "arXiv", "title": "George Leibbrandt: Introduction to the Technique of Dimensional Regularization", "why": "Classic reference table of d-dimensional tensor and scalar loop integrals.", "url": "https://en.wikipedia.org/wiki/Dimensional_regularization"},
+        ],
     },
     {
         "id": "stop-15",
@@ -94,16 +166,47 @@ STOPS_PART2 = [
         "plate_id": "p06",
         "lab_id": "rg",
         "title": "Renormalized Perturbation Theory, Counterterms & On-Shell vs MS-bar",
-        "plain_hook": "Why did bare parameters m_0, λ_0 give infinities? Because m_0 and λ_0 in the Lagrangian are NOT what a physicist measures in the lab—loops dress every mass and vertex! Splitting bare fields φ_0 = √Z φ into physical fields plus counterterms δ_Z, δ_m, δ_λ cancels every 1/ε pole order-by-order and leaves unambiguous, finite predictions once fixed at a reference measurement!",
-        "book_merge": "Merged Srednicki Ch. 9 & 14 (introducing counterterms right from day one so bare infinities never shock the reader) with Schwartz Ch. 18 (crystal-clear comparison of On-Shell physical scheme vs MS-bar).",
+        "digest": [
+            "Eliminates every 2/ε UV infinity systematically by rewriting unobservable bare Lagrangian parameters (m_0, λ_0) in terms of measurable lab quantities plus counterterm vertices.",
+            "Merges Srednicki Ch. 9 & 14 (counterterms from the start) with Schwartz Ch. 18 (On-Shell physical scheme vs. MS-bar fast RG scheme).",
+        ],
+        "prereqs": [{"stop": "stop-08", "label": "Stop 08 · LSZ Pole Residue Z"}, {"stop": "stop-14", "label": "Stop 14 · DimReg 2/ε Poles"}],
+        "history": {
+            "era": "1947–1978 · SHELTER ISLAND, TOKYO & FERMILAB",
+            "headline": "Hans Bethe's 75-mile train ride after Shelter Island proved renormalization predicts real numbers",
+            "story": "At the June 1947 Shelter Island conference, Willis Lamb reported a tiny 1057 MHz split in hydrogen's 2S and 2P levels. On the train back to Schenectady, Hans Bethe realized the infinite electron mass shift occurs for a FREE electron too—subtracting the free bare self-energy from the bound electron's self-energy gave 1040 MHz! Bardeen, Buras, Duke, and Muta later introduced MS-bar (1978) for clean multi-loop QCD.",
+        },
+        "subtopics": [
+            {
+                "num": "15.1",
+                "title": "Bare parameters m_0, λ_0 are unobservable bookkeeping—lab measurements are dressed",
+                "body": r"An electron or scalar never travels naked without its quantum cloud of virtual loops. Therefore the bare numbers \(\phi_0, m_0, \lambda_0\) in \(\mathcal{L}_0\) are NOT what any experiment measures! Rescaling \(\phi_0 = \sqrt{Z_\phi}\phi\) splits \(\mathcal{L}_0 = \mathcal{L}_{\text{ren}} + \mathcal{L}_{\text{ct}}\) into finite physical pieces plus counterterms \(\delta_Z, \delta_m, \delta_\lambda\).",
+                "hist_note": "Adding L_ct does NOT modify the theory—L_ren + L_ct is algebraically identical to the original bare Lagrangian L_0!",
+            },
+            {
+                "num": "15.2",
+                "title": "Resumming 1PI self-energy blobs shifts the propagator pole cleanly",
+                "body": r"Define \(-i\Pi(p^2)\) as the sum of all 1-Particle-Irreducible (1PI) 2-point loop diagrams plus the counterterm cross \(i(p^2\delta_Z - \delta_m)\). Summing chains of 1PI blobs forms a geometric series \(G^{(2)}(p) = i/[p^2 - m^2 - \Pi(p^2) + i\epsilon]\) without double-counting reducible diagrams!",
+                "hist_note": "Freeman Dyson introduced this geometric self-energy resummation (Dyson's equation) in 1949.",
+            },
+            {
+                "num": "15.3",
+                "title": "On-Shell vs. MS-bar: physical pole convenience vs. effortless RG running",
+                "body": r"All renormalization schemes absorb the exact same \(2/\epsilon\) UV pole; they differ only in finite constants! **On-Shell** sets \(\Pi(m_{\text{phys}}^2)=0\) and \(\Pi'(m_{\text{phys}}^2)=0\) so LSZ has \(Z=1\) directly, whereas **MS-bar** (\(\overline{\text{MS}}\)) subtracts only \((2/\epsilon - \gamma_E + \ln 4\pi)\), making \(\beta\)-functions completely independent of particle masses.",
+                "hist_note": "When you sum to high enough order (or match properly), On-Shell and MS-bar predict the exact same physical cross sections.",
+            },
+        ],
         "eq_title": "Renormalized Lagrangian Split & Dressed Propagator Resummation",
         "eq_west": r"\mathcal{L}_0 = \tfrac{1}{2}(\partial\phi)^2 - \tfrac{1}{2}m^2\phi^2 - \tfrac{\lambda}{4!}\phi^4 + \tfrac{1}{2}\delta_Z(\partial\phi)^2 - \tfrac{1}{2}\delta_m\phi^2 - \tfrac{\delta_\lambda}{4!}\phi^4, \quad G^{(2)}(p) = \frac{i}{p^2 - m^2 - \Pi(p^2) + i\epsilon}",
         "eq_east": r"\mathcal{L}_0 = -\tfrac{1}{2}(\partial\phi)^2 - \tfrac{1}{2}m^2\phi^2 - \tfrac{\lambda}{4!}\phi^4 - \tfrac{1}{2}\delta_Z(\partial\phi)^2 - \tfrac{1}{2}\delta_m\phi^2 - \tfrac{\delta_\lambda}{4!}\phi^4, \quad G^{(2)}(p) = \frac{-i}{p^2 + m^2 + \Pi(p^2) - i\epsilon}",
         "eq_plain_read": "Counterterms δ_Z, δ_m, δ_λ are treated as extra Feynman vertices whose 1/ε pieces cancel loop UV poles, while finite pieces define your renormalization scheme (On-Shell vs MS-bar).",
-        "eq_terms": [
-            (r"\Pi(p^2)", "[E]^2", "Sum of all 1-Particle-Irreducible (1PI) self-energy diagrams (cannot be cut in two by snipping a single line)."),
-            (r"\text{On-Shell}", "Scheme 1", "Fixes Π(m_phys²)=0 and dΠ/dp²|_{m_phys²}=0 so pole sits at true physical mass with LSZ residue Z=1!"),
-            (r"\overline{\text{MS}}", "Scheme 2", "Modified Minimal Subtraction: counterterms subtract ONLY (2/ε − γ_E + ln 4π), making RG β-functions mass-independent and ultra-fast to compute!"),
+        "symbol_rows": [
+            {"sym_id": "sym-lag-density", "west": r"\mathcal{L}_0 = \mathcal{L}_{\text{ren}} + \mathcal{L}_{\text{ct}}", "east": r"\mathcal{L}_0 = \mathcal{L}_{\text{ren}} + \mathcal{L}_{\text{ct}}", "plain": "Exact bare Lagrangian split into finite renormalized terms plus counterterm vertices."},
+            {"sym_id": "sym-phi", "plain": "Renormalized field φ = Z_φ^{−1/2} φ_0 with finite Green's functions."},
+            {"sym_id": "sym-lambda-quartic", "plain": "Renormalized 4-point coupling λ(μ) fixed by a reference scattering measurement."},
+            {"sym_id": "sym-counterterms", "plain": "2-point cross vertex i(p²δ_Z − δ_m) and 4-point cross vertex −iδ_λ absorbing UV 2/ε poles."},
+            {"sym_id": "sym-pi-1pi", "plain": "1-Particle-Irreducible (1PI) renormalized self-energy shifting the propagator denominator."},
+            {"sym_id": "sym-ieps", "plain": "Feynman causal pole prescription."},
         ],
         "grad_derivation": [
             r"1. Rescale bare field \(\phi_0 = Z_\phi^{1/2}\phi\) and write \(Z_\phi = 1 + \delta_Z\), \(Z_\phi m_0^2 = m^2 + \delta_m\), \(Z_\phi^2\lambda_0 = \lambda + \delta_\lambda\).",
@@ -127,6 +230,11 @@ STOPS_PART2 = [
             "hint": "Write the geometric series G = G_0 + G_0(−iΠ)G_0 + G_0(−iΠ)G_0(−iΠ)G_0 + ⋯ where G_0 = i/(p² − m²).",
             "solution": r"Any 1-particle-reducible diagram consisting of two blobs connected by a single line is ALREADY generated by the second-order term \(G_0(-i\Pi)G_0(-i\Pi)G_0\) of the geometric series! Defining \(-i\Pi(p^2)\) strictly as the sum of 1PI diagrams guarantees every multi-blob chain appears with weight \(1\): \(\frac{i}{p^2-m^2}\sum_{n=0}^\infty \left(\frac{\Pi(p^2)}{p^2-m^2}\right)^n = \frac{i}{p^2 - m^2 - \Pi(p^2)}\).",
         },
+        "readings": [
+            {"badge": "Free PDF · Srednicki Ch.14–16", "title": "Mark Srednicki QFT Draft (Ch. 14–16: Counterterms, 1PI & Vertex Loops)", "why": "Shows counterterm cancellation in scalar theory before adding spin indices.", "url": "https://web.physics.ucsb.edu/~mark/ms-qft-DRAFT.pdf"},
+            {"badge": "arXiv", "title": "John Collins: Renormalization — General Theory & MS-bar Foundations", "why": "Overview of renormalization schemes, counterterms, and MS-bar conventions.", "url": "https://en.wikipedia.org/wiki/Minimal_subtraction_scheme"},
+            {"badge": "PDG", "title": "PDG Review: Electroweak & QCD Renormalization Schemes", "why": "How MS-bar and On-Shell masses/couplings are related in precision data.", "url": "https://pdg.lbl.gov/"},
+        ],
     },
     {
         "id": "stop-16",
@@ -136,16 +244,47 @@ STOPS_PART2 = [
         "plate_id": "p06",
         "lab_id": "rg",
         "title": "QED Radiative Triumphs: Schwinger’s g−2 = α/2π, Running α & IR Cancellation",
-        "plain_hook": "In 1948, Julian Schwinger calculated the 1-loop QED vertex correction to the electron’s magnetic moment and found a UV-FINITE pure number: a_e = (g−2)/2 = α/(2π) ≈ 0.0011614—now engraved on his tombstone and verified to 12 significant digits! Simultaneously, photon vacuum polarization makes α(Q²) grow at short distances, while Bloch & Nordsieck showed that IR divergences at ω_γ → 0 cancel identically against undetectable soft real bremsstrahlung!",
-        "book_merge": "Merged Peskin & Schroeder Ch. 6 (step-by-step Gordon decomposition, Schwinger F_2(0) = α/2π, and Sudakov/Bloch–Nordsieck IR cancellation) with Schwartz Ch. 17 & 20.",
+        "digest": [
+            "Computes the crowning 12-decimal triumph of QFT—electron g−2 = α/(2π)—while explaining why QED charge grows at short distances and how soft photon emission cancels IR divergences.",
+            "Merges Peskin & Schroeder Ch. 6 (Gordon identity, F_2(0) = α/2π, and Bloch–Nordsieck IR cancellation) with Schwartz Ch. 17 & 20.",
+        ],
+        "prereqs": [{"stop": "stop-13", "label": "Stop 13 · QED Vertices"}, {"stop": "stop-15", "label": "Stop 15 · Counterterms"}],
+        "history": {
+            "era": "1937–1948 · COLUMBIA, HARVARD & MOUNT AUBURN CEMETERY",
+            "headline": "Julian Schwinger's 1-loop formula α/(2π) matched experiment so well he had it carved on his gravestone",
+            "story": "In 1947 at Columbia, Polykarp Kusch and Henry Foley measured the electron's magnetic g-factor as 2.00238 instead of Dirac's 2. Within months, Julian Schwinger isolated the magnetic form factor F_2(0) from the 1-loop QED triangle vertex and obtained a finite, cutoff-independent gem: (g−2)/2 = α/(2π) ≈ 0.0011614. Today, 5-loop QED (12,672 diagrams!) matches Harvard trap measurements to 0.11 parts per billion!",
+        },
+        "subtopics": [
+            {
+                "num": "16.1",
+                "title": "Why F_2(0) = α/(2π) MUST be UV-finite before you even integrate",
+                "body": r"Lorentz + Ward invariance splits any dressed QED vertex into \(\gamma^\mu F_1(q^2)\) plus \(\frac{i\sigma^{\mu\nu}q_\nu}{2m}F_2(q^2)\). That second term corresponds to the Pauli magnetic dipole operator \(\bar{\psi}\sigma^{\mu\nu}F_{\mu\nu}\psi\), which has mass dimension \(d = 5 > 4\)! Because renormalizable QED has no \(d=5\) bare counterterm to absorb an infinity, \(F_2(0)\) is guaranteed finite!",
+                "hist_note": "Recognizing UV finiteness by operator dimension is Effective Field Theory thinking at its sharpest.",
+            },
+            {
+                "num": "16.2",
+                "title": "Vacuum polarization screens electric charge: α(0) = 1/137 → α(M_Z) = 1/128",
+                "body": r"A photon traveling through empty space continually fluctuates into virtual \(e^+e^-\) pairs (\(\Pi^{\mu\nu}(q) = (q^2\eta^{\mu\nu}-q^\mu q^\nu)\Pi(q^2)\)). Just like dipoles in water, virtual pairs screen a bare electron's charge at long distances; probing closer at \(Q = M_Z = 91\text{ GeV}\) pierces the cloud and sees stronger \(\alpha(M_Z) \approx 1/127.95\)!",
+                "hist_note": "Notice q_μ Π^{μν} = 0 by the Ward identity—protecting the photon from ever acquiring a loop mass!",
+            },
+            {
+                "num": "16.3",
+                "title": "Bloch–Nordsieck theorem: virtual IR divergences cancel real soft bremsstrahlung",
+                "body": r"Because the photon is massless, \(F_1(q^2)\) diverges in the infrared as \(k_\gamma \to 0\)! Felix Bloch and Arnold Nordsieck (1937) solved why: no real detector has infinite energy resolution \(\Delta E = 0\), so elastic scattering is physically indistinguishable from scattering plus ultra-soft bremsstrahlung photons \(E_\gamma < E_{\text{det}}\). Summing both probabilities cancels all IR poles!",
+                "hist_note": "Kinoshita–Lee–Nauenberg (KLN) generalized this IR cancellation to collinear massless quarks and gluons in QCD jets.",
+            },
+        ],
         "eq_title": "QED Electromagnetic Form Factors & Schwinger’s Anomalous Moment",
         "eq_west": r"\bar{u}(p')\Gamma^\mu(p',p)u(p) = \bar{u}(p')\!\left[\gamma^\mu F_1(q^2) + \frac{i\sigma^{\mu\nu}q_\nu}{2m}\,F_2(q^2)\right]\!u(p), \qquad a_e = F_2(0) = \frac{\alpha}{2\pi} + \mathcal{O}(\alpha^2)",
         "eq_east": r"\bar{u}(p')\Gamma^\mu(p',p)u(p) = \bar{u}(p')\!\left[\gamma^\mu F_1(q^2) + \frac{i\sigma^{\mu\nu}q_\nu}{2m}\,F_2(q^2)\right]\!u(p), \qquad a_e = F_2(0) = \frac{\alpha}{2\pi} + \mathcal{O}(\alpha^2)",
         "eq_plain_read": "Lorentz + Ward symmetry restricts ANY loop-corrected photon vertex to two scalar functions: charge form factor F_1(0) = 1 (UV-divergent, renormalized) and magnetic form factor F_2(0) = α/2π (100% UV & IR finite!).",
-        "eq_terms": [
-            (r"F_1(q^2)", "Dirac form factor", "Normalized to F_1(0)=1 by Ward identity Z_1 = Z_2; has both a UV divergence (canceled by δ_1) and an IR divergence!"),
-            (r"\sigma^{\mu\nu} = \frac{i}{2}[\gamma^\mu,\gamma^\nu]", "Magnetic dipole", "Dimension-5 Pauli magnetic moment operator (1/2m)ψ̄ σ^{μν} F_{μν} ψ: non-renormalizable in L_0, so NO counterterm exists—loops MUST be UV finite!"),
-            (r"\alpha_{\text{eff}}(Q^2) = \frac{\alpha(0)}{1 - \frac{\alpha(0)}{3\pi}\ln(Q^2/m_e^2)}", "Vacuum screening", "e⁺e⁻ loop bubble Π^{μν}(q) = (q²η^{μν}−q^μq^ν)Π(q²) screens electric charge, raising α(0)=1/137.036 to α(M_Z)≈1/127.9!"),
+        "symbol_rows": [
+            {"sym_id": "sym-spinors-uv", "west": r"\bar{u}(p'),\; u(p)", "east": r"\bar{u}(p'),\; u(p)", "plain": "On-shell outgoing (p') and incoming (p) electron spinors with momentum transfer q = p' − p."},
+            {"sym_id": "sym-gamma-mu", "west": r"\Gamma^\mu(p',p),\; \gamma^\mu", "east": r"\Gamma^\mu(p',p),\; \gamma^\mu", "name": "1PI dressed QED vertex & tree γ^μ", "plain": "Exact amputated 3-point electron-photon vertex reducing to γ^μ at tree level."},
+            {"sym_id": "sym-form-f1f2", "plain": "Electric charge form factor F_1(0) = 1 and magnetic dipole form factor F_2(0) = a_e."},
+            {"sym_id": "sym-sigma-munu", "plain": "Spinor magnetic-moment tensor coupling spin directly to q_ν A_μ."},
+            {"sym_id": "sym-mass-m", "plain": "Electron physical mass m_e = 0.511 MeV setting the Bohr magneton e/(2m_e)."},
+            {"sym_id": "sym-qed-e-alpha", "plain": "Fine-structure constant α ≈ 1/137.036 yielding α/(2π) ≈ 0.0011614."},
         ],
         "grad_derivation": [
             r"1. Gordon identity for on-shell spinors: \(\bar{u}(p')\gamma^\mu u(p) = \bar{u}(p')\left[\frac{p'^\mu + p^\mu}{2m} + \frac{i\sigma^{\mu\nu}q_\nu}{2m}\right]u(p)\) where \(q = p' - p\) (proving tree-level \(F_1=1, F_2=0 \implies g = 2(F_1+F_2) = 2\)).",
@@ -169,6 +308,11 @@ STOPS_PART2 = [
             "hint": "What is the mass dimension of the gauge-invariant magnetic moment operator ψ̄ σ^{μν} F_{μν} ψ?",
             "solution": r"Since \([\psi] = E^{3/2}\) and \([F_{\mu\nu}] = E^2\), the gauge- and Lorentz-invariant Pauli dipole operator \(\bar{\psi}\sigma^{\mu\nu}F_{\mu\nu}\psi\) has mass dimension \(d = \frac{3}{2} + \frac{3}{2} + 2 = 5 > 4\)! Because renormalizable QED contains no dimension-5 bare counterterm in \(\mathcal{L}_0\) to absorb a UV divergence in \(F_2\), renormalizability guarantees the loop contribution to \(F_2(0)\) MUST be finite (suppressed by \(1/m_e\))!",
         },
+        "readings": [
+            {"badge": "Free PDF · Srednicki Ch.62–65", "title": "Mark Srednicki QFT Draft (Ch. 62–65: QED Loops, Anomalous Moment & IR Divergences)", "why": "Complete derivation of vacuum polarization, Schwinger α/2π, and soft-photon cancellation.", "url": "https://web.physics.ucsb.edu/~mark/ms-qft-DRAFT.pdf"},
+            {"badge": "Nobel", "title": "Julian Schwinger's 1965 Nobel Lecture: Relativistic Quantum Field Theory", "why": "Schwinger's own synthesis of covariant QED and the anomalous magnetic moment.", "url": "https://www.nobelprize.org/prizes/physics/1965/schwinger/lecture/"},
+            {"badge": "Wiki", "title": "Anomalous Magnetic Dipole Moment & Precision QED Tests", "why": "Comparison of electron and muon g − 2 theory and experiment.", "url": "https://en.wikipedia.org/wiki/Anomalous_magnetic_dipole_moment"},
+        ],
     },
     {
         "id": "stop-17",
@@ -178,16 +322,46 @@ STOPS_PART2 = [
         "plate_id": "p07",
         "lab_id": "units",
         "title": "Wilsonian Effective Field Theory, Callan–Symanzik & Renormalization Group",
-        "plain_hook": "Kenneth Wilson flipped renormalization upside down: instead of obsessing over Λ → ∞, start at a physical UV cutoff Λ and integrate out high-momentum Fourier shells Λ/b < |k_E| < Λ slice by slice! Relevant/marginal operators (d ≤ 4) survive at long distances, irrelevant operators (d > 4) shrink as (E/Λ)^{d−4}, and summing large logarithms αⁿ lnⁿ(E/μ) becomes solving one first-order ODE: μ dg/dμ = β(g)!",
-        "book_merge": "Merged Schwartz Ch. 22–23 (best modern EFT matching, Fermi → W-boson integration, and RG log resummation) with Peskin & Schroeder Ch. 12 (Wilsonian shell integration & Callan–Symanzik equation).",
+        "digest": [
+            "Transforms renormalization from 'hiding infinities' into physical scale separation: integrating out heavy physics at Λ organizes all operators by (E/Λ)^{d−4} and resums large logs via β(g).",
+            "Merges Schwartz Ch. 22–23 (EFT matching, Fermi G_F from W exchange, RG log resummation) with Peskin & Schroeder Ch. 12 (Wilsonian shell integration).",
+        ],
+        "prereqs": [{"stop": "stop-01", "label": "Stop 01 · Power Counting [E]^d"}, {"stop": "stop-15", "label": "Stop 15 · Renormalized Couplings"}],
+        "history": {
+            "era": "1953–1979 · CORNELL, PRINCETON & HARVARD",
+            "headline": "Kenneth Wilson united boiling water with quarks—and dissolved the 40-year 'infinity' anxiety forever",
+            "story": "Stückelberg–Petermann (1953) and Gell-Mann–Low (1954) noticed couplings slide with energy, and Callan & Symanzik (1970) wrote the flow PDE. In 1971, Kenneth Wilson revolutionized physics by integrating out high-momentum path-integral shells slice by slice—explaining both critical exponents in magnets/fluids AND why low-energy QFTs automatically look renormalizable below any heavy scale Λ!",
+        },
+        "subtopics": [
+            {
+                "num": "17.1",
+                "title": "Integrating out heavy shells classifies relevant (d<4), marginal (d=4), and irrelevant (d>4)",
+                "body": r"Split fields into low-momentum modes \(|k|<\Lambda/b\) and heavy modes \(\Lambda/b < |k| < \Lambda\), then integrate out the heavy modes! As you zoom out to low energies \(E \ll \Lambda\), **relevant** operators (\(d<4\), like Higgs mass \(m_H^2|H|^2\)) grow, **marginal** operators (\(d=4\)) run logarithmically, and **irrelevant** operators (\(d>4\)) shrink as \((E/\Lambda)^{d-4}\).",
+                "hist_note": "Build operators interactively and watch d − 4 flip sign in Lab 1 (EFT Power Counting).",
+            },
+            {
+                "num": "17.2",
+                "title": "Why 'non-renormalizable' EFTs like Fermi weak decay and quantum gravity ARE predictive",
+                "body": r"Before Wilson and Weinberg, textbooks claimed \(d > 4\) theories were useless because loops require infinitely many counterterms. In Effective Field Theory, to reach precision \((E/\Lambda)^2\) at low energy \(E \ll \Lambda\), you only need FINITELY many operators up to \(d = 6\)! Integrating out the \(80\text{ GeV}\) \(W^\pm\) boson produces Fermi's \(d=6\) operator with \(G_F/\sqrt{2} = g^2/(8M_W^2)\).",
+                "hist_note": "John Donoghue (1994) used this exact EFT logic to compute unambiguous 1-loop quantum gravity corrections to Newton's potential!",
+            },
+            {
+                "num": "17.3",
+                "title": "The Callan–Symanzik RG equation resums dangerous αⁿ lnⁿ(E/μ) towers",
+                "body": r"Even if \(\alpha \ll 1\), spanning from \(m_e = 0.5\text{ MeV}\) to \(E = 1\text{ TeV}\) makes \(\alpha\ln(E/\mu_0)\) large, breaking fixed-order perturbation theory! Because physical observables satisfy \(d\sigma/d\mu = 0\), sliding \(\mu = E\) kills \(\ln(E/E) = 0\) and packs the entire infinite tower of leading logs into the running coupling \(g(E)\) obeying \(\mu\,dg/d\mu = \beta(g)\).",
+                "hist_note": "Fixed points where β(g*) = 0 govern scale-invariant quantum critical theories and conformal field theories (CFTs).",
+            },
+        ],
         "eq_title": "Wilsonian EFT Expansion & Callan–Symanzik Renormalization Group Equation",
         "eq_west": r"\mathcal{L}_{\text{EFT}} = \mathcal{L}_{d\le 4} + \sum_{d>4} \frac{c_i(\mu)}{\Lambda^{d-4}}\,\mathcal{O}_i^{(d)}, \qquad \left(\mu\frac{\partial}{\partial\mu} + \beta(g)\frac{\partial}{\partial g} + n\,\gamma_\phi(g)\right) G_{\text{ren}}^{(n)}(p_i;\mu,g) = 0",
         "eq_east": r"\mathcal{L}_{\text{EFT}} = \mathcal{L}_{d\le 4} + \sum_{d>4} \frac{c_i(\mu)}{\Lambda^{d-4}}\,\mathcal{O}_i^{(d)}, \qquad \left(\mu\frac{\partial}{\partial\mu} + \beta(g)\frac{\partial}{\partial g} + n\,\gamma_\phi(g)\right) G_{\text{ren}}^{(n)}(p_i;\mu,g) = 0",
-        "eq_plain_read": "Bare physics doesn’t care which bookkeeping scale μ we pick (μ dG_0/dμ = 0); sliding μ to match collider energy E trades dangerous large logs ln(E/μ) for a smooth running coupling g(E)!",
-        "eq_terms": [
-            (r"\frac{c_i}{\Lambda^{d-4}}\mathcal{O}_i^{(d)}", "Irrelevant EFT", "e.g. Fermi’s −(4G_F/√2)(ē_Lγ^μν_L)(ν̄_μγ_μ μ_L) [d=6] arises from integrating out the heavy W boson: G_F/√2 = g²/(8M_W²)!"),
-            (r"\beta(g) \equiv \mu\frac{dg}{d\mu}", "Beta function", "β > 0 → coupling grows in UV (QED, φ⁴); β < 0 → coupling shrinks in UV (asymptotic freedom in QCD!); β(g*) = 0 → scale-invariant fixed point."),
-            (r"\gamma_\phi = \frac{\mu}{2Z_\phi}\frac{dZ_\phi}{d\mu}", "Anomalous dim.", "Quantum loops shift the scaling dimension of φ from classical d_0 = 1 to 1 + γ_φ(g*)."),
+        "eq_plain_read": "Bare physics does not care which bookkeeping scale μ we pick (μ dG_0/dμ = 0); sliding μ to match collider energy E trades dangerous large logs ln(E/μ) for a smooth running coupling g(E)!",
+        "symbol_rows": [
+            {"sym_id": "sym-lag-density", "west": r"\mathcal{L}_{\text{EFT}},\; \mathcal{L}_{d\le 4}", "east": r"\mathcal{L}_{\text{EFT}},\; \mathcal{L}_{d\le 4}", "plain": "Low-energy Effective Lagrangian starting with renormalizable d ≤ 4 terms."},
+            {"sym_id": "sym-eft-wilson", "plain": "Tower of higher-dimension operators suppressed by heavy new-physics scale Λ^{d−4}."},
+            {"sym_id": "sym-rg-mu", "plain": "Sliding renormalization / EFT matching energy scale (choose μ ≈ E to kill large logs!)."},
+            {"sym_id": "sym-beta-gamma", "plain": "Beta function β(g) = μ dg/dμ and field anomalous dimension γ_φ."},
+            {"sym_id": "sym-green-n", "west": r"G_{\text{ren}}^{(n)}(p_i;\mu,g)", "east": r"G_{\text{ren}}^{(n)}(p_i;\mu,g)", "plain": "Renormalized n-point correlation function whose total μ-derivative vanishes."},
         ],
         "grad_derivation": [
             r"1. Split path integral field \(\phi(k) = \phi_L(k)\,[|k|<\Lambda/b] + \phi_H(k)\,[\Lambda/b < |k| < \Lambda]\) and integrate over \(\mathcal{D}\phi_H\): \(e^{-S_{\text{eff}}[\phi_L;\Lambda/b]} = \int\mathcal{D}\phi_H\,e^{-S[\phi_L + \phi_H;\Lambda]}\).",
@@ -211,6 +385,12 @@ STOPS_PART2 = [
             "hint": "Expand the s/t-channel propagator i / (q² − M²) ≈ −i / M² at |q²| ≪ M² and match onto i L_EFT.",
             "solution": r"Tree-level exchange of \(S\) gives \(i\mathcal{M} = (-iy)^2 (\bar{\psi}\psi)\frac{i}{q^2 - M^2}(\bar{\psi}\psi) \xrightarrow{|q^2|\ll M^2} +i\frac{y^2}{M^2}(\bar{\psi}\psi)(\bar{\psi}\psi)\). Matching onto a local effective Lagrangian gives \(\mathcal{L}_{\text{EFT}} = +\frac{y^2}{2M^2}(\bar{\psi}\psi)^2 + \mathcal{O}(q^2/M^4)\), a dimension-6 operator (\([\bar{\psi}\psi]=3 \implies d=6\)) suppressed by \(\frac{1}{\Lambda^2}\) with \(\Lambda = M/y\)!",
         },
+        "readings": [
+            {"badge": "Free PDF · Srednicki Ch.28–29", "title": "Mark Srednicki QFT Draft (Ch. 28–29: The Renormalization Group & Effective Field Theory)", "why": "Concise MS-bar Callan–Symanzik derivation and heavy-particle decoupling.", "url": "https://web.physics.ucsb.edu/~mark/ms-qft-DRAFT.pdf"},
+            {"badge": "arXiv", "title": "Aneesh Manohar: Introduction to Effective Field Theories (arXiv:1804.05863)", "why": "Superb modern Les Houches lecture notes on EFT power counting, matching, and SMEFT.", "url": "https://arxiv.org/abs/1804.05863"},
+            {"badge": "Nobel", "title": "Kenneth Wilson's 1982 Nobel Lecture: The Renormalization Group and Critical Phenomena", "why": "Masterclass on momentum-shell integration from the founder of modern QFT.", "url": "https://www.nobelprize.org/prizes/physics/1982/wilson/lecture/"},
+            {"badge": "arXiv", "title": "Joseph Polchinski: Effective Field Theory and the Fermi Surface (arXiv:hep-th/9210046)", "why": "Iconic pedagogical demonstration of Wilsonian RG in condensed matter and particle physics.", "url": "https://arxiv.org/abs/hep-th/9210046"},
+        ],
     },
     {
         "id": "stop-18",
@@ -220,16 +400,45 @@ STOPS_PART2 = [
         "plate_id": "p08",
         "lab_id": "rg",
         "title": "Yang–Mills Non-Abelian Gauge Theory & Lie Algebra Geometry",
-        "plain_hook": "What happens if we generalize U(1) phase ψ → e^{iα(x)}ψ to an N×N matrix rotation ψ → U(x)ψ where U(x) = exp(ig α^a(x) T^a) ∈ SU(N) DO NOT COMMUTE? C. N. Yang and Robert Mills discovered in 1954 that the commutator [D_μ, D_ν] forces the field strength F_{μν}^a to contain a quadratic g f^{abc} A_μ^b A_ν^c piece—meaning non-Abelian gauge bosons carry gauge charge themselves and scatter off each other even with zero matter!",
-        "book_merge": "Merged Tong Gauge Theory Ch. 1–2 (fiber-bundle parallel transport intuition) with Peskin & Schroeder §15.1–15.2 and Schwartz Ch. 25 (Lie algebra Casimir invariants C_2(R), T(R)).",
+        "digest": [
+            "Upgrades Abelian U(1) phase symmetry into non-commuting SU(N) matrix rotations, forcing gauge bosons (gluons and W bosons) to carry charge and scatter off themselves!",
+            "Merges Tong Gauge Theory Ch. 1–2 (parallel transport geometry) with Peskin & Schroeder §15.1–15.2 and Schwartz Ch. 25 (Lie algebra Casimir invariants).",
+        ],
+        "prereqs": [{"stop": "stop-02", "label": "Stop 02 · Continuous Symmetries"}, {"stop": "stop-12", "label": "Stop 12 · Abelian U(1) Gauge"}],
+        "history": {
+            "era": "1954 · BROOKHAVEN & PRINCETON IAS",
+            "headline": "Wolfgang Pauli grilled C. N. Yang ruthlessly at the chalkboard: 'What is the mass of this B-field?'",
+            "story": "In February 1954, C. N. Yang presented his work with office-mate Robert Mills generalizing U(1) electromagnetism to non-Abelian SU(2) at Princeton's Institute for Advanced Study. Sitting in the front row, Wolfgang Pauli interrupted repeatedly—he had secretly derived the same equations a year earlier and shelved them because gauge invariance seemed to force massless spin-1 bosons not seen in nature! Only later did confinement (QCD) and Higgs condensation (EW) solve Pauli's objection.",
+        },
+        "subtopics": [
+            {
+                "num": "18.1",
+                "title": "Local SU(N) matrix rotations ψ(x) → U(x)ψ(x) require a matrix connection A_μ^a T^a",
+                "body": r"When a fermion multiplet rotates by an \(N\times N\) unitary matrix \(U(x) = \exp(ig\alpha^a(x)T^a)\) whose generators do NOT commute (\([T^a, T^b] = i f^{abc}T^c\)), \(\partial_\mu\psi\) picks up \(\partial_\mu U\). Defining the covariant derivative \(D_\mu = \partial_\mu - ig A_\mu^a T^a\) restores \(D_\mu\psi \to U(D_\mu\psi)\) provided \(A_\mu\) transforms inhomogeneously!",
+                "hist_note": "SU(2) weak isospin uses 3 Pauli matrices σ^a/2; SU(3) color uses 8 Gell-Mann matrices λ^a/2.",
+            },
+            {
+                "num": "18.2",
+                "title": "Curvature [D_μ, D_ν] forces the quadratic +g f^{abc} A_μ^b A_ν^c self-coupling",
+                "body": r"In Abelian QED, \(F_{\mu\nu} = \partial_\mu A_\nu - \partial_\nu A_\mu\) is gauge-invariant by itself, so light passes straight through light at tree level. In Yang–Mills theory, \([D_\mu, D_\nu] = -ig F_{\mu\nu}^a T^a\) adds \(+g f^{abc}A_\mu^b A_\nu^c\) so \(F_{\mu\nu} \to U F_{\mu\nu} U^\dagger\) covariantly—and squaring \(F_{\mu\nu}^a\) creates 3-gluon and 4-gluon vertices!",
+                "hist_note": "Pure Yang–Mills theory (gluons alone, zero quarks!) is already a fiercely non-linear interacting theory of glueballs.",
+            },
+            {
+                "num": "18.3",
+                "title": "Gauge universality locks matter, 3-boson, and 4-boson vertices to ONE coupling g",
+                "body": r"In scalar theory, cubic and quartic couplings are independent free numbers. In Yang–Mills theory, gauge invariance locks the fermion vertex (\(-ig\gamma^\mu T^a\)), 3-boson vertex (\(\propto g f^{abc}\)), and 4-boson vertex (\(\propto g^2 f^{abe}f^{cde}\)) to the exact same coupling \(g\)—confirmed in 3-jet and 4-jet events at LEP and the LHC!",
+                "hist_note": "Group Casimirs C_F = (N²−1)/(2N) = 4/3 and C_A = N = 3 govern the relative radiation strength of quarks vs gluons.",
+            },
+        ],
         "eq_title": "Non-Abelian Covariant Derivative, Curvature & Yang–Mills Lagrangian",
         "eq_west": r"D_\mu = \partial_\mu - ig A_\mu^a T^a, \qquad F_{\mu\nu}^a = \partial_\mu A_\nu^a - \partial_\nu A_\mu^a + g f^{abc}A_\mu^b A_\nu^c, \qquad \mathcal{L}_{\text{YM}} = -\tfrac{1}{4}F_{\mu\nu}^a F^{a\mu\nu}",
         "eq_east": r"D_\mu = \partial_\mu - ig A_\mu^a T^a, \qquad F_{\mu\nu}^a = \partial_\mu A_\nu^a - \partial_\nu A_\mu^a + g f^{abc}A_\mu^b A_\nu^c, \qquad \mathcal{L}_{\text{YM}} = -\tfrac{1}{4}F_{\mu\nu}^a F^{a\mu\nu}",
         "eq_plain_read": "Because SU(N) generators obey [T^a, T^b] = i f^{abc} T^c, squaring F_{μν}^a automatically generates cubic (g f^{abc} ∂A A A) and quartic (g² f f AAAA) self-interactions locked to the EXACT SAME coupling g!",
-        "eq_terms": [
-            (r"T^a \;\;(a=1\dots N^2-1)", "Generators", "Hermitian traceless matrices: 3 Pauli σ^a/2 for SU(2); 8 Gell-Mann λ^a/2 for SU(3) QCD, normalized as Tr(T^a T^b) = ½ δ^{ab}."),
-            (r"+g f^{abc}A_\mu^b A_\nu^c", "Non-Abelian twist", "Without this term, F_{μν} wouldn’t transform covariantly (F → U F U†); squaring F_{μν}^a makes Tr(F_{μν}F^{μν}) gauge-invariant!"),
-            (r"C_2(N) = \frac{N^2-1}{2N},\; C_2(G)=N", "Casimir invariants", "For SU(3) QCD: quarks have C_F = 4/3, adjoint gluons have C_A = 3, and Dynkin index T_F = 1/2."),
+        "symbol_rows": [
+            {"sym_id": "sym-ym-cov-d", "plain": "Matrix covariant derivative acting on fundamental or adjoint gauge multiplets."},
+            {"sym_id": "sym-lie-ta-fabc", "plain": "Hermitian traceless SU(N) generators T^a and antisymmetric structure constants f^{abc}."},
+            {"sym_id": "sym-gauge-a", "west": r"A_\mu^a(x)", "east": r"A_\mu^a(x)", "indices": "Lorentz μ = 0..3; adjoint color/weak index a = 1..N^2−1", "name": "Non-Abelian gauge boson multiplet", "plain": "N^2 − 1 spin-1 gauge fields (8 gluons in SU(3)_c; 3 W^i bosons in SU(2)_L)."},
+            {"sym_id": "sym-ym-fmunu", "plain": "Non-Abelian field-strength curvature; −¼ F_{μν}^a F^{aμν} = −½ Tr(F_{μν}F^{μν})."},
         ],
         "grad_derivation": [
             r"1. Demand \(D_\mu\psi(x) \to U(x)D_\mu\psi(x)\) under \(\psi \to U(x)\psi\): this fixes \(A_\mu \equiv A_\mu^a T^a \to U A_\mu U^\dagger + \frac{i}{g}U\partial_\mu U^\dagger\) (infinitesimally \(\delta A_\mu^a = \partial_\mu\alpha^a + g f^{abc}A_\mu^b\alpha^c = (D_\mu^{\text{adj}}\alpha)^a\)).",
@@ -253,6 +462,11 @@ STOPS_PART2 = [
             "hint": "Count real independent parameters of an N × N Hermitian matrix H = H†, then subtract 1 for the traceless condition Tr(H) = 0.",
             "solution": r"An \(N\times N\) complex matrix has \(2N^2\) real parameters. Hermiticity \(H_{ij} = H_{ji}^*\) fixes \(N\) real diagonal entries and \(N(N-1)/2\) complex off-diagonal entries: \(N + 2\frac{N(N-1)}{2} = N^2\) generators for \(U(N)\). Imposing \(\det U = e^{i\operatorname{Tr}H} = 1 \iff \operatorname{Tr}H = 0\) removes the identity trace generator, leaving \(N^2 - 1\) bosons for \(SU(N)\): \(2^2 - 1 = 3\) (\(W^1, W^2, W^3\)) for \(SU(2)\), and \(3^2 - 1 = 8\) gluons (NOT 9—the color-singlet \(r\bar{r}+g\bar{g}+b\bar{b}\) decouples!) for \(SU(3)\).",
         },
+        "readings": [
+            {"badge": "Free PDF · Tong GT Ch.1–2", "title": "David Tong Gauge Theory Notes (Ch. 1–2: Yang–Mills Theory)", "why": "Superb geometric and physical introduction to non-Abelian gauge fields.", "url": "https://www.damtp.cam.ac.uk/user/tong/gaugetheory/gt.pdf"},
+            {"badge": "Free PDF · Srednicki Ch.69–70", "title": "Mark Srednicki QFT Draft (Ch. 69–70: Nonabelian Gauge Theory & Group Representations)", "why": "Compact dictionary of Lie algebra traces, Casimirs, and covariant derivatives.", "url": "https://web.physics.ucsb.edu/~mark/ms-qft-DRAFT.pdf"},
+            {"badge": "Wiki", "title": "Yang–Mills Theory & SU(3) Gell-Mann Matrices", "why": "Explicit 3×3 Gell-Mann matrices and f^{abc} structure constant values.", "url": "https://en.wikipedia.org/wiki/Yang%E2%80%93Mills_theory"},
+        ],
     },
     {
         "id": "stop-19",
@@ -262,16 +476,45 @@ STOPS_PART2 = [
         "plate_id": "p09",
         "lab_id": "feynman",
         "title": "Quantizing Yang–Mills: Faddeev–Popov Ghosts & BRST Symmetry",
-        "plain_hook": "In 1962, Richard Feynman tried computing a 1-loop Yang–Mills gluon diagram using the QED shortcut ∑ ε_μ ε_ν* → −η_{μν} and got a disaster: UNITARITY FAILED! Why? Because in non-Abelian gauge theory, slicing gauge orbits ∂^μ A_μ^a = ω^a inside the path integral introduces a field-dependent Jacobian determinant det(∂^μ D_μ^{ab})! Faddeev and Popov rewrote that determinant as a Berezin integral over fictitious spin-0 ANTICOMMUTING ‘ghost’ fields c^a, c̄^a whose (−1) closed loops cancel the 2 unphysical gluon polarizations!",
-        "book_merge": "Merged Peskin & Schroeder §16.1–16.4 (Feynman’s unitarity puzzle, Faddeev–Popov determinant, & nilpotent BRST Q_B² = 0) with Srednicki Ch. 71 & 74.",
+        "digest": [
+            "Solves Feynman's 1962 1-loop Yang–Mills unitarity failure by rewriting the path-integral gauge-fixing Jacobian det(−∂·D) as closed loops of spin-0 anticommuting Faddeev–Popov ghosts.",
+            "Merges Peskin & Schroeder §16.1–16.4 (unitarity cut check, FP determinant, BRST Q_B² = 0) with Srednicki Ch. 71 & 74.",
+        ],
+        "prereqs": [{"stop": "stop-11", "label": "Stop 11 · Grassmann det A"}, {"stop": "stop-12", "label": "Stop 12 · R_ξ Gauge Fixing"}, {"stop": "stop-18", "label": "Stop 18 · Yang–Mills"}],
+        "history": {
+            "era": "1962–1975 · WARSAW, LENINGRAD & MARSEILLE",
+            "headline": "Feynman caught a probability leak in 1-loop gravity & Yang–Mills—and Faddeev & Popov nailed why",
+            "story": "At a 1962 gravity conference near Warsaw, Richard Feynman reported that naive 1-loop Yang–Mills diagrams violated the Optical Theorem unless he subtracted a mysterious 'fictitious spin-0 fermion loop' by hand! Five years later in Leningrad, Ludvig Faddeev and Victor Popov derived Feynman's trick effortlessly from the path-integral Jacobian det(δG/δα), and Becchi, Rouet, Stora, and Tyutin (1975) uncovered the underlying exact BRST symmetry Q_B² = 0.",
+        },
+        "subtopics": [
+            {
+                "num": "19.1",
+                "title": "Why QED didn't need ghosts while QCD dies without them",
+                "body": r"Slicing gauge orbits via \(G^a(A) = \partial^\mu A_\mu^a = 0\) inside \(\int\mathcal{D}A\) requires inserting the multidimensional change-of-variables Jacobian \(\det(\delta G^a/\delta\alpha^b)\). In Abelian QED, \(\delta(\partial\cdot A)/\delta\alpha = \Box\) is independent of \(A_\mu\), factoring out as a harmless number. In Yang–Mills, \(\delta A_\mu^a = \partial_\mu\alpha^a + gf^{abc}A_\mu^b\alpha^c\) makes \(\det(-\partial^\mu D_\mu^{ab})\) depend directly on the gluon field!",
+                "hist_note": "Trying to quantize Yang–Mills without that determinant overcounts gauge orbits unevenly and breaks unitarity at 1 loop.",
+            },
+            {
+                "num": "19.2",
+                "title": "Berezin's determinant trick births spin-0 anticommuting Faddeev–Popov ghosts",
+                "body": r"To turn \(\det(-\partial^\mu D_\mu^{ab})\) into local Feynman rules, recall from Stop 11 that a Gaussian integral over **anticommuting Grassmann** fields gives \(+\det M\) (whereas bosons would give \(1/\det M\)!). Introducing adjoint Grassmann scalars \(c^a(x), \bar{c}^a(x)\) yields a \(1/p^2\) ghost propagator and a ghost-gluon vertex whose \((-1)\) closed loops subtract the 2 unphysical gluon polarizations!",
+                "hist_note": "Because ghosts violate Spin-Statistics (spin 0, anticommuting!), they NEVER appear as physical external particles—only inside closed loops.",
+            },
+            {
+                "num": "19.3",
+                "title": "Nilpotent BRST symmetry Q_B² = 0 replaces gauge invariance after gauge fixing",
+                "body": r"Once we add \(-\frac{1}{2\xi}(\partial\cdot A)^2\), local gauge invariance is explicitly broken—so how do we prove renormalizability and physical unitarity? Remarkably, the combined action \(\mathcal{L}_{\text{YM}} + \mathcal{L}_{\text{gf}} + \mathcal{L}_{\text{ghost}}\) possesses an exact global fermionic symmetry \(Q_B\) obeying \(Q_B^2 = 0\), defining physical states as BRST cohomology!",
+                "hist_note": "BRST cohomology is also the mathematical backbone of worldsheet string theory quantization.",
+            },
+        ],
         "eq_title": "Faddeev–Popov Ghost Lagrangian & Nilpotent BRST Transformation",
         "eq_west": r"\det\!\left(\frac{\delta G^a}{\delta\alpha^b}\right) = \int\mathcal{D}c\,\mathcal{D}\bar{c}\,\exp\!\left(i\int d^4x\,\bar{c}^a\big(-\partial^\mu D_\mu^{ab}\big)c^b\right), \qquad \mathcal{L}_{\text{ghost}} = \bar{c}^a\big(-\partial^2\delta^{ab} - g f^{abc}\partial^\mu A_\mu^c\big)c^b",
         "eq_east": r"\det\!\left(\frac{\delta G^a}{\delta\alpha^b}\right) = \int\mathcal{D}c\,\mathcal{D}\bar{c}\,\exp\!\left(i\int d^4x\,\bar{c}^a\big(\partial^\mu D_\mu^{ab}\big)c^b\right), \qquad \mathcal{L}_{\text{ghost}} = \bar{c}^a\big(\partial^2\delta^{ab} + g f^{abc}\partial^\mu A_\mu^c\big)c^b",
         "eq_plain_read": "Because ghosts are Lorentz scalars (spin 0) that obey Grassmann anticommutation (violating spin-statistics!), they NEVER appear as external physical particles—only inside closed internal loops where their (−1) sign subtracts unphysical gluon modes!",
-        "eq_terms": [
-            (r"c^a(x),\; \bar{c}^a(x)", "FP Ghosts", "Adjoint spin-0 Grassmann fields; in Abelian QED f^{abc} = 0 so ghosts decouple completely from A_μ—which is why QED never needed them!"),
-            (r"D_\mu^{ab} = \delta^{ab}\partial_\mu - g f^{abc}A_\mu^c", "Adjoint D_μ", "Infinitesimal variation of Lorenz gauge G^a(A) = ∂^μ A_μ^a under a gauge transformation α^b(x) depends on A_μ^c!"),
-            (r"Q_B^2 = 0", "BRST cohomology", "Exact residual global fermionic symmetry of L_YM + L_gf + L_ghost; physical states satisfy Q_B|phys⟩ = 0 modulo Q_B|anything⟩!"),
+        "symbol_rows": [
+            {"sym_id": "sym-ghost-c", "plain": "Adjoint spin-0 Grassmann ghost c^b and antighost c̄^a integrated over Dc Dc̄."},
+            {"sym_id": "sym-ym-cov-d", "west": r"D_\mu^{ab} = \delta^{ab}\partial_\mu - g f^{abc}A_\mu^c", "east": r"D_\mu^{ab} = \delta^{ab}\partial_\mu - g f^{abc}A_\mu^c", "name": "Adjoint covariant derivative", "plain": "Infinitesimal gauge variation of A_μ^a in the adjoint representation."},
+            {"sym_id": "sym-lie-ta-fabc", "west": r"g f^{abc}", "east": r"g f^{abc}", "plain": "Couples gluons to ghosts (vanishes identically when f^{abc} = 0 in Abelian QED!)."},
+            {"sym_id": "sym-gauge-a", "west": r"A_\mu^c(x)", "east": r"A_\mu^c(x)", "indices": "c ∈ {1..8} color gluons", "plain": "Non-Abelian gluon field interacting with closed ghost loops."},
         ],
         "grad_derivation": [
             r"1. Insert \(1 = \int\mathcal{D}\alpha\,\delta(G(A^\alpha))\,\det\!\left(\frac{\delta G(A^\alpha)}{\delta\alpha}\right)\) into \(\int\mathcal{D}A\,e^{iS_{\text{YM}}[A]}\), shift \(A^\alpha \to A\), and factor out the infinite gauge-group volume \(\int\mathcal{D}\alpha\).",
@@ -295,6 +538,11 @@ STOPS_PART2 = [
             "hint": "Compute δ(∂^μ A_μ) / δα under the Abelian transformation A_μ → A_μ + ∂_μ α(x) and check whether A_μ appears inside the determinant.",
             "solution": r"In Abelian \(U(1)\) QED, \(A_\mu^\alpha = A_\mu + \partial_\mu\alpha\), so \(\frac{\delta G(A^\alpha)}{\delta\alpha} = \partial^\mu\partial_\mu = \Box\), which is completely INDEPENDENT of the photon field \(A_\mu(x)\)! Therefore \(\det(\Box)\) is just a field-independent constant that factors out of the \(\int\mathcal{D}A_\mu\) path integral (equivalently, \(f^{abc} = 0\) sets the ghost–photon coupling to zero). In non-Abelian QCD, \(\delta A_\mu^a = \partial_\mu\alpha^a + g f^{abc}A_\mu^b\alpha^c\), so \(\det(\partial^\mu D_\mu[A])\) depends nontrivially on \(A_\mu^c\) and interacts in every gluon loop!",
         },
+        "readings": [
+            {"badge": "Free PDF · Srednicki Ch.71 & 74", "title": "Mark Srednicki QFT Draft (Ch. 71: Quantizing Yang–Mills & Ch. 74: BRST Symmetry)", "why": "Step-by-step Faddeev–Popov path-integral derivation and nilpotent BRST charges.", "url": "https://web.physics.ucsb.edu/~mark/ms-qft-DRAFT.pdf"},
+            {"badge": "Free PDF · Tong GT Ch.2", "title": "David Tong Gauge Theory Notes: Quantizing Yang–Mills & Ghosts", "why": "Intuitive geometric explanation of gauge-orbit slicing and Gribov copies.", "url": "https://www.damtp.cam.ac.uk/user/tong/gaugetheory/gt.pdf"},
+            {"badge": "Wiki", "title": "Faddeev–Popov Ghost & BRST Quantization", "why": "Quick reference for ghost Feynman rules and BRST transformations.", "url": "https://en.wikipedia.org/wiki/Faddeev%E2%80%93Popov_ghost"},
+        ],
     },
     {
         "id": "stop-20",
@@ -304,16 +552,45 @@ STOPS_PART2 = [
         "plate_id": "p08",
         "lab_id": "rg",
         "title": "QCD: Asymptotic Freedom, Dimensional Transmutation & Color Confinement",
-        "plain_hook": "In 1973, David Gross, Frank Wilczek, and David Politzer computed the 1-loop β-function of Yang–Mills theory and won the Nobel Prize: β(g_s) IS NEGATIVE! At short distances (high Q² at SLAC/LHC), α_s(Q) → 0 so quarks behave like free partons (‘asymptotic freedom’). Run the same equation down to ~200 MeV (1 fm), and α_s blows up (‘infrared slavery’): a dimensionless coupling g_s transmutes into a physical mass scale Λ_QCD ≈ 200 MeV that generates 99% of visible matter’s mass!",
-        "book_merge": "Merged Schwartz Ch. 26 (clearest background-field & physical paramagnetic vs diamagnetic explanation of the −11/3 sign!) with Peskin & Schroeder Ch. 16.5–17 and Tong Gauge Theory Ch. 2–6.",
+        "digest": [
+            "Derives the Nobel-winning minus sign in the SU(3) QCD beta function—explaining why quarks rattle freely inside high-energy LHC collisions yet stay permanently confined inside protons (~99% of your body's mass!).",
+            "Merges Schwartz Ch. 26 (physical paramagnetic vs. diamagnetic anti-screening) with Peskin & Schroeder Ch. 16.5–17 and Tong Gauge Theory Ch. 2–6.",
+        ],
+        "prereqs": [{"stop": "stop-17", "label": "Stop 17 · RG Beta Function"}, {"stop": "stop-19", "label": "Stop 19 · Gluon + Ghost Loops"}],
+        "history": {
+            "era": "1968–1973 · SLAC, PRINCETON & HARVARD",
+            "headline": "David Gross set out to PROVE no QFT could explain free partons—and found the minus sign that crowned QCD",
+            "story": "In 1968, SLAC's deep-inelastic electron-proton experiments stunned theorists: inside a tightly bound proton, quarks scattered as if nearly FREE! David Gross and his student Frank Wilczek at Princeton, alongside David Politzer at Harvard, computed the 1-loop Yang–Mills β-function in spring 1973. After catching a crucial sign check, they found β(g_s) < 0: non-Abelian gluons anti-screen color charge, winning the 2004 Nobel Prize.",
+        },
+        "subtopics": [
+            {
+                "num": "20.1",
+                "title": "Physical intuition for +11/3 N_c: spin-1 gluon paramagnetism beats screening",
+                "body": r"Why does QED screen (\(\beta > 0\)) while QCD anti-screens (\(\beta < 0\))? Virtual quark-antiquark pairs screen color (\(-\frac{2}{3}n_f\)) just like electrons in QED. But gluons carry color charge AND spin 1! Their chromomagnetic dipole moments align with an external color field (**paramagnetic anti-screening**, \(+4N_c\)), easily overwhelming convective diamagnetic screening (\(-\frac{1}{3}N_c\)) to give \(+\frac{11}{3}N_c = +11 > 4\)!",
+                "hist_note": "Slide n_f from 6 up to 17 in Lab 4 (Running Couplings) and watch asymptotic freedom flip off!",
+            },
+            {
+                "num": "20.2",
+                "title": "Dimensional transmutation: how massless QCD conjures Λ_QCD ≈ 210 MeV",
+                "body": r"Set all quark masses \(m_q = 0\): classical \(\mathcal{L}_{\text{QCD}}\) contains zero dimensionful constants and is 100% scale-invariant! Yet quantum RG running trades the dimensionless coupling \(\alpha_s(\mu)\) for an RG-invariant energy scale \(\Lambda_{\text{QCD}} = \mu\exp[-2\pi/(\beta_0\alpha_s(\mu))] \approx 210\text{ MeV}\) where \(\alpha_s\) grows strong.",
+                "hist_note": "Sidney Coleman named this phenomenon 'dimensional transmutation'—mass out of pure dimensionless quantum numbers!",
+            },
+            {
+                "num": "20.3",
+                "title": "Color confinement and why 99% of proton mass is NOT from the Higgs",
+                "body": r"Below \(1\text{ GeV}\) (\(r \gtrsim 1\text{ fm}\)), chromoelectric flux squeezes into a linear flux tube \(V(r) \approx \sigma r\) (\(\sigma \approx 1\text{ GeV/fm}\)): pulling \(q\bar{q}\) apart snaps the tube into new hadrons rather than free quarks. Even if Higgs Yukawa couplings vanished (\(m_u=m_d=0\)), trapped gluon and quark kinetic energy \(E = mc^2\) still builds ~929 MeV of the proton's 938 MeV mass!",
+                "hist_note": "Supercomputer Lattice QCD reproduces the proton, neutron, and meson spectrum from first principles to ~1% accuracy.",
+            },
+        ],
         "eq_title": "1-Loop QCD Beta Function, Running α_s(Q²) & Dimensional Transmutation",
         "eq_west": r"\beta(g_s) = -\frac{g_s^3}{16\pi^2}\!\left(\frac{11}{3}N_c - \frac{4}{3}T_F n_f\right) = -\frac{g_s^3}{16\pi^2}\!\left(11 - \frac{2}{3}n_f\right), \qquad \alpha_s(Q^2) = \frac{4\pi}{\left(11 - \frac{2}{3}n_f\right)\ln(Q^2/\Lambda_{\text{QCD}}^2)}",
         "eq_east": r"\beta(g_s) = -\frac{g_s^3}{16\pi^2}\!\left(\frac{11}{3}N_c - \frac{4}{3}T_F n_f\right) = -\frac{g_s^3}{16\pi^2}\!\left(11 - \frac{2}{3}n_f\right), \qquad \alpha_s(Q^2) = \frac{4\pi}{\left(11 - \frac{2}{3}n_f\right)\ln(Q^2/\Lambda_{\text{QCD}}^2)}",
         "eq_plain_read": "For SU(3) color (N_c = 3), gluon self-interaction anti-screens (+11) stronger than n_f = 6 quark flavors screen (−4), making β_0 = 7 > 0 so α_s shrinks logarithmically at high energy!",
-        "eq_terms": [
-            (r"+\frac{11}{3}N_c = +11", "Gluon anti-screening", "Paramagnetic spin-1 gluon color dipole alignment (+4N_c) minus convective diamagnetic screening (−⅓N_c) = +11/3 N_c!"),
-            (r"-\frac{2}{3}n_f", "Quark screening", "Virtual q̄q pairs screen color just like e⁺e⁻ pairs in QED; asymptotic freedom survives as long as n_f ≤ 16!"),
-            (r"\Lambda_{\text{QCD}} = \mu\,\exp\!\left(-\frac{2\pi}{\beta_0\alpha_s(\mu)}\right)", "Dim. transmutation", "Massless classical QCD is scale-invariant, yet quantum RG running trades dimensionless α_s(μ) for a physical scale Λ_QCD ≈ 210 MeV!"),
+        "symbol_rows": [
+            {"sym_id": "sym-beta-gamma", "west": r"\beta(g_s) = \mu\frac{dg_s}{d\mu}", "east": r"\beta(g_s) = \mu\frac{dg_s}{d\mu}", "plain": "Rate of change of strong coupling g_s with energy scale μ (negative = weaker in UV!)."},
+            {"sym_id": "sym-casimir-catf", "plain": "N_c = C_A = 3 colors, Dynkin index T_F = ½, and n_f active quark flavors with m_q < Q."},
+            {"sym_id": "sym-alpha-s-lqcd", "plain": "Running strong fine-structure constant α_s(Q²) and infrared confinement scale Λ_QCD ≈ 210 MeV."},
+            {"sym_id": "sym-ecm-mom", "west": r"Q^2", "east": r"Q^2", "dim": "[E]^2", "name": "Positive momentum-transfer scale Q²", "plain": "Hard scattering probe scale (e.g. Q = M_Z = 91.2 GeV gives α_s = 0.1180)."},
         ],
         "grad_derivation": [
             r"1. Compute \(\overline{\text{MS}}\) 1-loop counterterms for gluon self-energy \(\delta_3\), quark self-energy \(\delta_2\), and quark-gluon vertex \(\delta_1\) in Feynman gauge (\(\xi=1\)): \(\delta_3 = \frac{g^2}{16\pi^2}\left(\frac{5}{3}C_A - \frac{4}{3}T_F n_f\right)\frac{2}{\epsilon}\), \(\delta_2 = -\frac{g^2}{16\pi^2}C_F\frac{2}{\epsilon}\), \(\delta_1 = -\frac{g^2}{16\pi^2}(C_F + C_A)\frac{2}{\epsilon}\).",
@@ -337,6 +614,12 @@ STOPS_PART2 = [
             "hint": "Use 1/α_s(Q) = 1/α_s(M_Z) + (β_0 / 2π) ln(Q / M_Z) with β_0 = 11 − 2(6)/3 = 7.",
             "solution": r"With \(n_f = 6\), \(\beta_0 = 11 - \frac{2}{3}(6) = 7\). Start from \(\alpha_s^{-1}(91.2\text{ GeV}) = \frac{1}{0.118} = 8.475\). Evolve to \(Q = 1000\text{ GeV}\) (\(\ln\frac{1000}{91.2} = 2.395\)): \(\alpha_s^{-1}(1000\text{ GeV}) = 8.475 + \frac{7}{2\pi}(2.395) = 8.475 + 2.668 = 11.143 \implies \alpha_s(1\text{ TeV}) \approx 0.0897\)! Notice how noticeably weaker the strong force becomes at LHC TeV scales.",
         },
+        "readings": [
+            {"badge": "Free PDF · Tong SM Ch.1", "title": "David Tong Standard Model Notes (Ch. 1: Quantum Chromodynamics)", "why": "Lucid walkthrough of asymptotic freedom, confinement, and chiral symmetry breaking.", "url": "https://www.damtp.cam.ac.uk/user/tong/sm/standardmodel.pdf"},
+            {"badge": "Free PDF · Srednicki Ch.73", "title": "Mark Srednicki QFT Draft (Ch. 73: The Nonabelian Beta Function)", "why": "Complete 1-loop gluon + ghost + fermion counterterm calculation in MS-bar.", "url": "https://web.physics.ucsb.edu/~mark/ms-qft-DRAFT.pdf"},
+            {"badge": "Nobel", "title": "David Gross's 2004 Nobel Lecture: The Discovery of Asymptotic Freedom", "why": "Thrilling historical story of SLAC scaling and the 1973 minus-sign breakthrough.", "url": "https://www.nobelprize.org/prizes/physics/2004/gross/lecture/"},
+            {"badge": "PDG", "title": "PDG Quantum Chromodynamics Review & World α_s(Q) Summary Plot", "why": "Latest multi-loop α_s(M_Z) world average from lattice, tau decays, and LHC jets.", "url": "https://pdg.lbl.gov/"},
+        ],
     },
     {
         "id": "stop-21",
@@ -346,16 +629,47 @@ STOPS_PART2 = [
         "plate_id": "p10",
         "lab_id": "higgs",
         "title": "Spontaneous Symmetry Breaking, Goldstone’s Theorem & the Higgs Mechanism",
-        "plain_hook": "How can the laws of physics (the Lagrangian L) be 100% symmetric while the world we observe has massive W± and Z⁰ bosons? Because the VACUUM |Ω⟩ breaks the symmetry—just like a ferromagnet picking a magnetization direction below its Curie temperature! For a global symmetry, rolling around the Mexican-hat trough creates massless Goldstone bosons; for a LOCAL gauge symmetry, those Goldstone bosons get ‘eaten’ to become the 3rd (longitudinal) polarization of massive spin-1 gauge bosons!",
-        "book_merge": "Merged Tong Standard Model Ch. 2 (clearest physical analogy between superconductors/Meissner effect and the relativistic Higgs mechanism) with Srednicki Ch. 32, 84–85 (unitary vs R_ξ gauge Goldstone propagators).",
+        "digest": [
+            "Explains how gauge bosons acquire mass without violating gauge symmetry: a Mexican-hat scalar condensate v ≠ 0 feeds its massless Goldstone modes into the longitudinal polarizations of spin-1 fields.",
+            "Merges Tong Standard Model Ch. 2 (superconductor Meissner analogy) with Srednicki Ch. 32 & 84–85 (unitary vs. R_ξ gauge Goldstone propagators).",
+        ],
+        "prereqs": [{"stop": "stop-02", "label": "Stop 02 · Continuous Symmetries"}, {"stop": "stop-12", "label": "Stop 12 · Massless Spin-1"}, {"stop": "stop-18", "label": "Stop 18 · Gauge Covariant D_μ"}],
+        "history": {
+            "era": "1960–1964 & 2012 · CHICAGO, BRUSSELS, EDINBURGH, LONDON & CERN",
+            "headline": "Superconductors taught particle physicists how photons grow heavy—leading to the 2012 CERN discovery",
+            "story": "In 1960–1961, Yoichiro Nambu and Jeffrey Goldstone showed that breaking a global continuous symmetry produces massless spin-0 bosons—seemingly ruling out heavy weak bosons! Condensed-matter physicist Philip Anderson pointed out in 1962 that inside a BCS superconductor, photons DO acquire an effective mass (Meissner effect). In summer 1964, Englert–Brout, Peter Higgs, and Guralnik–Hagen–Kibble proved relativistically that local gauge fields eat Goldstone bosons and leave behind a massive scalar boson, discovered at 125.1 GeV at CERN on July 4, 2012.",
+        },
+        "subtopics": [
+            {
+                "num": "21.1",
+                "title": "Global SSB: rolling into the Mexican-hat trough creates massless Goldstone bosons",
+                "body": r"When \(V(\Phi) = -\mu^2|\Phi|^2 + \lambda|\Phi|^4\) has negative curvature at \(\Phi = 0\), the ground state sits anywhere on the circle \(|\Phi| = v/\sqrt{2}\) with \(v = \sqrt{\mu^2/\lambda}\). Radial oscillations \(h(x)\) climb the steep potential walls with mass \(m_h = \sqrt{2\lambda}\,v\), while angular oscillations \(\pi(x)\) roll around the flat circular trough effortlessly with mass **zero** (Goldstone's theorem)!",
+                "hist_note": "Pions (π±, π⁰) in nuclear physics are approximate Nambu–Goldstone bosons of broken chiral quark symmetry!",
+            },
+            {
+                "num": "21.2",
+                "title": "Local gauge SSB: unitary gauge 'eats' π(x) to build the 3rd spin-1 polarization",
+                "body": r"Couple \(\Phi(x) = \frac{v+h(x)}{\sqrt{2}}e^{i\pi(x)/v}\) to a local gauge field \(A_\mu\). Because \(e^{i\pi(x)/v}\) IS a local phase rotation, a gauge transformation (**unitary gauge**) absorbs \(\pi(x)\) completely! Inside \(|D_\mu\Phi|^2\), the constant condensate \(v\) turns \(|-ig A_\mu (v/\sqrt{2})|^2\) directly into a gauge-boson mass \(\frac{1}{2}(gv)^2 A_\mu A^\mu\)!",
+                "hist_note": "Count degrees of freedom: 2 (complex Φ) + 2 (massless A_μ) = 4 before SSB = 1 (massive h) + 3 (massive spin-1 A_μ) after SSB!",
+            },
+            {
+                "num": "21.3",
+                "title": "Unitary gauge vs. R_ξ gauge: why Higgs exchange saves 1 TeV W_L W_L unitarity",
+                "body": r"Without a physical Higgs boson \(h(x)\), scattering of longitudinal massive vector bosons \(W_L^+ W_L^- \to W_L^+ W_L^-\) grows as \(E^2/v^2\) and violates probability unitarity around \(1.2\text{ TeV}\)! Exchanging the Higgs boson (coupled proportional to mass, \(g M_W\)) cancels that \(E^2\) growth identically, while \(R_\xi\) gauges keep propagators falling as \(1/p^2\) in loops.",
+                "hist_note": "This 'no-lose unitarity theorem' (Lee, Quigg, Thacker 1977) guaranteed the LHC would find either the Higgs or new TeV dynamics.",
+            },
+        ],
         "eq_title": "Mexican-Hat Potential, Vacuum Shift & Gauge Boson Mass Generation",
         "eq_west": r"\mathcal{L} = |D_\mu\Phi|^2 - V(\Phi), \quad V(\Phi) = -\mu^2|\Phi|^2 + \lambda|\Phi|^4 \implies \Phi(x) = \frac{v + h(x)}{\sqrt{2}}\,e^{i\pi(x)/v}, \quad m_A = g v, \quad m_h = \sqrt{2\lambda}\,v",
         "eq_east": r"\mathcal{L} = -|D_\mu\Phi|^2 - V(\Phi), \quad V(\Phi) = -\mu^2|\Phi|^2 + \lambda|\Phi|^4 \implies \Phi(x) = \frac{v + h(x)}{\sqrt{2}}\,e^{i\pi(x)/v}, \quad m_A = g v, \quad m_h = \sqrt{2\lambda}\,v",
         "eq_plain_read": "When the quadratic coefficient flips negative (−μ² < 0), the minimum jumps from Φ = 0 to a circle |Φ| = v/√2 with v = √(μ²/λ); expanding |D_μ Φ|² around v immediately turns |(−ig A_μ)(v/√2)|² into ½(gv)² A_μ A^μ!",
-        "eq_terms": [
-            (r"v = \sqrt{\mu^2/\lambda}", "[E]^1", "Vacuum Expectation Value (VEV): ⟨Ω|Φ|Ω⟩ = v/√2 ≠ 0 (v = 246.22 GeV in the Standard Model!)."),
-            (r"\pi(x)", "Goldstone mode", "Angular oscillation along the flat trough V'(v)=0 → massless! In unitary gauge, a local U(1) rotation Φ → e^{−iπ(x)/v}Φ absorbs π(x) completely into A_μ!"),
-            (r"h(x)", "Higgs boson", "Radial oscillation climbing the steep walls of the Mexican hat with mass m_h = √(2λ) v (= 125.10 GeV at LHC!)."),
+        "symbol_rows": [
+            {"sym_id": "sym-phi-complex", "plain": "Complex gauge-charged scalar field parameterized around v into radial h(x) and phase π(x)."},
+            {"sym_id": "sym-cov-deriv-qed", "west": r"D_\mu\Phi = (\partial_\mu - ig A_\mu)\Phi", "east": r"D_\mu\Phi = (\partial_\mu - ig A_\mu)\Phi", "plain": "Covariant derivative whose |D_μ ⟨Φ⟩|² kinetic term generates the vector boson mass!"},
+            {"sym_id": "sym-higgs-mu2", "plain": "Negative quadratic curvature parameter driving spontaneous symmetry breaking."},
+            {"sym_id": "sym-lambda-quartic", "plain": "Positive quartic coupling stabilizing V(Φ) at large field values."},
+            {"sym_id": "sym-vev-v-mh", "plain": "Vacuum expectation value v = √(μ²/λ) and radial Higgs boson h(x) of mass m_h = √(2λ) v."},
+            {"sym_id": "sym-pi-goldstone", "plain": "Would-be massless Nambu–Goldstone mode absorbed into longitudinal A_μ in unitary gauge."},
         ],
         "grad_derivation": [
             r"1. **Goldstone’s Theorem (Global)**: If continuous symmetry group \(G\) breaks spontaneously to subgroup \(H\) preserving the vacuum, each broken generator \(T^{\hat{a}} \notin \mathfrak{h}\) (\(T^{\hat{a}}|v\rangle \neq 0\)) moves along a flat equipotential direction \(\frac{\partial^2 V}{\partial\pi^{\hat{a}}\partial\pi^{\hat{b}}}\big|_v = 0\), giving \(\dim(G) - \dim(H)\) strictly massless spin-0 Nambu–Goldstone bosons!",
@@ -379,6 +693,11 @@ STOPS_PART2 = [
             "hint": "A complex doublet has 2 complex = 4 real scalars; count 4 massless gauge bosons before SSB vs 3 massive (W⁺, W⁻, Z⁰) + 1 massless (γ) after SSB.",
             "solution": r"**Before SSB:** Complex doublet \(H\) has \(4\) real scalar dof + \(4\) massless gauge bosons (\(W^1,W^2,W^3,B\), each with \(2\) transverse helicities) \(= 4 + 4\times 2 = 12\) real dof. **Symmetry breaking:** \(\dim(SU(2)\times U(1)) - \dim(U(1)_{\text{em}}) = 4 - 1 = 3\) broken generators \(\implies 3\) Goldstone bosons eaten! **After SSB:** \(1\) remaining real Higgs boson \(h(x)\) (\(1\) dof) + \(3\) massive spin-1 bosons \(W^+, W^-, Z^0\) (\(3\times 3 = 9\) dof) + \(1\) massless photon \(\gamma\) (\(2\) dof) \(= 1 + 9 + 2 = 12\) real dof!",
         },
+        "readings": [
+            {"badge": "Free PDF · Tong SM Ch.2", "title": "David Tong Standard Model Notes (Ch. 2: Symmetry Breaking & The Higgs Mechanism)", "why": "Clearest physical bridge from Landau–Ginzburg superconductors to relativistic Higgs.", "url": "https://www.damtp.cam.ac.uk/user/tong/sm/standardmodel.pdf"},
+            {"badge": "Free PDF · Srednicki Ch.84–85", "title": "Mark Srednicki QFT Draft (Ch. 84–85: Spontaneous Breaking of Gauge Symmetries)", "why": "Side-by-side unitary gauge vs R_ξ gauge Feynman rules.", "url": "https://web.physics.ucsb.edu/~mark/ms-qft-DRAFT.pdf"},
+            {"badge": "Nobel", "title": "François Englert & Peter Higgs 2013 Nobel Lectures", "why": "Original 1964 perspectives on evading Goldstone's theorem.", "url": "https://www.nobelprize.org/prizes/physics/2013/summary/"},
+        ],
     },
     {
         "id": "stop-22",
@@ -388,16 +707,45 @@ STOPS_PART2 = [
         "plate_id": "p10",
         "lab_id": "higgs",
         "title": "Electroweak Unification: Glashow–Weinberg–Salam SU(2)_L × U(1)_Y → U(1)_em",
-        "plain_hook": "Now assemble the real Electroweak sector! Weak interactions violate parity maximally (only left-handed particles feel W±), so left-handed fermions form SU(2)_L doublets while right-handed fermions are SU(2)_L singlets. Giving the hypercharge-½ Higgs doublet H a VEV ⟨H⟩ = (0, v/√2)^T mixes W_μ³ and B_μ through Weinberg’s weak mixing angle θ_W into a MASSLESS photon A_μ and a HEAVY neutral Z_μ⁰—predicting M_W = M_Z cosθ_W before W and Z were ever seen at CERN!",
-        "book_merge": "Merged Schwartz Ch. 29 (complete GWS diagonalization, custodial SU(2), & Z-pole precision observables) with Tong Standard Model Ch. 3 and Srednicki Ch. 87.",
+        "digest": [
+            "Assembles the real chiral Electroweak Standard Model: rotating W_μ^3 and B_μ by Weinberg's angle θ_W keeps the photon strictly massless while predicting M_W = M_Z cosθ_W and Yukawa fermion masses.",
+            "Merges Schwartz Ch. 29 (GWS diagonalization, custodial SU(2), Z-pole precision) with Tong Standard Model Ch. 3 and Srednicki Ch. 87.",
+        ],
+        "prereqs": [{"stop": "stop-10", "label": "Stop 10 · Chiral ψ_L vs ψ_R"}, {"stop": "stop-21", "label": "Stop 21 · Higgs Mechanism"}],
+        "history": {
+            "era": "1961–1983 · COPENHAGEN, MIT, IMPERIAL COLLEGE & CERN",
+            "headline": "Weinberg's 3-page 1967 paper received almost ZERO citations for four years—then predicted Z⁰ and W± dead-on",
+            "story": "Sheldon Glashow proposed SU(2)_L × U(1)_Y mixing in 1961, and Steven Weinberg (1967, 'A Model of Leptons') and Abdus Salam (1968) married it to the Higgs condensate. Almost everyone ignored the paper as unrenormalizable until 't Hooft's 1971 proof! Two years later CERN's Gargamelle bubble chamber discovered neutral Z⁰ currents, and in 1983 Carlo Rubbia and Simon van der Meer found the W± (80.4 GeV) and Z⁰ (91.2 GeV) bosons right where M_W = M_Z cosθ_W predicted.",
+        },
+        "subtopics": [
+            {
+                "num": "22.1",
+                "title": "Why bare fermion and W masses are forbidden by chiral SU(2)_L × U(1)_Y",
+                "body": r"Experimentally, \(W^\pm\) bosons couple ONLY to left-handed fermions: \(Q_L = (u_L, d_L)^T\) and \(L_L = (\nu_L, e_L)^T\) are \(SU(2)_L\) doublets, whereas \(u_R, d_R, e_R\) are \(SU(2)_L\) singlets! Therefore a bare Dirac mass \(-m\bar{\psi}_L\psi_R\) is NOT gauge-invariant—without the Higgs doublet \(H\), every quark, electron, and \(W/Z\) boson in the universe would be strictly massless!",
+                "hist_note": "Electric charge is related to weak isospin T^3 and hypercharge Y by Q = T^3 + Y.",
+            },
+            {
+                "num": "22.2",
+                "title": "Weinberg angle θ_W mixes W_μ³ and B_μ into massive Z⁰ and massless photon γ",
+                "body": r"Evaluating \(|D_\mu\langle H\rangle|^2\) on \(\langle H\rangle = \frac{1}{\sqrt{2}}\binom{0}{v}\) gives \(\frac{1}{4}g^2 v^2 W_\mu^+ W^{-\mu} + \frac{1}{8}v^2(g W_\mu^3 - g' B_\mu)^2\). Rotating by \(\tan\theta_W = g'/g\) makes \(Z_\mu = \cos\theta_W W_\mu^3 - \sin\theta_W B_\mu\) heavy (\(M_Z = M_W/\cos\theta_W\)) while the orthogonal photon \(A_\mu\) stays **exact mass zero** because \(Q\langle H\rangle = (-\frac{1}{2}+\frac{1}{2})\langle H\rangle = 0\)!",
+                "hist_note": "Notice g > e: the 'weak' force is intrinsically stronger than electromagnetism—it only looks weak at low energies because M_W = 80.4 GeV suppresses 1/(q² − M_W²)!",
+            },
+            {
+                "num": "22.3",
+                "title": "Yukawa couplings give fermions mass m_f = y_f v/√2 using H and conjugate H̃",
+                "body": r"Contracting the \(SU(2)_L\) doublet \(\bar{Q}_L\) with the Higgs doublet \(H\) (\(Y = +\frac{1}{2}\)) builds a gauge-invariant interaction \(-y_d \bar{Q}_L H d_R \to -\frac{y_d v}{\sqrt{2}}\bar{d}_L d_R\) for down-type quarks and charged leptons. Up-type quarks \(u_R\) (\(Y = +\frac{2}{3}\)) require the conjugate doublet \(\tilde{H} = i\sigma^2 H^*\) (\(Y = -\frac{1}{2}\)), predicting Higgs decay couplings strictly proportional to mass \(m_f/v\)!",
+                "hist_note": "LHC measurements of h → tt̄, bb̄, τ⁺τ⁻, μ⁺μ⁻ fall on a straight line vs particle mass across 3 orders of magnitude.",
+            },
+        ],
         "eq_title": "Electroweak Gauge Boson Mixing, Masses & Gell-Mann–Nishijima Relation",
         "eq_west": r"\begin{pmatrix} Z_\mu \\ A_\mu \end{pmatrix} = \begin{pmatrix} \cos\theta_W & -\sin\theta_W \\ \sin\theta_W & \cos\theta_W \end{pmatrix}\!\begin{pmatrix} W_\mu^3 \\ B_\mu \end{pmatrix}, \quad M_W = \tfrac{1}{2}gv, \quad M_Z = \tfrac{1}{2}\sqrt{g^2+g'^2}\,v = \frac{M_W}{\cos\theta_W}, \quad Q = T^3 + Y",
         "eq_east": r"\begin{pmatrix} Z_\mu \\ A_\mu \end{pmatrix} = \begin{pmatrix} \cos\theta_W & -\sin\theta_W \\ \sin\theta_W & \cos\theta_W \end{pmatrix}\!\begin{pmatrix} W_\mu^3 \\ B_\mu \end{pmatrix}, \quad M_W = \tfrac{1}{2}gv, \quad M_Z = \tfrac{1}{2}\sqrt{g^2+g'^2}\,v = \frac{M_W}{\cos\theta_W}, \quad Q = T^3 + Y",
         "eq_plain_read": "Because the lower component of ⟨H⟩ has T³ = −½ and Y = +½, electric charge Q = T³ + Y annihilates the vacuum (Q⟨H⟩ = 0), keeping the photon strictly massless while W± and Z⁰ soak up the 246 GeV condensate!",
-        "eq_terms": [
-            (r"\tan\theta_W = \frac{g'}{g}", "Weinberg angle", "sin²θ_W ≈ 0.2312; electric charge satisfies e = g sinθ_W = g' cosθ_W (so g > e: the ‘weak’ force is only weak at low energy because M_W = 80.4 GeV is heavy!)."),
-            (r"W_\mu^\pm = \frac{1}{\sqrt{2}}(W_\mu^1 \mp i W_\mu^2)", "Charged currents", "Couples purely to V−A left-handed doublets: (g/√2) W_μ⁺ (ν̄_L γ^μ e_L + ū_L γ^μ d'_L) + h.c."),
-            (r"J_Z^\mu = J^{3\mu} - \sin^2\theta_W J_{\text{em}}^\mu", "Neutral current", "Predicted by GWS in 1967 and discovered at CERN Gargamelle in 1973—acts on BOTH L and R with chiral asymmetry!"),
+        "symbol_rows": [
+            {"sym_id": "sym-ew-bosons", "plain": "Neutral gauge interaction eigenstates (W_μ^3, B_μ) rotated into physical mass eigenstates (Z_μ, A_μ)."},
+            {"sym_id": "sym-theta-w-qty", "plain": "Weinberg weak mixing angle (sin²θ_W ≈ 0.2312) and unbroken electric charge Q = T^3 + Y."},
+            {"sym_id": "sym-lie-ta-fabc", "west": r"g,\; g'", "east": r"g,\; g'", "name": "SU(2)_L & U(1)_Y gauge couplings", "plain": "Dimensionless weak-isospin (g ≈ 0.65) and hypercharge (g' ≈ 0.36) couplings with e = g sinθ_W."},
+            {"sym_id": "sym-vev-v-mh", "west": r"v \approx 246.22\text{ GeV},\; M_W,\; M_Z", "east": r"v \approx 246.22\text{ GeV},\; M_W,\; M_Z", "plain": "Electroweak Higgs VEV setting M_W = 80.37 GeV and M_Z = 91.19 GeV."},
         ],
         "grad_derivation": [
             r"1. Evaluate \(|D_\mu\langle H\rangle|^2\) with \(D_\mu = \partial_\mu - ig W_\mu^a\frac{\sigma^a}{2} - ig' Y B_\mu\) (\(Y_H = +\frac{1}{2}\)) on \(\langle H\rangle = \frac{1}{\sqrt{2}}\binom{0}{v}\): \(\left|-\frac{igv}{2\sqrt{2}}\binom{W_\mu^1 - iW_\mu^2}{-W_\mu^3 + \frac{g'}{g}B_\mu}\right|^2\).",
@@ -421,6 +769,11 @@ STOPS_PART2 = [
             "hint": "Check total U(1)_Y hypercharge conservation (Y_total = 0) of Q̄_L H d_R vs Q̄_L H̃ u_R given Y(Q_L) = +1/6, Y(u_R) = +2/3, Y(d_R) = −1/3.",
             "solution": r"Since \(\bar{Q}_L\) has \(Y = -\frac{1}{6}\) and \(d_R\) has \(Y = -\frac{1}{3}\), \(\bar{Q}_L H d_R\) has total hypercharge \(-\frac{1}{6} + \frac{1}{2} - \frac{1}{3} = 0\) (and its VEV sits in the lower component, multiplying \(d_L\)!). For \(u_R\) (\(Y = +\frac{2}{3}\)), \(\bar{Q}_L H u_R\) would have \(Y = -\frac{1}{6} + \frac{1}{2} + \frac{2}{3} = +1 \neq 0\)! Using \(\tilde{H} = i\sigma^2 H^*\) (which still transforms as a true \(SU(2)_L\) doublet because \(2 \cong \bar{2}\) in \(SU(2)\)!) flips hypercharge to \(Y(\tilde{H}) = -\frac{1}{2}\) so \(-\frac{1}{6} - \frac{1}{2} + \frac{2}{3} = 0\), AND places \(v/\sqrt{2}\) in the UPPER slot to give \(m_u \bar{u}_L u_R\)!",
         },
+        "readings": [
+            {"badge": "Free PDF · Tong SM Ch.3", "title": "David Tong Standard Model Notes (Ch. 3: Electroweak Unification)", "why": "Walks through every hypercharge assignment, W/Z mixing step, and Z-pole coupling.", "url": "https://www.damtp.cam.ac.uk/user/tong/sm/standardmodel.pdf"},
+            {"badge": "Free PDF · Srednicki Ch.87–88", "title": "Mark Srednicki QFT Draft (Ch. 87–88: Standard Model Electroweak & Yukawa Sectors)", "why": "Complete Lagrangian diagonalization in 2-component Weyl notation.", "url": "https://web.physics.ucsb.edu/~mark/ms-qft-DRAFT.pdf"},
+            {"badge": "Nobel", "title": "Steven Weinberg's 1979 Nobel Lecture: Conceptual Foundations of the Unified Theory", "why": "Weinberg's own reflection on unifying weak and electromagnetic forces.", "url": "https://www.nobelprize.org/prizes/physics/1979/weinberg/lecture/"},
+        ],
     },
     {
         "id": "stop-23",
@@ -428,18 +781,48 @@ STOPS_PART2 = [
         "act": "act7",
         "crisis_flag": True,
         "plate_id": "p11",
-        "lab_id": "anomaly",
+        "lab_id": "higgs",
         "title": "Chiral Triangle Anomalies & Why Quarks + Leptons Cancel Each Other",
-        "plain_hook": "Here is one of the deepest miracles in all of theoretical physics: a classical symmetry of L can be DESTROYED at 1-loop by the quantum path-integral measure Dψ Dψ̄! For a global axial current (like pion decay π⁰ → γγ), Adler–Bell–Jackiw’s chiral anomaly is a triumph predicting Γ(π⁰ → γγ) ∝ N_c² (proving N_c = 3!). But if a LOCAL GAUGE symmetry has a triangle anomaly, Ward identities break, negative-norm ghosts wake up, and the entire QFT becomes inconsistent—unless ∑_L Tr(T^a{T^b,T^c}) = ∑_R Tr(T^a{T^b,T^c})! In the Standard Model, quarks alone FAIL and leptons alone FAIL—they cancel ONLY when combined generation by generation!",
-        "book_merge": "Merged Tong Gauge Theory Ch. 5 & Standard Model Ch. 3.4 (Fujikawa path-integral Jacobian & anomaly cancellation clarity) with Schwartz Ch. 30 and Peskin Ch. 19.",
+        "digest": [
+            "Reveals how the quantum path-integral measure Dψ Dψ̄ breaks classical chiral symmetries at 1-loop—explaining neutral pion decay π⁰ → γγ AND locking quark fractional charges to electron charge via N_c = 3!",
+            "Merges Tong Gauge Theory Ch. 5 & Standard Model Ch. 3.4 (Fujikawa measure & SM cancellation) with Schwartz Ch. 30 and Peskin Ch. 19.",
+        ],
+        "prereqs": [{"stop": "stop-14", "label": "Stop 14 · 1-Loop Regularization"}, {"stop": "stop-22", "label": "Stop 22 · Chiral Hypercharges"}],
+        "history": {
+            "era": "1969–1979 · PRINCETON, CERN, ORSAY & TOKYO",
+            "headline": "A 'failed' theorem on pion decay revealed why the proton and electron have equal and opposite charge",
+            "story": "In 1967, Sutherland and Veltman proved from classical current conservation that neutral pions shouldn't decay to two photons (π⁰ → γγ)—contradicting experiment by 3 orders of magnitude! In 1969, Stephen Adler and John Bell & Roman Jackiw discovered that 1-loop fermion triangle diagrams violate classical axial conservation by (e²/16π²) εF F, rescuing π⁰ → γγ if N_c = 3. In 1972, Bouchiat, Iliopoulos, and Meyer proved quarks and leptons miraculously cancel fatal gauge anomalies against each other!",
+        },
+        "subtopics": [
+            {
+                "num": "23.1",
+                "title": "Fujikawa's insight: S[ψ] is invariant, but the path-integral measure Dψ Dψ̄ is NOT!",
+                "body": r"How can a symmetry of the classical Lagrangian fail in QFT? Kazuo Fujikawa (1979) showed that under a chiral rotation \(\psi \to e^{i\alpha(x)\gamma^5}\psi\), \(\mathcal{L}_{\text{massless}}\) is invariant, yet the infinite-dimensional Jacobian of \(\mathcal{D}\psi\,\mathcal{D}\bar{\psi}\) equals \(\exp(-i\int\alpha\frac{e^2}{16\pi^2}\epsilon^{\mu\nu\rho\sigma}F_{\mu\nu}F_{\rho\sigma}) \neq 1\)!",
+                "hist_note": "In DimReg, γ^5 and ε^{μνρσ} are strictly 4-dimensional—naive {γ^5, γ^μ} = 0 in d ≠ 4 misses the anomaly!",
+            },
+            {
+                "num": "23.2",
+                "title": "Global anomaly = good physics (π⁰ → γγ); Gauge anomaly = fatal unitarity death",
+                "body": r"When an **ungauged global** symmetry (like axial \(U(1)_A\)) has an anomaly, nothing breaks mathematically—instead it predicts real rates like \(\Gamma(\pi^0\to\gamma\gamma) \propto N_c^2\)! When a **local gauge** symmetry has a 3-boson triangle anomaly, Ward identities \(k_\mu\mathcal{M}^\mu = 0\) fail at 1-loop, waking up negative-probability longitudinal gauge ghosts!",
+                "hist_note": "Adler–Bardeen's theorem proves the triangle anomaly is 1-loop exact: if A^{abc} = 0 at 1-loop, it vanishes to ALL loop orders!",
+            },
+            {
+                "num": "23.3",
+                "title": "Quarks + leptons cancel [SU(2)_L]² U(1)_Y and [U(1)_Y]³ ONLY for N_c = 3",
+                "body": r"Test one Standard Model generation! Quarks alone give \(\mathcal{A}[SU(2)^2 U(1)] \propto N_c(\frac{1}{6}) = +\frac{1}{2} \neq 0\); leptons alone give \(-\frac{1}{2} \neq 0\). Together, \(\frac{N_c}{6} - \frac{1}{2} = 0\) **if and only if \(N_c = 3\)**! That exact cancellation explains charge quantization (why hydrogen atoms are electrically neutral) and predicted the top quark as soon as \(b\) and \(\tau\) were found!",
+                "hist_note": "Try changing N_c from 3 to 2 or 4 in Lab 5 (Anomaly Auditor) and watch the gauge triangles blow up!",
+            },
+        ],
         "eq_title": "Adler–Bell–Jackiw Axial Anomaly & Standard Model Gauge Anomaly Cancellation",
         "eq_west": r"\partial_\mu j^{\mu 5} = \frac{e^2}{16\pi^2}\,\epsilon^{\mu\nu\rho\sigma}F_{\mu\nu}F_{\rho\sigma}, \qquad \mathcal{A}^{abc} = \sum_{\text{left}} \operatorname{Tr}\!\big(T^a\{T^b, T^c\}\big) - \sum_{\text{right}} \operatorname{Tr}\!\big(T^a\{T^b, T^c\}\big) = 0",
         "eq_east": r"\partial_\mu j^{\mu 5} = \frac{e^2}{16\pi^2}\,\epsilon^{\mu\nu\rho\sigma}F_{\mu\nu}F_{\rho\sigma}, \qquad \mathcal{A}^{abc} = \sum_{\text{left}} \operatorname{Tr}\!\big(T^a\{T^b, T^c\}\big) - \sum_{\text{right}} \operatorname{Tr}\!\big(T^a\{T^b, T^c\}\big) = 0",
         "eq_plain_read": "At 1-loop, chiral fermions circulating in a 3-boson triangle diagram ruin gauge invariance UNLESS the cubic trace of generators vanishes identically across every single family of quarks and leptons!",
-        "eq_terms": [
-            (r"\epsilon^{\mu\nu\rho\sigma}F_{\mu\nu}F_{\rho\sigma} = -8\vec{E}\cdot\vec{B}", "Topological density", "Total 4-divergence ∂_μ K^μ whose integral measures topological instanton charge; γ⁵ has no naive d ≠ 4 continuation!"),
-            (r"[SU(3)_c]^2 U(1)_Y", "2N_c Y_Q − N_c(Y_u+Y_d)=0", "2(1/6) − (2/3 − 1/3) = 1/3 − 1/3 = 0!"),
-            (r"[SU(2)_L]^2 U(1)_Y \;\text{\&}\; [U(1)_Y]^3", "Quark–Lepton lock!", "SU(2)²U(1): N_c Y_Q + Y_L = 3(1/6) + (−1/2) = 0! If N_c weren’t 3, the hydrogen atom wouldn’t be electrically neutral!"),
+        "symbol_rows": [
+            {"sym_id": "sym-axial-anom", "plain": "Axial 4-current j^{μ5} = ψ̄γ^μγ^5ψ and gauge triangle anomaly tensor A^{abc}."},
+            {"sym_id": "sym-loop-16pi2", "west": r"\frac{e^2}{16\pi^2}", "east": r"\frac{e^2}{16\pi^2}", "plain": "Exact 1-loop topological coefficient (unrenormalized at 2+ loops by Adler–Bardeen!)."},
+            {"sym_id": "sym-levi-eps4", "plain": "4D totally antisymmetric Levi-Civita tensor contracting F_{μν}F_{ρσ} into −8 E⃗·B⃗."},
+            {"sym_id": "sym-f-abelian", "plain": "Electromagnetic (or Yang–Mills) field-strength tensor attached to two external triangle legs."},
+            {"sym_id": "sym-lie-ta-fabc", "west": r"T^a,\; \{T^b, T^c\}", "east": r"T^a,\; \{T^b, T^c\}", "plain": "Symmetric cubic trace over SU(3)_c × SU(2)_L × U(1)_Y generators of left vs right fermions."},
         ],
         "grad_derivation": [
             r"1. **Fujikawa’s Method**: Under a local chiral rotation \(\psi \to e^{i\alpha(x)\gamma^5}\psi\), the classical action shifts by \(-\int\alpha\,\partial_\mu j^{\mu 5}\), BUT the fermionic path-integral measure \(\mathcal{D}\psi\,\mathcal{D}\bar{\psi}\) picks up a non-trivial regularized Jacobian \(\exp\!\left(-2i\int d^4x\,\alpha(x)\sum_n \phi_n^\dagger\gamma^5 e^{-\lambda_n^2/M^2}\phi_n\right) = \exp\!\left(-i\int\alpha\frac{e^2}{16\pi^2}\epsilon^{\mu\nu\rho\sigma}F_{\mu\nu}F_{\rho\sigma}\right)\)!",
@@ -463,6 +846,11 @@ STOPS_PART2 = [
             "hint": "Count multiplicity (N_c × dim SU(2)) for each multiplet: Q_L has 2N_c, u_R & d_R have N_c each, L_L has 2, e_R has 1.",
             "solution": r"Compute \(\sum_L Y - \sum_R Y = \big[2N_c(\frac{1}{6}) + 2(-\frac{1}{2})\big] - \big[N_c(\frac{2}{3}) + N_c(-\frac{1}{3}) + 1(-1)\big] = \left(\frac{N_c}{3} - 1\right) - \left(\frac{N_c}{3} - 1\right) = 0\)! Notice that \([\text{Grav}]^2 U(1)_Y\) vanishes for any \(N_c\), BUT \([SU(2)_L]^2 U(1)_Y \propto N_c(\frac{1}{6}) + (-\frac{1}{2}) = \frac{N_c - 3}{6}\) vanishes **ONLY IF \(N_c = 3\)**!",
         },
+        "readings": [
+            {"badge": "Free PDF · Tong SM Ch.3.4", "title": "David Tong Standard Model Notes (Ch. 3.4: Gauge Anomalies & Charge Quantization)", "why": "Crystal-clear check of all 4 Standard Model anomaly equations.", "url": "https://www.damtp.cam.ac.uk/user/tong/sm/standardmodel.pdf"},
+            {"badge": "Free PDF · Srednicki Ch.75–77", "title": "Mark Srednicki QFT Draft (Ch. 75–77: Chiral Anomalies & Fujikawa's Method)", "why": "Detailed triangle-diagram and path-integral derivations.", "url": "https://web.physics.ucsb.edu/~mark/ms-qft-DRAFT.pdf"},
+            {"badge": "arXiv", "title": "Adel Bilal: Lectures on Anomalies (arXiv:0802.0634)", "why": "Definitive pedagogical graduate lectures on global, local, and gravitational anomalies.", "url": "https://arxiv.org/abs/0802.0634"},
+        ],
     },
     {
         "id": "stop-24",
@@ -470,18 +858,48 @@ STOPS_PART2 = [
         "act": "act7",
         "crisis_flag": False,
         "plate_id": "p12",
-        "lab_id": "anomaly",
+        "lab_id": "higgs",
         "title": "Flavor Physics, CKM CP Violation, Seesaw Neutrinos & The Complete Standard Model",
-        "plain_hook": "Why did nature copy-paste the fermion family THREE times? In 1973, Kobayashi and Maskawa realized a stunning algebraic fact: for 2 generations (Cabibbo), every complex phase in the quark mixing matrix can be rotated away by field redefinitions—so CP violation is IMPOSSIBLE! Only with N_g ≥ 3 generations does 1 irreducible physical CP-violating phase δ_CKM survive in V_CKM = U_L^{u†} U_L^d, predicting the entire 3rd generation (b, t, τ) years before discovery! Add Weinberg’s dimension-5 seesaw operator for tiny neutrino masses, and the graduate QFT journey stands complete.",
-        "book_merge": "Merged Tong Standard Model Ch. 4–5 (razor-sharp counting of CKM angles/phases, GIM kaon suppression, & Type-I seesaw) with Schwartz Ch. 29.3–29.4, 31 and Srednicki Ch. 88–90.",
+        "digest": [
+            "Completes the Standard Model by showing why CP violation requires ≥ 3 quark generations (V_CKM), how GIM unitarity suppresses flavor-changing neutral currents, and how Weinberg's d=5 seesaw gives neutrinos tiny masses.",
+            "Merges Tong Standard Model Ch. 4–5 (CKM phase counting, GIM kaons, Type-I seesaw) with Schwartz Ch. 29.3–29.4, 31 and Srednicki Ch. 88–90.",
+        ],
+        "prereqs": [{"stop": "stop-17", "label": "Stop 17 · Wilsonian EFT d=5"}, {"stop": "stop-22", "label": "Stop 22 · Yukawa Matrices"}, {"stop": "stop-23", "label": "Stop 23 · Anomaly-Free Generations"}],
+        "history": {
+            "era": "1964–1979 · BROOKHAVEN, HARVARD, KYOTO & SUPER-KAMIOKANDE",
+            "headline": "When only 3 quarks (u, d, s) were known, GIM predicted #4 and Kobayashi–Maskawa predicted #5 and #6!",
+            "story": "In 1964, Cronin and Fitch shocked physics by finding tiny CP violation in neutral kaon decays. In 1970, Glashow, Iliopoulos, and Maiani (GIM) predicted a 4th quark (charm) to cancel 1-loop K⁰ → μ⁺μ⁻ rates; in 1972 in Kyoto, postdocs Makoto Kobayashi and Toshihide Maskawa proved that 2 generations have ZERO physical CP phases, boldly predicting an entire 3rd generation (bottom & top)! Add Weinberg's 1979 dimension-5 seesaw operator for oscillating neutrinos, and the modern Standard Model was complete.",
+        },
+        "subtopics": [
+            {
+                "num": "24.1",
+                "title": "Misaligned up/down Yukawa diagonalization births V_CKM = U_L^{u†} U_L^d",
+                "body": r"The \(3\times 3\) Yukawa matrices \(Y^u\) and \(Y^d\) are arbitrary complex matrices! Rotating quarks to their physical mass basis via \(U_L^{u\dagger} Y^u U_R^u = \text{diag}\) and \(U_L^{d\dagger} Y^d U_R^d = \text{diag}\) cancels out of neutral \(Z^0\), \(\gamma\), and Higgs couplings (\(U_L^\dagger U_L = \mathbf{1}\), **no tree-level FCNCs**!), but leaves the mismatch \(V_{\text{CKM}} = U_L^{u\dagger} U_L^d\) inside charged \(W^\pm\) vertices!",
+                "hist_note": "Unitarity V†V = 1 also suppresses 1-loop K⁰–K̄⁰ box diagrams by (m_c² − m_u²)/M_W²—the GIM mechanism!",
+            },
+            {
+                "num": "24.2",
+                "title": "Kobayashi–Maskawa counting: why 2 families give 0 CP phases and 3 give 1",
+                "body": r"An \(N_g \times N_g\) unitary matrix has \(\frac{1}{2}N_g(N_g-1)\) real mixing angles and \(\frac{1}{2}N_g(N_g+1)\) complex phases. Redefining \(2N_g\) quark field phases absorbs \(2N_g - 1\) phases, leaving \(\frac{1}{2}(N_g-1)(N_g-2)\) irreducible physical **CP-violating phases**: \(0\) for \(N_g = 2\) (Cabibbo), and **exactly \(1\) phase \(\delta_{\text{CKM}}\)** for \(N_g = 3\)!",
+                "hist_note": "Note that SM CKM CP violation is ~10⁹ times too small to explain cosmic matter-antimatter baryogenesis—pointing to new physics!",
+            },
+            {
+                "num": "24.3",
+                "title": "Weinberg's d=5 seesaw operator explains why neutrinos are 10⁶× lighter than electrons",
+                "body": r"What lies beyond the \(d \le 4\) Standard Model? Using SM fields and gauge symmetries, there is **only one** operator at dimension \(d = 5\): Weinberg's \(\frac{c_{ij}}{\Lambda}(\bar{L}_{Li}\tilde{H})(\tilde{H}^T L_{Lj}^c)\)! Generated by integrating out heavy right-handed Majorana neutrinos of mass \(M_R \sim 10^{14}\text{ GeV}\), Higgs condensation sets \(m_\nu \sim v^2/M_R \approx 0.05\text{ eV}\)!",
+                "hist_note": "Neutrino oscillation experiments (Super-Kamiokande 1998, SNO 2001; 2015 Nobel Prize) gave our first direct glimpse of physics beyond d ≤ 4 SM.",
+            },
+        ],
         "eq_title": "CKM Quark Mixing, GIM Mechanism & Weinberg Dimension-5 Neutrino Seesaw",
         "eq_west": r"\mathcal{L}_{W\text{-quark}} = \frac{g}{\sqrt{2}}\,\bar{u}_{Li}\gamma^\mu\,(V_{\text{CKM}})_{ij}\,d_{Lj}\,W_\mu^+ + \text{h.c.}, \qquad \mathcal{L}_{d=5} = \frac{c_{ij}}{\Lambda}(\bar{L}_{Li}\tilde{H})(\tilde{H}^T L_{Lj}^c) \implies m_\nu \sim \frac{y_\nu^2 v^2}{M_R}",
         "eq_east": r"\mathcal{L}_{W\text{-quark}} = \frac{g}{\sqrt{2}}\,\bar{u}_{Li}\gamma^\mu\,(V_{\text{CKM}})_{ij}\,d_{Lj}\,W_\mu^+ + \text{h.c.}, \qquad \mathcal{L}_{d=5} = \frac{c_{ij}}{\Lambda}(\bar{L}_{Li}\tilde{H})(\tilde{H}^T L_{Lj}^c) \implies m_\nu \sim \frac{y_\nu^2 v^2}{M_R}",
         "eq_plain_read": "Diagonalizing non-aligned 3×3 Yukawa matrices Y_u and Y_d leaves V_CKM = U_L^{u†} U_L^d inside charged W± currents (with 3 angles + 1 CP phase), while neutral Z⁰ and Higgs couplings stay strictly flavor-diagonal at tree level!",
-        "eq_terms": [
-            (r"V_{\text{CKM}} = U_L^{u\dagger} U_L^d", "3×3 Unitary", "For N_g generations: ½N_g(N_g−1) real mixing angles and ½(N_g−1)(N_g−2) CP phases → 3 angles + 1 CP phase for N_g = 3!"),
-            (r"V^\dagger V = \mathbf{1}_3", "GIM mechanism", "Neutral currents Z⁰ stay flavor-diagonal (no tree-level s → d FCNC!), and 1-loop K⁰–K̄⁰ box diagrams cancel up to Δm_q²/M_W²—how Glashow, Iliopoulos & Maiani predicted the charm quark mass!"),
-            (r"m_\nu \approx \frac{y_\nu^2 v^2}{2M_R}", "Type-I Seesaw", "Integrating out heavy right-handed Majorana neutrinos M_R ~ 10¹⁴ GeV gives sub-eV active neutrino masses m_ν ~ 0.05 eV naturally!"),
+        "symbol_rows": [
+            {"sym_id": "sym-psi-chiral", "west": r"\bar{u}_{Li},\; d_{Lj},\; L_{Li}", "east": r"\bar{u}_{Li},\; d_{Lj},\; L_{Li}", "indices": "Generation i, j ∈ {1, 2, 3} ({u,c,t} and {d,s,b})", "plain": "Mass-eigenstate left-handed up/down quarks and lepton doublets."},
+            {"sym_id": "sym-ew-bosons", "west": r"W_\mu^+", "east": r"W_\mu^+", "plain": "Charged SU(2)_L weak boson mediating flavor-changing quark transitions."},
+            {"sym_id": "sym-ckm-seesaw", "plain": "3×3 unitary CKM matrix (3 angles + 1 CP phase) and Weinberg d=5 Majorana neutrino operator."},
+            {"sym_id": "sym-higgs-doublet", "west": r"\tilde{H},\; v = 246\text{ GeV}", "east": r"\tilde{H},\; v = 246\text{ GeV}", "plain": "Conjugate Higgs doublet whose VEV v turns (LH̃)²/Λ into Majorana mass m_ν ~ v²/M_R."},
+            {"sym_id": "sym-eft-wilson", "west": r"\frac{c_{ij}}{\Lambda},\; M_R", "east": r"\frac{c_{ij}}{\Lambda},\; M_R", "dim": "[E]^{-1}", "plain": "Heavy seesaw cutoff scale M_R ~ 10^{14} GeV suppressing neutrino masses naturally."},
         ],
         "grad_derivation": [
             r"1. Perform bi-unitary SVD on arbitrary \(3\times 3\) complex Yukawa matrices: \(U_L^{u\dagger} Y_u U_R^u = \operatorname{diag}(y_u,y_c,y_t)\) and \(U_L^{d\dagger} Y_d U_R^d = \operatorname{diag}(y_d,y_s,y_b)\).",
@@ -505,5 +923,11 @@ STOPS_PART2 = [
             "hint": "Start from N² real entries in U(N), subtract N(N−1)/2 real O(N) rotation angles, and count how many of the 2N quark phase shifts actually change V_{ij} → e^{−i(α_i − β_j)} V_{ij}.",
             "solution": r"An \(N\times N\) unitary matrix has \(N^2\) real parameters. An \(N\times N\) real orthogonal rotation matrix \(O \in SO(N)\) has \(\frac{1}{2}N(N-1)\) real mixing angles, leaving \(N^2 - \frac{1}{2}N(N-1) = \frac{1}{2}N(N+1)\) complex phases. Under \(u_{Li} \to e^{i\alpha_i}u_{Li},\; d_{Lj} \to e^{i\beta_j}d_{Lj}\), \(V_{ij} \to e^{-i(\alpha_i-\beta_j)}V_{ij}\). When all \(\alpha_i = \beta_j = \theta\) (global baryon number \(U(1)_B\)), \(V_{ij}\) does NOT change, so only \(2N - 1\) phase differences can be absorbed! Remaining physical CP phases: \(\frac{N(N+1)}{2} - (2N - 1) = \frac{N^2 + N - 4N + 2}{2} = \frac{(N-1)(N-2)}{2}\). For \(N=2\), \(0\) CP phases; for \(N=3\), \(1\) CP phase!",
         },
+        "readings": [
+            {"badge": "Free PDF · Tong SM Ch.4–5", "title": "David Tong Standard Model Notes (Ch. 4–5: Flavor, CKM, CP Violation & Neutrinos)", "why": "Superb synthesis of CKM phases, GIM kaons, and Type-I seesaw.", "url": "https://www.damtp.cam.ac.uk/user/tong/sm/standardmodel.pdf"},
+            {"badge": "Free PDF · Srednicki Ch.88–90", "title": "Mark Srednicki QFT Draft (Ch. 88–90: Quark Mixing, Neutrino Masses & Seesaw)", "why": "Explicit 2-spinor derivation of CKM, PMNS, and Majorana seesaw matrices.", "url": "https://web.physics.ucsb.edu/~mark/ms-qft-DRAFT.pdf"},
+            {"badge": "Nobel", "title": "Makoto Kobayashi & Toshihide Maskawa 2008 Nobel Lectures", "why": "How 1972 symmetry counting predicted the 3rd generation of matter.", "url": "https://www.nobelprize.org/prizes/physics/2008/summary/"},
+            {"badge": "PDG", "title": "PDG CKM Quark-Mixing Matrix & Neutrino Mixing Reviews", "why": "Current Unitarity Triangle apex fit and oscillation parameters.", "url": "https://pdg.lbl.gov/"},
+        ],
     },
 ]

@@ -305,3 +305,51 @@ SIX_THREADS = [
         "stops": ["stop-14", "stop-15", "stop-17", "stop-23", "stop-24"],
     },
 ]
+
+THREE_DOORS = [
+    {
+        "tag": "DOOR 1 · NEW TO GRAD QFT",
+        "title": "Follow the 24-Stop Guided Spine",
+        "body": "Start at Stop 01 with a 30-second plain digest, historical context, dotted-underline tooltips, and complete symbol legends.",
+        "view": "journey",
+        "sub": "stop-01",
+        "cta": "Begin at Stop 01 →",
+        "color": "var(--c-act1)",
+    },
+    {
+        "tag": "DOOR 2 · STUCK ON AN EQUATION",
+        "title": "Dissect Any Master Formula Term by Term",
+        "body": "Click colored formula chunks, inspect 100% of symbols & hidden indices, or print a 2-page desk cheat-sheet.",
+        "view": "equations",
+        "sub": "eq-sm",
+        "cta": "Open Equation Dissector →",
+        "color": "var(--c-act5)",
+    },
+    {
+        "tag": "DOOR 3 · HANDS-ON & QUAL PREP",
+        "title": "Run the 5 Physics Labs & Sign-Trap Guardrails",
+        "body": "Drag complex p⁰ poles, slide RG scales across 10¹⁷ GeV, audit N_c = 3 anomalies, and test exam sign traps.",
+        "view": "labs",
+        "sub": "poles",
+        "cta": "Launch Physics Labs →",
+        "color": "var(--c-act6)",
+    },
+]
+
+VIEW_GUIDES = {
+    "overview": "What you are looking at: the 5-floor map of graduate QFT from lightcone causality up to the Standard Model. Try first: choose a Goal Door below, climb Floor 1 → 5, or press / to search.",
+    "journey": "What you are looking at: 24 guided QFT stops with 30-second digests, history, subtopics, and full symbol tables. Try first: tap any dotted-underline term for a definition or flip the (+ − − −) metric switch.",
+    "equations": "What you are looking at: interactive anatomy of the 10 cornerstone equations of QFT and the Standard Model. Try first: click any colored formula chunk or symbol-table row to cross-highlight its meaning, or print all 10.",
+    "tree": "What you are looking at: the 28-node dependency cladogram across 7 Acts and 8 Field Board lanes. Try first: select any node to trace what it rests on (←) and what it unlocks next (→).",
+    "labs": "What you are looking at: 5 real-time simulators turning QFT algebra into direct visual intuition. Try first: pick a lab tab below and drag its sliders to see poles, couplings, and anomalies respond live.",
+    "how": "What you are looking at: 12-decimal experimental benchmarks, 6 merged textbooks with free PDFs, 10 exam sign traps, and 12 SVG plates. Try first: review the 10 Sign Traps before loop homework or open Tong and Srednicki's free PDFs.",
+}
+
+LAB_GUIDES = {
+    "units": "What you are looking at: natural-units dimensional power-counting in 3+1D where [S] = E⁰ forces [L] = E⁴. Try first: click preset buttons like Pauli g−2 (d=5) or Fermi G_F (d=6) to see why d ≤ 4 couplings stay marginal/relevant while d > 4 operators scale as (E/Λ)^{d−4}.",
+    "poles": "What you are looking at: the complex energy p⁰ plane for scalar/photon propagators. Try first: switch between Feynman (+iε) and Retarded contours, then drag the Wick Rotation slider from 0° to 90° to see why +iε lets the contour rotate without crossing either pole!",
+    "feynman": "What you are looking at: factor-by-factor assembly of tree and 1-loop Feynman amplitudes. Try first: click each numbered building block on the left to isolate its exact spinor, vertex, propagator, or 1/S symmetry factor inside iM.",
+    "rg": "What you are looking at: 1-loop renormalization group flow of the three Standard Model inverse gauge couplings α₁⁻¹, α₂⁻¹, α₃⁻¹ from 1 GeV up to 10¹⁷ GeV. Try first: drag quark flavors n_f from 6 up to 17 and watch QCD lose asymptotic freedom right before your eyes!",
+    "higgs": "What you are looking at: the electroweak Higgs potential V(H) paired with the 1-loop chiral gauge-anomaly auditor. Try first: slide μ²_eff positive to watch W± and Z⁰ go massless, then change quark colors N_c away from 3 to trigger a fatal SU(2)²U(1) gauge anomaly!",
+}
+

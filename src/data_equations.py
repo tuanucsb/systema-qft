@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Interactive Term-by-Term Equation Dissector: 10 Master Equations of Graduate QFT & The Standard Model."""
+"""Interactive Term-by-Term Equation Dissector: 10 Master Equations of Graduate QFT & The Standard Model (v2 with Complete Symbol Tables & Vetted Readings)."""
 
 MASTER_EQUATIONS = [
     {
@@ -69,6 +69,21 @@ MASTER_EQUATIONS = [
                 "pitfall": "Assuming Yukawa matrices are symmetric or real—their non-removable complex phase for 3 generations IS the Kobayashi–Maskawa source of CP violation!",
             },
         ],
+        "symbol_rows": [
+            {"sym_id": "sym-lag-density", "west": r"\mathcal{L}_{\text{SM}}", "east": r"\mathcal{L}_{\text{SM}}", "chunk_idx": None, "plain": "Complete dimension-4 renormalizable Standard Model Lagrangian density."},
+            {"sym_id": "sym-ym-fmunu", "west": r"G_{\mu\nu}^a,\; W_{\mu\nu}^i,\; B_{\mu\nu}", "east": r"G_{\mu\nu}^a,\; W_{\mu\nu}^i,\; B_{\mu\nu}", "chunk_idx": 0, "indices": "a=1..8 SU(3)_c; i=1..3 SU(2)_L; B_μν U(1)_Y", "plain": "Field-strength curvature tensors of strong, weak-isospin, and hypercharge forces."},
+            {"sym_id": "sym-psi-chiral", "west": r"\psi_I \in \{Q_L, u_R, d_R, L_L, e_R\}_I", "east": r"\psi_I \in \{Q_L, u_R, d_R, L_L, e_R\}_I", "chunk_idx": 1, "indices": "Generation I = 1..3 (15 Weyl spinors per family)", "plain": "Chiral quark and lepton multiplets carrying distinct left vs right gauge charges."},
+            {"sym_id": "sym-ym-cov-d", "west": r"D_\mu = \partial_\mu - ig_s G_\mu^a T^a - ig W_\mu^i \tfrac{\sigma^i}{2} - ig' Y B_\mu", "east": r"D_\mu = \partial_\mu - ig_s G_\mu^a T^a - ig W_\mu^i \tfrac{\sigma^i}{2} - ig' Y B_\mu", "chunk_idx": 1, "plain": "Full SM gauge-covariant derivative (terms drop out when representation is singlet)."},
+            {"sym_id": "sym-higgs-doublet", "chunk_idx": 2, "plain": "Complex SU(2)_L Higgs doublet (Y = +½) and conjugate H̃ = iσ²H* (Y = −½); |D_μ H|² generates W/Z masses!"},
+            {"sym_id": "sym-higgs-mu2", "chunk_idx": 3, "plain": "Tachyonic quadratic parameter (−μ² < 0) destabilizing H = 0 so v = √(μ²/λ) = 246 GeV."},
+            {"sym_id": "sym-lambda-quartic", "chunk_idx": 3, "plain": "Higgs self-coupling λ ≈ 0.129 setting m_h = √(2λ) v = 125.1 GeV."},
+            {"sym_id": "sym-yukawa-y", "chunk_idx": 4, "plain": "3×3 complex Yukawa matrices setting all charged fermion masses and CKM CP violation."},
+        ],
+        "readings": [
+            {"badge": "Free PDF · Tong SM", "title": "David Tong: Lectures on the Standard Model (Complete PDF)", "why": "Unpacks every single term of L_SM with crystal-clear symmetry motivation.", "url": "https://www.damtp.cam.ac.uk/user/tong/sm/standardmodel.pdf"},
+            {"badge": "Free PDF · Srednicki Ch.87–89", "title": "Mark Srednicki QFT Draft (Ch. 87–89: The Standard Model Lagrangian)", "why": "Complete Weyl-spinor and covariant-derivative conventions.", "url": "https://web.physics.ucsb.edu/~mark/ms-qft-DRAFT.pdf"},
+            {"badge": "PDG", "title": "Particle Data Group: Electroweak Model & Constraints on New Physics", "why": "World-average experimental values of all 19 Standard Model parameters.", "url": "https://pdg.lbl.gov/"},
+        ],
     },
     {
         "id": "eq-phi4",
@@ -76,7 +91,7 @@ MASTER_EQUATIONS = [
         "act": "act2",
         "stop_id": "stop-15",
         "title": "Renormalized Scalar φ⁴ Lagrangian (Bare + Counterterm Split)",
-        "one_breath": "The ‘hydrogen atom’ of graduate QFT: a free relativistic wave plus a quartic self-scattering vertex, augmented by three finite-bookkeeping counterterms that absorb every UV loop divergence.",
+        "one_breath": "The hydrogen atom of graduate QFT: a free relativistic wave plus a quartic self-scattering vertex, augmented by three finite-bookkeeping counterterms that absorb every UV loop divergence.",
         "books": "Srednicki Ch. 9 & 14 · Tong Ch. 3 · Peskin Ch. 4 & 10",
         "lhs_west": r"\mathcal{L}_{\phi^4} =",
         "lhs_east": r"\mathcal{L}_{\phi^4} =",
@@ -121,10 +136,22 @@ MASTER_EQUATIONS = [
                 "east": r"-\, \tfrac{1}{2}\delta_Z(\partial\phi)^2 - \tfrac{1}{2}\delta_m\phi^2 - \frac{\delta_\lambda}{4!}\phi^4",
                 "dim": "[δ_Z] = E⁰, [δ_m] = E², [δ_λ] = E⁰",
                 "indices": "Perturbative series in λ: δ = O(λ / 16π²) + O(λ² / (16π²)²).",
-                "plain": "Treated as new 2-point and 4-point ‘cross’ vertices that subtract UV 2/ε poles from loop integrals to relate bare parameters to lab measurements.",
+                "plain": "Treated as new 2-point and 4-point cross vertices that subtract UV 2/ε poles from loop integrals to relate bare parameters to lab measurements.",
                 "metric_note": "δ_Z follows the kinetic term’s sign!",
                 "pitfall": "Thinking counterterms violate unitarity or change the Lagrangian—L_ren + L_ct IS literally the original bare Lagrangian L_0 rewritten in physical variables!",
             },
+        ],
+        "symbol_rows": [
+            {"sym_id": "sym-phi", "chunk_idx": 0, "plain": "Renormalized real spin-0 scalar field φ = Z_φ^{−1/2} φ_0."},
+            {"sym_id": "sym-partial-mu", "chunk_idx": 0, "plain": "Spacetime derivative contracted via η^{μν}∂_μ φ ∂_ν φ."},
+            {"sym_id": "sym-mass-m", "chunk_idx": 1, "plain": "Renormalized scalar mass parameter (pole mass in On-Shell; μ-dependent in MS-bar)."},
+            {"sym_id": "sym-lambda-quartic", "chunk_idx": 2, "plain": "Dimensionless 4-scalar coupling divided by 4! = 24 so the Feynman vertex is −iλ."},
+            {"sym_id": "sym-counterterms", "chunk_idx": 3, "plain": "Field, mass, and vertex counterterms absorbing all 1/ε UV loop divergences."},
+        ],
+        "readings": [
+            {"badge": "Free PDF · Tong Ch.3", "title": "David Tong QFT Ch. 3: Interacting Scalar Fields & Perturbation Theory", "why": "Builds φ⁴ Feynman diagrams and symmetry factors from scratch.", "url": "https://www.damtp.cam.ac.uk/user/tong/qft/three.pdf"},
+            {"badge": "Free PDF · Srednicki Ch.9 & 14", "title": "Mark Srednicki QFT Draft (Ch. 9 & Ch. 14: Scalar Counterterms & Loops)", "why": "Introduces δ_Z, δ_m, δ_λ counterterms cleanly from the very first diagram.", "url": "https://web.physics.ucsb.edu/~mark/ms-qft-DRAFT.pdf"},
+            {"badge": "Wiki", "title": "Quartic Interaction (φ⁴ Theory)", "why": "Summary of Feynman rules, 1-loop beta function +3λ²/(16π²), and Ising universality.", "url": "https://en.wikipedia.org/wiki/Quartic_interaction"},
         ],
     },
     {
@@ -172,6 +199,19 @@ MASTER_EQUATIONS = [
                 "pitfall": "Writing −iε instead of +iε in West Coast metric—that swaps into the anti-time-ordered Dyson propagator and ruins Wick rotation!",
             },
         ],
+        "symbol_rows": [
+            {"sym_id": "sym-df-prop", "chunk_idx": None, "plain": "Position-space Feynman propagator from spacetime event y to event x."},
+            {"sym_id": "sym-time-order", "chunk_idx": None, "plain": "Places φ(x) left of φ(y) when x^0 > y^0, and φ(y) left of φ(x) when y^0 > x^0."},
+            {"sym_id": "sym-d4p-measure", "chunk_idx": 0, "plain": "Integrates independently over all off-shell energies p^0 and 3-momenta p⃗."},
+            {"sym_id": "sym-plane-wave", "chunk_idx": 1, "plain": "Fourier phase factor selecting lower half-plane (x^0 > y^0) or upper half-plane (x^0 < y^0)."},
+            {"sym_id": "sym-mass-m", "west": r"p^2 - m^2", "east": r"p^2 + m^2", "dim": "[E]^2", "chunk_idx": 2, "plain": "Off-shell virtuality denominator vanishing on the mass shell E^2 = |p⃗|^2 + m^2."},
+            {"sym_id": "sym-ieps", "chunk_idx": 2, "plain": "Infinitesimal causal pole shift routing particles forward and antiparticles backward in time."},
+        ],
+        "readings": [
+            {"badge": "Free PDF · Tong Ch.2.5", "title": "David Tong QFT Ch. 2.5: The Feynman Propagator & Contour Integrals", "why": "Clearest side-by-side contour diagrams for retarded vs Feynman propagators.", "url": "https://www.damtp.cam.ac.uk/user/tong/qft/two.pdf"},
+            {"badge": "Free PDF · Srednicki Ch.8", "title": "Mark Srednicki QFT Draft (Ch. 8: Path-Integral Derivation of +iε)", "why": "Shows how vacuum projection automatically inserts +iε without contour guessing.", "url": "https://web.physics.ucsb.edu/~mark/ms-qft-DRAFT.pdf"},
+            {"badge": "Nobel", "title": "Richard Feynman 1965 Nobel Lecture", "why": "Origin of the spacetime propagator picture.", "url": "https://www.nobelprize.org/prizes/physics/1965/feynman/lecture/"},
+        ],
     },
     {
         "id": "eq-path",
@@ -202,10 +242,22 @@ MASTER_EQUATIONS = [
                 "east": r"\exp\!\left[-\frac{1}{2}\!\int d^4x\,d^4y\,J(x)D_F(x-y)J(y)\right]",
                 "dim": "[J] = E³, [D_F(x−y)] = E², [d⁴x d⁴y] = E^{−8} ⇒ E⁰",
                 "indices": "Pairs every source point x^μ with y^μ via the symmetric Feynman propagator D_F(x−y) = D_F(y−x).",
-                "plain": "Acts as a ‘propagator dispenser’: every pair of δ/δJ derivatives snips off two J’s and leaves behind one Feynman propagator line D_F!",
-                "metric_note": "With D_F(x−y) = ⟨0|Tφ(x)φ(y)|0⟩ (which includes the factor of i in i/(p²−m²)), Z_0[J] = exp(−½ ∫ J D_F J) holds identically in both metrics! (Srednicki writes Δ = i D_F, so exp(+i/2 ∫ J Δ⁻¹ J) = exp(−½ ∫ J D_F J).)",
+                "plain": "Acts as a propagator dispenser: every pair of δ/δJ derivatives snips off two J’s and leaves behind one Feynman propagator line D_F!",
+                "metric_note": "With D_F(x−y) = ⟨0|Tφ(x)φ(y)|0⟩ (which includes the factor of i in i/(p²−m²)), Z_0[J] = exp(−½ ∫ J D_F J) holds identically in both metrics!",
                 "pitfall": "Leaving J ≠ 0 at the end! After applying (−i)^n δ^n / δJ(x_1)⋯δJ(x_n), you MUST set J(x) = 0 to kill leftover uncontracted sources.",
             },
+        ],
+        "symbol_rows": [
+            {"sym_id": "sym-z-func", "chunk_idx": None, "plain": "Vacuum-to-vacuum generating functional in presence of source J(x)."},
+            {"sym_id": "sym-lag-density", "west": r"\mathcal{L}_{\text{int}}", "east": r"\mathcal{L}_{\text{int}}", "chunk_idx": 0, "plain": "Non-quadratic interaction Lagrangian density (e.g. −(λ/4!)φ⁴)."},
+            {"sym_id": "sym-func-deriv", "chunk_idx": 0, "plain": "Functional derivative pulling down φ(z) insertions at internal vertex z^μ."},
+            {"sym_id": "sym-source-j", "chunk_idx": 1, "plain": "External classical source dial set to zero after differentiating."},
+            {"sym_id": "sym-df-prop", "chunk_idx": 1, "plain": "Free Feynman propagator linking source points x and y."},
+        ],
+        "readings": [
+            {"badge": "Free PDF · Srednicki Ch.6–9", "title": "Mark Srednicki QFT Draft (Ch. 6–9: Path Integrals & Generating Functionals)", "why": "Step-by-step derivation of Z[J], connected W[J], and symmetry factors.", "url": "https://web.physics.ucsb.edu/~mark/ms-qft-DRAFT.pdf"},
+            {"badge": "arXiv", "title": "Richard MacKenzie: Path Integral Methods and Applications (arXiv:quant-ph/0004090)", "why": "Pedagogical bridge from finite-dimensional Gaussians to QFT functionals.", "url": "https://arxiv.org/abs/quant-ph/0004090"},
+            {"badge": "Wiki", "title": "Path Integral Formulation & Functional Derivatives", "why": "Reference rules for δJ(x)/δJ(y) = δ⁴(x−y) and Gaussian integration.", "url": "https://en.wikipedia.org/wiki/Path_integral_formulation"},
         ],
     },
     {
@@ -253,6 +305,18 @@ MASTER_EQUATIONS = [
                 "pitfall": "Mixing up incoming (−ip·x) and outgoing (+ip·x) signs when checking 4-momentum conservation at vertices!",
             },
         ],
+        "symbol_rows": [
+            {"sym_id": "sym-s-matrix", "west": r"\langle p_3,\dots,p_n | iT | p_1, p_2 \rangle", "east": r"\langle p_3,\dots,p_n | iT | p_1, p_2 \rangle", "chunk_idx": None, "plain": "Connected S-matrix transition element (= (2π)⁴δ⁴(p_1+p_2−∑p_f) iM)."},
+            {"sym_id": "sym-mass-m", "west": r"m_{\text{phys}}^2", "east": r"-m_{\text{phys}}^2", "dim": "[E]^2", "chunk_idx": 0, "plain": "Exact physical pole mass squared of external particle k."},
+            {"sym_id": "sym-z-residue", "chunk_idx": 1, "plain": "1-particle Källén–Lehmann pole residue Z = |⟨p|φ(0)|Ω⟩|² (= 1 in On-Shell scheme)."},
+            {"sym_id": "sym-plane-wave", "west": r"e^{\pm ip_j\cdot x_j}", "east": r"e^{\mp ip_j\cdot x_j}", "chunk_idx": 2, "plain": "External Fourier wave (−ip·x incoming, +ip·x outgoing in West Coast)."},
+            {"sym_id": "sym-omega-vac", "west": r"\langle\Omega|T\phi(x_1)\cdots\phi(x_n)|\Omega\rangle_{\text{conn}}", "east": r"\langle\Omega|T\phi(x_1)\cdots\phi(x_n)|\Omega\rangle_{\text{conn}}", "dim": "[E]^n", "chunk_idx": 2, "plain": "Exact connected time-ordered n-point vacuum correlation function."},
+        ],
+        "readings": [
+            {"badge": "Free PDF · Srednicki Ch.5", "title": "Mark Srednicki QFT Draft (Ch. 5: The LSZ Reduction Formula)", "why": "Cleanest wavepacket derivation of LSZ anywhere in the QFT literature.", "url": "https://web.physics.ucsb.edu/~mark/ms-qft-DRAFT.pdf"},
+            {"badge": "Free PDF · Tong Ch.3.1", "title": "David Tong QFT Ch. 3.1–3.2: Asymptotic States & S-Matrix", "why": "Physical intuition behind external-leg amputation.", "url": "https://www.damtp.cam.ac.uk/user/tong/qft/three.pdf"},
+            {"badge": "Wiki", "title": "LSZ Reduction Formula", "why": "Summary of scalar, spinor, and vector LSZ factors.", "url": "https://en.wikipedia.org/wiki/LSZ_reduction_formula"},
+        ],
     },
     {
         "id": "eq-dirac",
@@ -273,7 +337,7 @@ MASTER_EQUATIONS = [
                 "dim": "[ψ_L] = E^{3/2}, [∂_μ] = E¹ ⇒ E⁴",
                 "indices": "ψ_L has 2 undotted SL(2,ℂ) spinor indices α ∈ {1,2}; σ̄^μ = (1_2, −σ⃗).",
                 "plain": "Propagates left-handed chiral fermions—for m=0, spin is locked antiparallel to momentum (helicity h = −½).",
-                "metric_note": "With σ̄^μ = (1, −σ⃗) and ∂_μ = (∂_0, ∇), σ̄^μ ∂_μ = ∂_0 − σ⃗·∇ regardless of metric conventions once written in 2-spinor components!",
+                "metric_note": "With σ̄^μ = (1, −σ⃗) and ∂_μ = (∂_0, ∇), σ̄^μ ∂_μ = ∂_0 − σ⃗·∇ regardless of metric conventions!",
                 "pitfall": "Confusing chirality (Lorentz-invariant eigenvalue of γ⁵) with helicity (p⃗·S⃗/|p⃗|, frame-dependent for massive particles!).",
             },
             {
@@ -295,9 +359,23 @@ MASTER_EQUATIONS = [
                 "dim": "[m] = E¹, [ψ_L†ψ_R] = E³ ⇒ E⁴",
                 "indices": "Contracts left and right 2-spinors via γ⁰ off-diagonal blocks inside ψ̄ψ.",
                 "plain": "Couples ψ_L ↔ ψ_R so an electron slows below c, allowing an observer to overtake it and see its helicity flip!",
-                "metric_note": "Note Srednicki writes L = iψ̄γ^μ∂_μψ − mψ̄ψ with ψ̄ = ψ†β where β = [[0,1],[1,0]], yielding the exact same −m(ψ_L†ψ_R + h.c.)!",
+                "metric_note": "Srednicki writes ψ̄ = ψ†β where β = [[0,1],[1,0]], yielding the exact same −m(ψ_L†ψ_R + h.c.)!",
                 "pitfall": "In the Standard Model, ψ_L is an SU(2)_L doublet and ψ_R is a singlet, so this bare −mψ̄ψ term is STRICTLY FORBIDDEN before Higgs symmetry breaking!",
             },
+        ],
+        "symbol_rows": [
+            {"sym_id": "sym-psi-dirac", "chunk_idx": None, "plain": "4-component Dirac spinor ψ = (ψ_L, ψ_R)^T and Lorentz adjoint ψ̄ = ψ†γ^0."},
+            {"sym_id": "sym-gamma-mu", "chunk_idx": None, "plain": "4×4 Clifford gamma matrices built from off-diagonal 2×2 blocks σ^μ and σ̄^μ."},
+            {"sym_id": "sym-psi-chiral", "west": r"\psi_L", "east": r"\psi_L", "chunk_idx": 0, "plain": "Left-handed 2-component Weyl spinor transforming in (½, 0)."},
+            {"sym_id": "sym-sigma-weyl", "west": r"\bar{\sigma}^\mu = (\mathbf{1}_2, -\vec{\sigma})", "east": r"\bar{\sigma}^\mu = (\mathbf{1}_2, -\vec{\sigma})", "chunk_idx": 0, "plain": "Left-chiral Pauli 4-vector contracting ∂_μ on ψ_L."},
+            {"sym_id": "sym-psi-chiral", "west": r"\psi_R", "east": r"\psi_R", "chunk_idx": 1, "plain": "Right-handed 2-component Weyl spinor transforming in (0, ½)."},
+            {"sym_id": "sym-sigma-weyl", "west": r"\sigma^\mu = (\mathbf{1}_2, +\vec{\sigma})", "east": r"\sigma^\mu = (\mathbf{1}_2, +\vec{\sigma})", "chunk_idx": 1, "plain": "Right-chiral Pauli 4-vector contracting ∂_μ on ψ_R."},
+            {"sym_id": "sym-mass-m", "chunk_idx": 2, "plain": "Dirac mass rate coupling left-handed and right-handed Weyl components."},
+        ],
+        "readings": [
+            {"badge": "Free PDF · Tong Ch.4", "title": "David Tong QFT Ch. 4: The Dirac Equation & Chiral Spinors", "why": "Step-by-step Weyl basis construction, Lorentz boosts, and parity/chirality.", "url": "https://www.damtp.cam.ac.uk/user/tong/qft/four.pdf"},
+            {"badge": "Free PDF · Srednicki Ch.34–36", "title": "Mark Srednicki QFT Draft (Ch. 34–36: Weyl, Dirac & Majorana Spinors)", "why": "Builds spin-1/2 field theory from 2-component Weyl blocks up.", "url": "https://web.physics.ucsb.edu/~mark/ms-qft-DRAFT.pdf"},
+            {"badge": "Wiki", "title": "Dirac Equation & Weyl Spinor Decomposition", "why": "Quick lookup of Dirac vs Weyl vs Majorana gamma-matrix bases.", "url": "https://en.wikipedia.org/wiki/Dirac_equation"},
         ],
     },
     {
@@ -328,9 +406,9 @@ MASTER_EQUATIONS = [
                 "west": r"+\, \bar{\psi}\big(i\gamma^\mu(\partial_\mu + ieQ A_\mu) - m\big)\psi",
                 "east": r"+\, \bar{\psi}\big(i\gamma^\mu(\partial_\mu + ieQ A_\mu) - m\big)\psi",
                 "dim": "[e] = E⁰ (dimensionless!), [A_μ ψ̄ψ] = E⁴",
-                "indices": "Q = −1 for electron (so ∂_μ − ie A_μ if e = +|e|, or ∂_μ + ieQ A_μ); vertex is −ieQ γ^μ.",
+                "indices": "Q = −1 for electron; vertex is −ieQ γ^μ.",
                 "plain": "Packages electron propagation AND the universal QED interaction −eQ A_μ (ψ̄γ^μψ) coupling photon A_μ to the conserved vector current.",
-                "metric_note": "Check sign of e in your book (Peskin sets Q_e = −1 with D_μ = ∂_μ + ie A_μ for charge −e; cross sections depend only on e² = 4πα!).",
+                "metric_note": "Cross sections depend only on e² = 4πα.",
                 "pitfall": "Getting relative signs wrong between external electrons and positrons when testing Ward identities (e.g. Compton scattering needs BOTH s- and u-channel diagrams for k_μ M^μ = 0!).",
             },
             {
@@ -344,6 +422,19 @@ MASTER_EQUATIONS = [
                 "metric_note": "Same −(∂·A)²/(2ξ) in both metrics because (∂·A)² squares any metric sign.",
                 "pitfall": "Setting ξ = 1 (Feynman gauge) BEFORE checking gauge invariance—keeping general ξ in 1-loop calculations is the ultimate bug-detector because ξ MUST cancel at the end!",
             },
+        ],
+        "symbol_rows": [
+            {"sym_id": "sym-f-abelian", "chunk_idx": 0, "plain": "Abelian electromagnetic tensor F_{μν} = ∂_μ A_ν − ∂_ν A_μ."},
+            {"sym_id": "sym-psi-dirac", "chunk_idx": 1, "plain": "Charged fermion Dirac spinor ψ and adjoint ψ̄ of rest mass m."},
+            {"sym_id": "sym-cov-deriv-qed", "chunk_idx": 1, "plain": "Minimal U(1) covariant derivative generating the −ieQ γ^μ QED vertex."},
+            {"sym_id": "sym-qed-e-alpha", "chunk_idx": 1, "plain": "Unit electromagnetic coupling e and charge Q (Q = −1 for e⁻, +2/3 for u)."},
+            {"sym_id": "sym-gauge-a", "chunk_idx": 2, "plain": "4-vector photon potential A_μ(x) carrying 2 physical transverse states."},
+            {"sym_id": "sym-xi-gauge", "chunk_idx": 2, "plain": "Gauge-fixing parameter making the photon kinetic operator invertible."},
+        ],
+        "readings": [
+            {"badge": "Free PDF · Tong Ch.6", "title": "David Tong QFT Ch. 6: Quantum Electrodynamics", "why": "Complete QED quantization, Feynman rules, and tree-level scattering.", "url": "https://www.damtp.cam.ac.uk/user/tong/qft/six.pdf"},
+            {"badge": "Free PDF · Srednicki Ch.58", "title": "Mark Srednicki QFT Draft (Ch. 58: Spinor Electrodynamics)", "why": "Clean summary of QED Feynman rules, Ward identities, and Furry's theorem.", "url": "https://web.physics.ucsb.edu/~mark/ms-qft-DRAFT.pdf"},
+            {"badge": "Wiki", "title": "Quantum Electrodynamics", "why": "Historical and mathematical overview of QED.", "url": "https://en.wikipedia.org/wiki/Quantum_electrodynamics"},
         ],
     },
     {
@@ -391,6 +482,20 @@ MASTER_EQUATIONS = [
                 "pitfall": "Taking ln(μ²) and ln(Δ) apart before checking dimensions—logarithms in physics MUST have dimensionless arguments!",
             },
         ],
+        "symbol_rows": [
+            {"sym_id": "sym-ddk-measure", "chunk_idx": None, "plain": "d-dimensional virtual loop momentum integral multiplied by μ^{4−d}."},
+            {"sym_id": "sym-ieps", "chunk_idx": None, "plain": "Causal Feynman pole shift allowing 90° Wick rotation k^0 = i k_E^0."},
+            {"sym_id": "sym-loop-16pi2", "chunk_idx": 0, "plain": "Universal 4D 1-loop suppression factor (+i from Wick, 1/(16π²) from 4D solid angle)."},
+            {"sym_id": "sym-dimreg-eps", "chunk_idx": 1, "plain": "Dimensional regulator ε = 4 − d → 0⁺ isolating logarithmic UV divergences as 2/ε."},
+            {"sym_id": "sym-gamma-euler", "chunk_idx": 1, "plain": "Euler–Mascheroni constant γ_E ≈ 0.5772 paired with ln 4π in MS-bar subtraction."},
+            {"sym_id": "sym-rg-mu", "chunk_idx": 2, "plain": "Renormalization scale μ appearing in the dimensionless physical ratio μ²/Δ."},
+            {"sym_id": "sym-delta-dimreg", "chunk_idx": 2, "plain": "Combined Feynman-parameter denominator Δ(x, p², m²)."},
+        ],
+        "readings": [
+            {"badge": "Free PDF · Srednicki Ch.14", "title": "Mark Srednicki QFT Draft (Ch. 14: Master d-Dimensional Loop Integral)", "why": "Derives every factor of π, Γ(ε/2), and γ_E explicitly.", "url": "https://web.physics.ucsb.edu/~mark/ms-qft-DRAFT.pdf"},
+            {"badge": "Nobel", "title": "Gerard 't Hooft 1999 Nobel Lecture", "why": "Why Dimensional Regularization saved non-Abelian gauge loops.", "url": "https://www.nobelprize.org/prizes/physics/1999/thooft/lecture/"},
+            {"badge": "Wiki", "title": "Dimensional Regularization & MS-bar", "why": "Lookup table of standard d-dimensional loop integrals.", "url": "https://en.wikipedia.org/wiki/Dimensional_regularization"},
+        ],
     },
     {
         "id": "eq-ym",
@@ -422,7 +527,7 @@ MASTER_EQUATIONS = [
                 "dim": "[q] = E^{3/2} ⇒ E⁴",
                 "indices": "f ∈ {u,d,s,c,b,t} flavors; i,j ∈ {r,g,b} fundamental 3 color indices; T^a = λ^a/2 (3×3 Gell-Mann).",
                 "plain": "Couples all 6 quark flavors with the EXACT SAME color coupling g_s (flavor-blind strong interaction!).",
-                "metric_note": "Identical structure; check ±g_s sign against D_μ = ∂_μ ∓ ig_s A_μ^a T^a consistently with F_{μν}^a!",
+                "metric_note": "Check ±g_s sign against D_μ = ∂_μ ∓ ig_s A_μ^a T^a consistently with F_{μν}^a!",
                 "pitfall": "Mismatching the sign of g_s in D_μ = ∂_μ − ig_s A_μ and F_{μν}^a = ∂_μA_ν − ∂_νA_μ + g_s f^{abc}A_μ^b A_ν^c—flipping one without the other breaks gauge invariance!",
             },
             {
@@ -436,6 +541,18 @@ MASTER_EQUATIONS = [
                 "metric_note": "∂² = ∂_0² − ∇² flips sign between (+−−−) and (−+++), keeping ghost propagator +iδ^{ab}/(p²+iε) [West].",
                 "pitfall": "Putting ghosts on external scattering states (forbidden—ghosts violate spin-statistics and live ONLY inside closed internal loops!) or forgetting (−1) per ghost loop!",
             },
+        ],
+        "symbol_rows": [
+            {"sym_id": "sym-ym-fmunu", "west": r"A_\mu^a,\; g_s f^{abc}A_\mu^b A_\nu^c", "east": r"A_\mu^a,\; g_s f^{abc}A_\mu^b A_\nu^c", "chunk_idx": 0, "indices": "a,b,c ∈ {1..8} SU(3)_c adjoint gluons", "plain": "8 color-charged gluon fields and their non-Abelian self-coupling."},
+            {"sym_id": "sym-quark-q", "chunk_idx": 1, "plain": "Quark Dirac spinors summed over n_f = 6 flavors and i, j ∈ {r, g, b} colors."},
+            {"sym_id": "sym-lie-ta-fabc", "west": r"T_{ij}^a = \frac{\lambda_{ij}^a}{2},\; f^{abc}", "east": r"T_{ij}^a = \frac{\lambda_{ij}^a}{2},\; f^{abc}", "chunk_idx": 1, "plain": "3×3 Gell-Mann color generators and SU(3) structure constants."},
+            {"sym_id": "sym-xi-gauge", "chunk_idx": 2, "plain": "Covariant R_ξ gauge-fixing parameter making all 8 gluon propagators invertible."},
+            {"sym_id": "sym-ghost-c", "chunk_idx": 2, "plain": "Adjoint spin-0 anticommuting Faddeev–Popov ghosts canceling unphysical gluon loops."},
+        ],
+        "readings": [
+            {"badge": "Free PDF · Tong GT Ch.2", "title": "David Tong Gauge Theory Notes (Ch. 2: Yang–Mills & Quantization)", "why": "Physical motivation for non-Abelian curvature, ghosts, and BRST.", "url": "https://www.damtp.cam.ac.uk/user/tong/gaugetheory/gt.pdf"},
+            {"badge": "Free PDF · Srednicki Ch.71–72", "title": "Mark Srednicki QFT Draft (Ch. 71–72: Gluon & Ghost Feynman Rules)", "why": "Complete 3-gluon, 4-gluon, and ghost-gluon vertex rules.", "url": "https://web.physics.ucsb.edu/~mark/ms-qft-DRAFT.pdf"},
+            {"badge": "Wiki", "title": "Quantum Chromodynamics & QCD Lagrangian", "why": "Summary of color SU(3)_c, Gell-Mann matrices, and Feynman rules.", "url": "https://en.wikipedia.org/wiki/Quantum_chromodynamics"},
         ],
     },
     {
@@ -482,6 +599,19 @@ MASTER_EQUATIONS = [
                 "metric_note": "Universal across all conventions and schemes up to 2-loop order!",
                 "pitfall": "Using n_f = 6 at μ = 5 GeV! Below the top threshold (173 GeV), top loops decouple in physical EFT matching, so use n_f = 5 between m_b and m_t!",
             },
+        ],
+        "symbol_rows": [
+            {"sym_id": "sym-rg-mu", "chunk_idx": None, "plain": "Renormalization scale μ; Callan–Symanzik states physical predictions are μ-independent."},
+            {"sym_id": "sym-beta-gamma", "chunk_idx": None, "plain": "Beta function β(g) = μ dg/dμ and field anomalous dimension γ(g)."},
+            {"sym_id": "sym-green-n", "west": r"G^{(n)}", "east": r"G^{(n)}", "chunk_idx": None, "plain": "Renormalized connected n-point Green's function."},
+            {"sym_id": "sym-loop-16pi2", "west": r"-\frac{g^3}{16\pi^2}", "east": r"-\frac{g^3}{16\pi^2}", "chunk_idx": 0, "plain": "1-loop gauge coupling factor with crucial overall minus sign."},
+            {"sym_id": "sym-casimir-catf", "west": r"\frac{11}{3}C_A", "east": r"\frac{11}{3}C_A", "chunk_idx": 1, "plain": "Non-Abelian spin-1 gauge boson anti-screening (+11 for SU(3) QCD; 0 for U(1) QED)."},
+            {"sym_id": "sym-casimir-catf", "west": r"-\frac{4}{3}T_F n_f - \frac{1}{3}T_S n_s", "east": r"-\frac{4}{3}T_F n_f - \frac{1}{3}T_S n_s", "chunk_idx": 2, "plain": "Vacuum screening from n_f Dirac fermions and n_s complex scalars."},
+        ],
+        "readings": [
+            {"badge": "Free PDF · Srednicki Ch.28 & 73", "title": "Mark Srednicki QFT Draft (Ch. 28: Callan–Symanzik & Ch. 73: Yang–Mills Beta Function)", "why": "Derives both the general RG PDE and all 3 1-loop QCD coefficients.", "url": "https://web.physics.ucsb.edu/~mark/ms-qft-DRAFT.pdf"},
+            {"badge": "Nobel", "title": "Gross, Politzer & Wilczek 2004 Nobel Lectures", "why": "Discovery of asymptotic freedom and the birth of perturbative QCD.", "url": "https://www.nobelprize.org/prizes/physics/2004/summary/"},
+            {"badge": "Wiki", "title": "Beta Function & Callan–Symanzik Equation", "why": "Summary of QED, QCD, and Standard Model 1-loop running equations.", "url": "https://en.wikipedia.org/wiki/Beta_function_(physics)"},
         ],
     },
 ]

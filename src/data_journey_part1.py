@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Stops 01–12 of the 24-Stop Graduate QFT & Standard Model Journey (Acts I–V)."""
+"""Stops 01–12 of the 24-Stop Graduate QFT & Standard Model Journey (Acts I–V, Variant A 6-Beat Student Spine)."""
 
 STOPS_PART1 = [
     {
@@ -10,16 +10,46 @@ STOPS_PART1 = [
         "plate_id": "p02",
         "lab_id": "units",
         "title": "Crisis of Relativistic QM & Birth of the Quantum Field",
-        "plain_hook": "In non-relativistic QM, position x̂ is an operator and time t is a parameter—already breaking Lorentz symmetry! Worse, trapping a particle of mass m inside Δx < ħ/(mc) injects uncertainty energy ΔE > 2mc², popping particle–antiparticle pairs out of the vacuum, while any purely positive-energy 1-particle wavepacket leaks exponentially outside the lightcone.",
-        "book_merge": "Merged David Tong Ch. 1.1 (sharpest calculation of the outside-the-lightcone amplitude) with Peskin & Schroeder §2.1 (spacelike commutator cancellation via antiparticles) and Schwartz Ch. 2 (natural units ħ = c = 1).",
+        "digest": [
+            "Proves why single-particle quantum mechanics breaks Einstein causality and why nature replaces particle trajectories with quantum fields φ(x) at every point in spacetime.",
+            "Merges Tong Ch. 1.1 (outside-the-lightcone leak), Peskin & Schroeder §2.1 (antiparticle cancellation), and Schwartz Ch. 2 (natural units ħ = c = 1).",
+        ],
+        "prereqs": [],
+        "history": {
+            "era": "1926–1932 · GÖTTINGEN, CAMBRIDGE & PASADENA",
+            "headline": "Trying to make Schrödinger's equation relativistic accidentally predicted antimatter",
+            "story": "When Klein, Gordon, and Paul Dirac tried combining special relativity with 1-particle wavefunctions in 1926–1928, negative-energy states and faster-than-light exponential tails refused to go away. Jordan, Pauli, and Dirac realized the cure required infinitely many particle-antiparticle degrees of freedom—confirmed when Carl Anderson photographed the positron in cosmic rays in 1932.",
+        },
+        "subtopics": [
+            {
+                "num": "1.1",
+                "title": "Position x̂ vs. time t breaks Lorentz symmetry from line one",
+                "body": r"In undergraduate quantum mechanics, position \(\hat{x}\) is a Hilbert-space operator while time \(t\) is an ordinary clock label. Because Lorentz boosts mix space and time into \(x'^\mu = \Lambda^\mu{}_\nu x^\nu\), Lorentz invariance forces a choice: promote time to an operator (which fails) or demote \(\vec{x}\) to a label alongside \(t\) so operators become fields \(\phi(t,\vec{x})\).",
+                "hist_note": "Dirac highlighted this space-time asymmetry in 1927 as the deepest structural flaw of non-relativistic wave mechanics.",
+            },
+            {
+                "num": "1.2",
+                "title": "Why 1-particle positive-energy waves leak outside the lightcone",
+                "body": r"If you trap a particle of mass \(m\) inside its Compton wavelength \(\Delta x < \hbar/(mc)\), Heisenberg uncertainty injects \(\Delta E > 2mc^2\), popping particle-antiparticle pairs out of empty space. Even worse, evolving a single particle with \(E = +\sqrt{\vec{p}^2 + m^2}\) produces a nonzero tail \(\sim e^{-mr}\) at spacelike separation outside the lightcone.",
+                "hist_note": "Pascual Jordan and Wolfgang Pauli computed invariant relativistic commutators in 1928 to track how lightcone support behaves.",
+            },
+            {
+                "num": "1.3",
+                "title": "Antiparticles rescue microcausality via exact spacelike cancellation",
+                "body": r"Promoting \(\phi(x)\) to a quantum field that both creates antiparticles and annihilates particles cures the leak. For two spacelike events, a Lorentz boost can reverse which event happens first, so the particle amplitude from \(y \to x\) and the antiparticle amplitude from \(x \to y\) become equal and cancel to exact zero inside \([\phi(x),\phi(y)] = 0\).",
+                "hist_note": "Richard Feynman and Steven Weinberg later elevated this spacelike commutator cancellation into a direct proof that relativity demands antiparticles.",
+            },
+        ],
         "eq_title": "Microcausality & Spacelike Commutator Cancellation",
         "eq_west": r"[\phi(x), \phi(y)] = D(x-y) - D(y-x) = 0 \quad \text{whenever } (x-y)^2 < 0",
         "eq_east": r"[\phi(x), \phi(y)] = D(x-y) - D(y-x) = 0 \quad \text{whenever } (x-y)^2 > 0",
-        "eq_plain_read": "Two measurements separated faster than light cannot influence one another because the particle propagation from y → x and antiparticle propagation from x → y cancel identically.",
-        "eq_terms": [
-            (r"\phi(x)", "[E]^1", "Field operator at spacetime label x^μ = (t, x⃗); position is demoted from operator to coordinate."),
-            (r"D(x-y)", "[E]^2", "Wightman two-point amplitude ⟨0|φ(x)φ(y)|0⟩ ~ K_1(mr)/r outside the lightcone (nonzero alone!)."),
-            (r"D(x-y)-D(y-x)", "0", "Lorentz boosts can flip the time order (t_x − t_y) of spacelike events, making D(x−y) = D(y−x)."),
+        "eq_plain_read": "Two measurements separated faster than light cannot influence one another because particle propagation from y to x and antiparticle propagation from x to y cancel identically.",
+        "symbol_rows": [
+            {"sym_id": "sym-phi", "plain": "Local field operator evaluated at spacetime events x and y."},
+            {"sym_id": "sym-spacetime-x", "west": r"x,\, y", "east": r"x,\, y", "plain": "Two spacetime measurement coordinates x^μ and y^μ."},
+            {"sym_id": "sym-commutator", "west": r"[\phi(x), \phi(y)]", "east": r"[\phi(x), \phi(y)]", "dim": "[E]^2", "plain": "Tests whether measuring φ at y can disturb a measurement at x."},
+            {"sym_id": "sym-wightman-d", "plain": "Single-order propagation amplitude ⟨0|φ(x)φ(y)|0⟩ (~ e^{−mr} outside lightcone)."},
+            {"sym_id": "sym-interval-s2", "plain": "Spacelike condition ensuring no light signal can travel between x and y."},
         ],
         "grad_derivation": [
             r"1. Test 1-particle relativistic evolution: \(U(t) = \langle \vec{x} | e^{-it\sqrt{\vec{p}^2+m^2}} | \vec{x}_0 \rangle = \frac{1}{2\pi^2 r}\int_0^\infty dp\, p\sin(pr)\, e^{-it\sqrt{p^2+m^2}}\) where \(r = |\vec{x}-\vec{x}_0|\).",
@@ -43,6 +73,11 @@ STOPS_PART1 = [
             "hint": "Use c = L/T = 1 and ħ = E·T = 1 first, then set [S] = 0 and [d⁴x] = E^{−4}.",
             "solution": r"From \(c=1\), \([L]=[T]\). From \(\hbar = E\cdot T = 1\), \([T] = [L] = E^{-1}\). Cross section has area units \([\sigma] = L^2 = E^{-2}\) (\(1\text{ GeV}^{-2} \approx 0.3894\text{ mb}\)). Since \([d^4x]=E^{-4}\), \([\partial_\mu]=E^{+1}\), and \([S]=0\), we need \(-4 + 2(1 + [\phi]) = 0 \implies [\phi] = E^{+1}\).",
         },
+        "readings": [
+            {"badge": "Free PDF · Tong Ch.1", "title": "David Tong QFT Ch. 1: Why Quantum Field Theory?", "why": "Clearest 4-page derivation of the spacelike 1-particle tail.", "url": "https://www.damtp.cam.ac.uk/user/tong/qft/one.pdf"},
+            {"badge": "Free PDF · Srednicki Ch.1", "title": "Mark Srednicki QFT Draft (Ch. 1: Attempts at Relativistic QM)", "why": "Concise breakdown of natural units, Klein–Gordon, and multiparticle necessity.", "url": "https://web.physics.ucsb.edu/~mark/ms-qft-DRAFT.pdf"},
+            {"badge": "Wiki", "title": "Microcausality & Relativistic Quantum Mechanics", "why": "Historical overview of lightcone commutators and pair thresholds.", "url": "https://en.wikipedia.org/wiki/Relativistic_quantum_mechanics"},
+        ],
     },
     {
         "id": "stop-02",
@@ -52,16 +87,47 @@ STOPS_PART1 = [
         "plate_id": "p01",
         "lab_id": "units",
         "title": "Action Principle, Euler–Lagrange & Noether’s Theorem",
-        "plain_hook": "Instead of guessing messy partial differential equations, QFT encodes an entire universe inside one Lorentz-scalar function: the Lagrangian density L(φ, ∂_μ φ). Stationarity δS = 0 yields the field equations, while every continuous symmetry of S hands us an indestructible conserved current ∂_μ j^μ = 0.",
-        "book_merge": "Merged Tong Ch. 1.2–1.4 (step-by-step total-derivative surface term handling in Noether’s theorem) with Schwartz Ch. 3.2 (canonical vs. Belinfante symmetric energy-momentum tensor T^{μν}).",
+        "digest": [
+            "Packages an entire field theory into one Lorentz-scalar Lagrangian density L(φ, ∂_μ φ) and extracts both the wave equation and every conserved charge automatically.",
+            "Merges Tong Ch. 1.2–1.4 (surface-term bookkeeping in Noether's theorem) with Schwartz Ch. 3.2 (energy-momentum tensor T^{μν} and U(1) currents).",
+        ],
+        "prereqs": [{"stop": "stop-01", "label": "Stop 01 · Lightcone & Natural Units"}],
+        "history": {
+            "era": "1915–1918 · GÖTTINGEN",
+            "headline": "Hilbert and Klein couldn't figure out energy conservation in General Relativity—so they called Emmy Noether",
+            "story": "In 1915, David Hilbert and Felix Klein were baffled that energy seemed not to be locally conserved in Einstein's new gravitational field equations. Working unpaid in Göttingen, Emmy Noether solved both problems in one 1918 paper: global continuous symmetries yield conserved currents ∂_μ j^μ = 0 (Theorem I), while local gauge symmetries yield off-shell constraints (Theorem II).",
+        },
+        "subtopics": [
+            {
+                "num": "2.1",
+                "title": "Locality lives inside L(φ, ∂_μ φ) depending on one point x^μ",
+                "body": r"Instead of guessing coupled differential equations, we write an action \(S[\phi] = \int d^4x\,\mathcal{L}(\phi, \partial_\mu\phi)\). Requiring \(\mathcal{L}\) to be a Lorentz scalar built from fields and first derivatives at the same spacetime point \(x^\mu\) enforces relativistic locality and prevents runaway Ostrogradsky instabilities.",
+                "hist_note": "Max Born and Leopold Infeld explored field Lagrangians in the 1930s as the cleanest path to Lorentz-covariant dynamics.",
+            },
+            {
+                "num": "2.2",
+                "title": "Integration by parts turns δS = 0 into the Euler–Lagrange field equation",
+                "body": r"Wiggling a field path \(\phi_a(x) \to \phi_a(x) + \delta\phi_a(x)\) and integrating \(\partial_\mu(\delta\phi_a)\) by parts moves the derivative onto \(\partial\mathcal{L}/\partial(\partial_\mu\phi_a)\). Because boundary variations vanish at infinity, the bulk coefficient must vanish at every \(x^\mu\), yielding the Euler–Lagrange equation.",
+                "hist_note": "This continuum upgrade replaces discrete particle index i = 1..N with continuous spatial coordinates x⃗.",
+            },
+            {
+                "num": "2.3",
+                "title": "Continuous symmetries lock total charge Q constant via ∂_μ j^μ = 0",
+                "body": r"Whenever a continuous transformation \(\delta\phi_a\) leaves \(\mathcal{L}\) unchanged up to a total divergence \(\delta\mathcal{L} = \partial_\mu\mathcal{J}^\mu\), Noether's theorem hands us a conserved 4-current \(\partial_\mu j^\mu = 0\). Spacetime translations give \(T^{\mu\nu}\) (4-momentum), Lorentz boosts/rotations give \(M^{\mu\nu\rho}\), and U(1) phase shifts give electric or particle-number charge.",
+                "hist_note": "Keeping the surface term J^μ is essential: spacetime translations shift L by ∂_ν L, which IS a non-zero surface divergence!",
+            },
+        ],
         "eq_title": "Euler–Lagrange Equation & Conserved Noether Current",
         "eq_west": r"\partial_\mu\!\left(\frac{\partial\mathcal{L}}{\partial(\partial_\mu\phi_a)}\right) - \frac{\partial\mathcal{L}}{\partial\phi_a} = 0, \qquad j^\mu = \frac{\partial\mathcal{L}}{\partial(\partial_\mu\phi_a)}\,\delta\phi_a - \mathcal{J}^\mu",
         "eq_east": r"\partial_\mu\!\left(\frac{\partial\mathcal{L}}{\partial(\partial_\mu\phi_a)}\right) - \frac{\partial\mathcal{L}}{\partial\phi_a} = 0, \qquad j^\mu = \frac{\partial\mathcal{L}}{\partial(\partial_\mu\phi_a)}\,\delta\phi_a - \mathcal{J}^\mu",
         "eq_plain_read": "When a continuous transformation δφ_a changes L only by a four-divergence ∂_μ J^μ, the local flow j^μ satisfies ∂_μ j^μ = 0 on classical trajectories, locking total charge Q = ∫ d³x j⁰ constant in time.",
-        "eq_terms": [
-            (r"\mathcal{L}(\phi,\partial_\mu\phi)", "[E]^4", "Local Lagrangian density; depends only on fields and first derivatives at the same x^μ (locality!)."),
-            (r"\delta\phi_a", "[E]^1", "Infinitesimal symmetry variation of field φ_a (stripped of small parameter ε)."),
-            (r"\mathcal{J}^\mu", "[E]^3", "Allowed surface four-divergence δL = ∂_μ J^μ (essential for spacetime translations δx^ν = a^ν!)."),
+        "symbol_rows": [
+            {"sym_id": "sym-lag-density", "west": r"\mathcal{L}(\phi_a,\partial_\mu\phi_a)", "east": r"\mathcal{L}(\phi_a,\partial_\mu\phi_a)", "plain": "Local Lorentz-scalar Lagrangian density governing dynamics."},
+            {"sym_id": "sym-partial-mu", "plain": "4-gradient summed over μ = 0..3 via Einstein summation."},
+            {"sym_id": "sym-phi", "west": r"\phi_a(x)", "east": r"\phi_a(x)", "indices": "Internal multiplet index a = 1..N", "plain": "Component a of a scalar or tensor field multiplet."},
+            {"sym_id": "sym-delta-phi", "plain": "Infinitesimal symmetry shift of field φ_a (with small parameter stripped)."},
+            {"sym_id": "sym-noether-j", "plain": "Conserved 4-current obeying ∂_t j^0 + ∇·j⃗ = 0 on shell."},
+            {"sym_id": "sym-surface-j", "plain": "Allowed surface 4-divergence when δL = ∂_μ J^μ (nonzero for translations!)."},
         ],
         "grad_derivation": [
             r"1. Under an arbitrary variation \(\phi_a \to \phi_a + \delta\phi_a\), \(\delta\mathcal{L} = \frac{\partial\mathcal{L}}{\partial\phi_a}\delta\phi_a + \frac{\partial\mathcal{L}}{\partial(\partial_\mu\phi_a)}\partial_\mu(\delta\phi_a)\).",
@@ -85,6 +151,12 @@ STOPS_PART1 = [
             "hint": "Treat Φ and Φ* as independent fields with δΦ = −iΦ, δΦ* = +iΦ*, and J^μ = 0.",
             "solution": r"Here \(\frac{\partial\mathcal{L}}{\partial(\partial_\mu\Phi)} = \partial^\mu\Phi^*\) and \(\frac{\partial\mathcal{L}}{\partial(\partial_\mu\Phi^*)} = \partial^\mu\Phi\). Substituting \(\delta\Phi = -i\Phi\) and \(\delta\Phi^* = +i\Phi^*\) gives \(j^\mu = (\partial^\mu\Phi^*)(-i\Phi) + (\partial^\mu\Phi)(+i\Phi^*) = i\big(\Phi^*\partial^\mu\Phi - (\partial^\mu\Phi^*)\Phi\big)\). Using \(\Box\Phi = -m^2\Phi\), \(\partial_\mu j^\mu = i(\Phi^*\Box\Phi - (\Box\Phi^*)\Phi) = 0\).",
         },
+        "readings": [
+            {"badge": "Free PDF · Tong Ch.1", "title": "David Tong QFT Ch. 1.2–1.4: Lagrangian Field Theory & Noether's Theorem", "why": "Step-by-step derivation of T^{μν} and U(1) currents with zero skipped signs.", "url": "https://www.damtp.cam.ac.uk/user/tong/qft/one.pdf"},
+            {"badge": "Free PDF · Srednicki Ch.22", "title": "Mark Srednicki QFT Draft (Ch. 22: Continuous Symmetries & Noether's Theorem)", "why": "Shows how classical Noether currents upgrade into quantum Ward identities.", "url": "https://web.physics.ucsb.edu/~mark/ms-qft-DRAFT.pdf"},
+            {"badge": "arXiv", "title": "Emmy Noether's 1918 Paper 'Invariante Variationsprobleme' (English Translation)", "why": "Original historic proof of both global and local symmetry theorems.", "url": "https://arxiv.org/abs/physics/0503066"},
+            {"badge": "Wiki", "title": "Noether's Theorem in Field Theory", "why": "Quick lookup table of symmetries, variations, and conserved currents.", "url": "https://en.wikipedia.org/wiki/Noether%27s_theorem"},
+        ],
     },
     {
         "id": "stop-03",
@@ -94,19 +166,48 @@ STOPS_PART1 = [
         "plate_id": "p05",
         "lab_id": "units",
         "title": "Poincaré Group, Wigner’s Little Group & Spin Classification",
-        "plain_hook": "Why do massive spin-1 bosons (like W±) have 3 polarization states while massless spin-1 photons have only 2? Steven Weinberg showed this isn’t an accident of Maxwell’s equations—it follows purely from spacetime geometry via Wigner’s ‘little group’ of transformations that leave a particle’s reference 4-momentum invariant!",
-        "book_merge": "Merged Weinberg Vol. 1 Ch. 2.5 (definitive Wigner little-group classification of particles) with Schwartz Ch. 2.2 & Ch. 10 (Lie algebra su(2)_L ⊕ su(2)_R decomposition of the Lorentz group SO⁺(1,3)).",
+        "digest": [
+            "Derives from pure spacetime geometry why every particle is classified by mass and spin, and why massless spin-1 photons have 2 polarizations instead of 3.",
+            "Merges Weinberg Vol. 1 Ch. 2.5 (Wigner's little-group particle classification) with Schwartz Ch. 2.2 & Ch. 10 (chiral su(2)_L ⊕ su(2)_R Lorentz algebra).",
+        ],
+        "prereqs": [{"stop": "stop-01", "label": "Stop 01 · Lightcone"}, {"stop": "stop-02", "label": "Stop 02 · Noether Symmetry"}],
+        "history": {
+            "era": "1939 · PRINCETON",
+            "headline": "Eugene Wigner answered 'What IS an elementary particle?' using pure group theory",
+            "story": "Before 1939, physicists guessed wave equations by trial and error. Eugene Wigner asked instead what quantum Hilbert-space states look the same to all inertial observers under the Poincaré group ISO(1,3). Rejected by one physics journal before appearing in Annals of Mathematics, Wigner's 'little group' method predicted every possible relativistic spin and helicity structure.",
+        },
+        "subtopics": [
+            {
+                "num": "3.1",
+                "title": "Complexifying rotations and boosts splits Lorentz into SU(2)_L × SU(2)_R",
+                "body": r"Lorentz boosts \(K_i\) do not form a closed subgroup (\([K_i, K_j] = -i\epsilon_{ijk}J_k\), causing Thomas precession). Taking complex combinations \(J_i^\pm = \frac{1}{2}(J_i \pm iK_i)\) decouples the Lorentz Lie algebra into two independent spin algebras, labeling every field representation by \((j_L, j_R)\): scalar \((0,0)\), Weyl spinors \((\frac{1}{2},0)\) and \((0,\frac{1}{2})\), and 4-vector \((\frac{1}{2},\frac{1}{2})\).",
+                "hist_note": "Bartel van der Waerden and Hermann Weyl pioneered this 2-spinor classification in 1929.",
+            },
+            {
+                "num": "3.2",
+                "title": "Massive particles (m > 0) have a rest frame and 2s + 1 spin states",
+                "body": r"For a massive particle (\(p^2 = m^2 > 0\)), we can boost to its rest frame \(k^\mu = (m,0,0,0)\). The 'little group' of Lorentz transformations leaving \(k^\mu\) invariant is ordinary 3D spatial rotation \(SO(3)\) (double cover \(SU(2)\)), giving \(2s+1\) spin projections: \(3\) polarizations for \(W^\pm\) and \(Z^0\).",
+                "hist_note": "Adding a tiny photon mass immediately jumps degrees of freedom from 2 to 3—a discontinuity later resolved by the Higgs mechanism.",
+            },
+            {
+                "num": "3.3",
+                "title": "Massless particles (m = 0) have no rest frame—leaving only ±s helicity",
+                "body": r"A massless photon travels at \(c\) in every frame, so pick \(k^\mu = (E,0,0,E)\). Its little group is \(ISO(2)\) (rotations around \(\hat{z}\) plus 2 null translations). Unitarity without continuous internal spin forces the translations to act trivially, leaving planar \(SO(2)\) helicity \(h = \pm s\): strictly \(2\) states (\(\pm 1\) for photons/gluons, \(\pm 2\) for gravitons)!",
+                "hist_note": "This gap between 2 physical helicities and 4 components of A^μ(x) is the exact root of gauge redundancy in Stop 12.",
+            },
+        ],
         "eq_title": "Lorentz Lie Algebra Chiral Split & Wigner Little Groups",
         "eq_west": r"J_i^\pm = \tfrac{1}{2}(J_i \pm iK_i) \implies [J_i^\pm, J_j^\pm] = i\epsilon_{ijk}J_k^\pm,\quad [J_i^+, J_j^-] = 0",
         "eq_east": r"J_i^\pm = \tfrac{1}{2}(J_i \pm iK_i) \implies [J_i^\pm, J_j^\pm] = i\epsilon_{ijk}J_k^\pm,\quad [J_i^+, J_j^-] = 0",
         "eq_plain_read": "Complexifying rotations J_i and boosts K_i splits the Lorentz algebra into two decoupled SU(2) spins (j_L, j_R), classifying every field representation in nature.",
-        "eq_terms": [
-            (r"(0,0)", "Spin 0", "Scalar field φ(x), 1 component (Higgs boson)."),
-            (r"(\tfrac{1}{2},0)\oplus(0,\tfrac{1}{2})", "Spin 1/2", "Left-handed χ_α and right-handed ψ̇^{α̇} Weyl spinors; combine into a 4-component Dirac spinor."),
-            (r"(\tfrac{1}{2},\tfrac{1}{2})", "Spin 1", "Lorentz 4-vector A^μ(x) (1/2 ⊗ 1/2 = 0 ⊕ 1 under spatial rotations SO(3)!)."),
+        "symbol_rows": [
+            {"sym_id": "sym-lorentz-j", "west": r"J_i,\; K_i", "east": r"J_i,\; K_i", "plain": "Hermitian generators of spatial rotations J_i and Lorentz velocity boosts K_i."},
+            {"sym_id": "sym-lorentz-j", "west": r"J_i^+,\; J_i^-", "east": r"J_i^+,\; J_i^-", "name": "Chiral SU(2)_L & SU(2)_R generators", "plain": "Decoupled spin-like combinations labeling fields as (j_L, j_R) with spatial spin J⃗ = J⃗^+ + J⃗^−."},
+            {"sym_id": "sym-commutator", "west": r"[J_i^+, J_j^-] = 0", "east": r"[J_i^+, J_j^-] = 0", "dim": "[E]^0", "plain": "Proves left-handed and right-handed chiral representations transform independently under boosts!"},
+            {"sym_id": "sym-levi-eps3", "plain": "Structure constant of 3D rotation algebra su(2) (ε_{123} = +1)."},
         ],
         "grad_derivation": [
-            r"1.Rotations \(J_i\) and boosts \(K_i\) obey \([J_i,J_j]=i\epsilon_{ijk}J_k\), \([J_i,K_j]=i\epsilon_{ijk}K_k\), and \([K_i,K_j] = -i\epsilon_{ijk}J_k\) (boosts are NOT a closed subgroup—Thomas precession!).",
+            r"1. Rotations \(J_i\) and boosts \(K_i\) obey \([J_i,J_j]=i\epsilon_{ijk}J_k\), \([J_i,K_j]=i\epsilon_{ijk}K_k\), and \([K_i,K_j] = -i\epsilon_{ijk}J_k\) (boosts are NOT a closed subgroup—Thomas precession!).",
             r"2. Defining \(J_i^\pm = \frac{1}{2}(J_i \pm iK_i)\) decouples \(\mathfrak{so}(1,3)_{\mathbb{C}} \cong \mathfrak{su}(2)_L \oplus \mathfrak{su}(2)_R\), labeling fields by \((j_L, j_R)\) with spatial spin \(j \in |j_L-j_R|\dots(j_L+j_R)\).",
             r"3. For a massive particle (\(p^2 = m^2 > 0\)), boost to rest frame \(k^\mu = (m,0,0,0)\): the subgroup preserving \(k^\mu\) is \(SO(3)\) (universal cover \(SU(2)\)), giving \(2s+1\) states.",
             r"4. For a massless particle (\(p^2 = 0\)), no rest frame exists! Pick \(k^\mu = (E,0,0,E)\): the little group is \(ISO(2)\) (2D Euclidean motions). Finite-dimensional unitary irreps set the 2 translations to zero, leaving \(SO(2)\) helicity \(h = \vec{J}\cdot\hat{p} = \pm s\) (plus CPT partner): ALWAYS 2 states for \(s > 0\)!",
@@ -127,6 +228,11 @@ STOPS_PART1 = [
             "hint": "Under spatial rotations SO(3), J_i = J_i^+ + J_i^- is the diagonal SU(2) subgroup of SU(2)_L × SU(2)_R.",
             "solution": r"Under spatial rotations \(\vec{J} = \vec{J}^+ + \vec{J}^-\), tensor-product addition of two spin-\(\frac{1}{2}\) representations gives \(\frac{1}{2} \otimes \frac{1}{2} = 0 \oplus 1\). Explicitly, \(A^0\) transforms as the 1-dimensional spin-0 singlet (unphysical negative-norm mode!) while \(\vec{A}\) transforms as the 3-dimensional spin-1 triplet (\(2(1)+1 = 3\) physical Proca states, reduced to 2 transverse states when \(m=0\) via gauge invariance).",
         },
+        "readings": [
+            {"badge": "Free PDF · Tong Ch.4", "title": "David Tong QFT Ch. 4.1: Representations of the Lorentz Group", "why": "Crystal-clear derivation of the su(2)_L ⊕ su(2)_R split.", "url": "https://www.damtp.cam.ac.uk/user/tong/qft/four.pdf"},
+            {"badge": "Free PDF · Srednicki Ch.2", "title": "Mark Srednicki QFT Draft (Ch. 2 & Ch. 34: Lorentz Transformations & Spinors)", "why": "Connects Poincaré generators P^μ, M^{μν} to scalar and spinor fields.", "url": "https://web.physics.ucsb.edu/~mark/ms-qft-DRAFT.pdf"},
+            {"badge": "Wiki", "title": "Wigner's Classification & Little Group", "why": "Visual summary of massive SO(3) vs massless ISO(2) representations.", "url": "https://en.wikipedia.org/wiki/Wigner%27s_classification"},
+        ],
     },
     {
         "id": "stop-04",
@@ -136,16 +242,48 @@ STOPS_PART1 = [
         "plate_id": "p02",
         "lab_id": "poles",
         "title": "Canonical Quantization of Scalar Fields & Zero-Point Vacuum Energy",
-        "plain_hook": "How do discrete particles emerge from a smooth continuous wave φ(x)? Fourier transform in space! Every wavevector p⃗ decouples into a simple quantum harmonic oscillator of frequency ω_p = √(|p⃗|² + m²). Exciting the p⃗-oscillator to its n-th rung IS having n identical spin-0 bosons of momentum p⃗!",
-        "book_merge": "Merged Tong Ch. 2.2–2.3 (intuitive harmonic oscillator mattress & Casimir plate force) with Srednicki Ch. 3 (clean Lorentz-invariant measure d̃p and relativistic state normalization ⟨p|q⟩ = (2π)³ 2ω_p δ³(p−q)).",
+        "digest": [
+            "Shows how discrete, indistinguishable particles emerge from a continuous quantum wave φ(x): every spatial Fourier mode p⃗ is a quantum harmonic oscillator whose n-th rung IS n bosons.",
+            "Merges Tong Ch. 2.2–2.3 (oscillator mattress & Casimir force) with Srednicki Ch. 3 (Lorentz-invariant phase-space measure and state normalization).",
+        ],
+        "prereqs": [{"stop": "stop-01", "label": "Stop 01 · Microcausality"}, {"stop": "stop-02", "label": "Stop 02 · Euler–Lagrange"}],
+        "history": {
+            "era": "1927–1948 · GÖTTINGEN, LENINGRAD & EINDHOVEN",
+            "headline": "Born, Heisenberg, Jordan, and Casimir proved empty space hums with measurable zero-point energy",
+            "story": "In the 1926 'Dreimännerarbeit', Born, Heisenberg, and Jordan quantized a vibrating string as infinitely many harmonic oscillators and stumbled onto infinite zero-point energy ½∑ħω_p. Most dismissed the vacuum sum as an artifact until Hendrik Casimir showed in 1948 that two uncharged metal plates modify those vacuum modes and pull together with force −π²ħc/(240 d⁴).",
+        },
+        "subtopics": [
+            {
+                "num": "4.1",
+                "title": "Fourier transform turns the Klein–Gordon PDE into decoupled oscillators",
+                "body": r"In position space, \((\partial_t^2 - \nabla^2 + m^2)\phi = 0\) couples neighboring points via \(\nabla^2\phi\). Taking a spatial Fourier transform diagonalizes \(\nabla \to i\vec{p}\), turning each momentum \(\vec{p}\) into an independent harmonic oscillator \(\ddot{\phi}_{\vec{p}} + \omega_{\vec{p}}^2\phi_{\vec{p}} = 0\) of frequency \(\omega_{\vec{p}} = \sqrt{|\vec{p}|^2 + m^2}\).",
+                "hist_note": "Paul Dirac coined the phrase 'second quantization' in 1927, though we only quantize the classical field once!",
+            },
+            {
+                "num": "4.2",
+                "title": "Ladder operators a_p† automatically explain why all electrons or bosons are identical",
+                "body": r"Imposing equal-time commutators \([\phi(t,\vec{x}), \pi(t,\vec{y})] = i\delta^{(3)}(\vec{x}-\vec{y})\) forces the Fourier coefficients to obey \([a_{\vec{p}}, a_{\vec{q}}^\dagger] = (2\pi)^3\delta^{(3)}(\vec{p}-\vec{q})\). Because \([a_{\vec{p}}^\dagger, a_{\vec{q}}^\dagger] = 0\), two quanta excited out of the same universal field automatically obey Bose–Einstein statistics in Fock space.",
+                "hist_note": "Vladimir Fock introduced multi-particle occupation space in 1932 to formalize variable particle number.",
+            },
+            {
+                "num": "4.3",
+                "title": "Zero-point energy ½∑ħω_p: normal ordering vs. the Casimir force & gravity",
+                "body": r"Summing the ground-state energy \(\frac{1}{2}\omega_{\vec{p}}\) over all momenta diverges as \(\Lambda^4\). In flat-space scattering only energy differences matter, so normal ordering \(:H:\) safely subtracts the constant. Between conducting plates (Casimir force) or coupled to gravity (cosmological constant), vacuum energy becomes physically real!",
+                "hist_note": "Steve Lamoreaux measured the attractive Casimir force to within 5% in 1997, followed by <1% atomic-force experiments.",
+            },
+        ],
         "eq_title": "Mode Expansion & Canonical Equal-Time Commutator",
         "eq_west": r"\phi(x) = \int \frac{d^3p}{(2\pi)^3\sqrt{2\omega_{\vec{p}}}}\Big(a_{\vec{p}}\,e^{-ip\cdot x} + a_{\vec{p}}^\dagger\,e^{+ip\cdot x}\Big), \quad [\phi(t,\vec{x}), \pi(t,\vec{y})] = i\delta^{(3)}(\vec{x}-\vec{y})",
         "eq_east": r"\phi(x) = \int \frac{d^3p}{(2\pi)^3\sqrt{2\omega_{\vec{p}}}}\Big(a_{\vec{p}}\,e^{+ip\cdot x} + a_{\vec{p}}^\dagger\,e^{-ip\cdot x}\Big), \quad [\phi(t,\vec{x}), \pi(t,\vec{y})] = i\delta^{(3)}(\vec{x}-\vec{y})",
         "eq_plain_read": "Promoting field φ and conjugate momentum π = φ̇ to operators turns Fourier amplitudes into ladder operators a_p, a_p† that add or remove quanta of energy ω_p.",
-        "eq_terms": [
-            (r"\omega_{\vec{p}} = \sqrt{|\vec{p}|^2+m^2}", "[E]^1", "On-shell relativistic energy of one momentum mode p⃗."),
-            (r"a_{\vec{p}},\, a_{\vec{p}}^\dagger", "[E]^{-3/2}", "Annihilation & creation operators obeying [a_p, a_q†] = (2π)³ δ³(p⃗ − q⃗) (Peskin/Tong normalization)."),
-            (r"H = \int\frac{d^3p}{(2\pi)^3}\omega_{\vec{p}}(a_{\vec{p}}^\dagger a_{\vec{p}} + \tfrac{1}{2}\delta^3(0))", "[E]^1", "Infinite zero-point sum ½∑ħω_p: shifts vacuum energy density (cosmological constant!) and yields finite Casimir forces."),
+        "symbol_rows": [
+            {"sym_id": "sym-phi", "plain": "Hermitian spin-0 quantum field operator (φ† = φ for real neutral bosons)."},
+            {"sym_id": "sym-d3p-measure", "plain": "Integrates over all 3D spatial wavevectors p⃗."},
+            {"sym_id": "sym-omega-p", "plain": "On-shell relativistic oscillator frequency √(|p⃗|² + m²); 1/√(2ω_p) ensures Lorentz covariance."},
+            {"sym_id": "sym-ladder-a", "plain": "Annihilates (a_p) or creates (a_p†) one spin-0 boson of momentum p⃗."},
+            {"sym_id": "sym-plane-wave", "west": r"e^{\mp ip\cdot x}", "east": r"e^{\pm ip\cdot x}", "plain": "Positive- and negative-frequency spacetime waves evaluated on-shell p^0 = ω_p."},
+            {"sym_id": "sym-pi-conj", "west": r"\pi(t,\vec{y}) = \dot{\phi}(t,\vec{y})", "east": r"\pi(t,\vec{y}) = \dot{\phi}(t,\vec{y})", "plain": "Canonical momentum density conjugate to φ at equal time t."},
+            {"sym_id": "sym-dirac-delta3", "plain": "Equal-time locality delta: spatially separated points commute."},
         ],
         "grad_derivation": [
             r"1. From \(\mathcal{L} = \frac{1}{2}\dot{\phi}^2 - \frac{1}{2}(\nabla\phi)^2 - \frac{1}{2}m^2\phi^2\), conjugate momentum is \(\pi(x) = \frac{\partial\mathcal{L}}{\partial\dot{\phi}} = \dot{\phi}(x)\).",
@@ -169,6 +307,11 @@ STOPS_PART1 = [
             "hint": "Use the Dirac delta composition identity δ(f(p⁰)) = ∑_roots δ(p⁰ − r_i) / |f'(r_i)| on f(p⁰) = (p⁰)² − ω_p².",
             "solution": r"Write \(p^2 - m^2 = (p^0)^2 - \omega_{\vec{p}}^2 = (p^0 - \omega_{\vec{p}})(p^0 + \omega_{\vec{p}})\). Because \(\theta(p^0)\) selects only the positive root \(p^0 = +\omega_{\vec{p}}\), where \(|\frac{\partial}{\partial p^0}((p^0)^2 - \omega_{\vec{p}}^2)| = 2\omega_{\vec{p}}\), integrating over \(p^0\) gives \(\int dp^0\,\delta((p^0)^2-\omega_{\vec{p}}^2)\theta(p^0) = \frac{1}{2\omega_{\vec{p}}}\). Hence \(\int \frac{d^3p}{2\omega_{\vec{p}}}\) is invariant under all orthochronous Lorentz boosts!",
         },
+        "readings": [
+            {"badge": "Free PDF · Tong Ch.2", "title": "David Tong QFT Ch. 2.1–2.3: Canonical Quantization & Casimir Force", "why": "Step-by-step oscillator quantization plus the 1D Casimir zeta/cutoff derivation.", "url": "https://www.damtp.cam.ac.uk/user/tong/qft/two.pdf"},
+            {"badge": "Free PDF · Srednicki Ch.3", "title": "Mark Srednicki QFT Draft (Ch. 3: Canonical Quantization of Spin-0)", "why": "Cleanest Lorentz-invariant measure d̃p conventions in East Coast metric.", "url": "https://web.physics.ucsb.edu/~mark/ms-qft-DRAFT.pdf"},
+            {"badge": "Wiki", "title": "Canonical Quantization & Casimir Effect", "why": "Experimental verification history of vacuum zero-point forces.", "url": "https://en.wikipedia.org/wiki/Casimir_effect"},
+        ],
     },
     {
         "id": "stop-05",
@@ -178,16 +321,47 @@ STOPS_PART1 = [
         "plate_id": "p03",
         "lab_id": "poles",
         "title": "The Feynman Propagator & Complex p⁰ Pole Prescription (+iε)",
-        "plain_hook": "In scattering, we want the amplitude for a field disturbance created at y to arrive at x—whether x⁰ > y⁰ (particle moving forward in time) OR y⁰ > x⁰ (antiparticle moving forward from x to y!). Adding a tiny +iε to the denominator shifts the two poles p⁰ = ±ω_p off the real axis so Cauchy’s residue theorem routes positive frequencies into the future and negative frequencies into the past!",
-        "book_merge": "Merged Peskin & Schroeder §2.4 (retarded vs. Feynman contour geometry in the complex p⁰ plane) with Tong Ch. 2.5 and Srednicki Ch. 4–8 (why −iεH damping of the vacuum enforces the exact same +iε pole shift!).",
+        "digest": [
+            "Packages forward-in-time particle propagation AND backward-in-time antiparticle propagation into one 4D Fourier fraction by shifting denominator poles with +iε.",
+            "Merges Peskin & Schroeder §2.4 (retarded vs. Feynman contours) with Tong Ch. 2.5 and Srednicki Ch. 8 (why −iεH vacuum damping forces +iε).",
+        ],
+        "prereqs": [{"stop": "stop-01", "label": "Stop 01 · Microcausality"}, {"stop": "stop-04", "label": "Stop 04 · Scalar Mode Expansion"}],
+        "history": {
+            "era": "1941–1949 · GENEVA, SHELTER ISLAND & POCONO",
+            "headline": "Stückelberg and Feynman collapsed 2! → n! time-ordered diagrams into one covariant line",
+            "story": "In 1930s 'old-fashioned' perturbation theory, every time ordering of vertices was a separate non-covariant diagram where intermediate states violated energy conservation. Building on Ernst Stückelberg's 1941 insight that positrons look like electrons moving backward in time, Richard Feynman showed in 1949 that a single +iε pole prescription sums both time orderings into one Lorentz-invariant 4-momentum integral!",
+        },
+        "subtopics": [
+            {
+                "num": "5.1",
+                "title": "Real-axis poles at p⁰ = ±ω_p make naive 1/(p² − m²) ambiguous",
+                "body": r"In 4-momentum space, inverting the Klein–Gordon wave operator \((\Box + m^2)\) gives \(1/(p^2 - m^2) = 1/[(p^0)^2 - \omega_{\vec{p}}^2]\), which blows up right on the real \(p^0\) integration axis at \(p^0 = \pm\omega_{\vec{p}}\). Different ways of skirting those two poles correspond to physically different Green's functions (retarded, advanced, or Feynman).",
+                "hist_note": "Classical electromagnetism skirts both poles in the lower half-plane (retarded G_R); quantum scattering needs time-ordering instead.",
+            },
+            {
+                "num": "5.2",
+                "title": "How +iε + Cauchy's residue theorem route positive energy into the future",
+                "body": r"Adding \(+i\epsilon\) shifts the poles to \(p^0 = +(\omega_{\vec{p}} - i\epsilon')\) in the lower half-plane and \(p^0 = -(\omega_{\vec{p}} - i\epsilon')\) in the upper half-plane. For \(x^0 > y^0\), \(e^{-ip^0(x^0-y^0)}\) damps in the lower half-plane, so Cauchy's residue theorem picks up \(+\omega_{\vec{p}}\) (particle moving forward); for \(x^0 < y^0\), closing above picks up \(-\omega_{\vec{p}}\) (antiparticle!).",
+                "hist_note": "You can drag ε and rotate the contour interactively in Lab 2 (Complex p⁰ Poles & Wick).",
+            },
+            {
+                "num": "5.3",
+                "title": "Off-shell virtuality p² ≠ m² and the static Yukawa potential",
+                "body": r"Inside the \(d^4p\) integral, \(p^0\) and \(\vec{p}\) vary independently, so internal lines are off-shell (\(p^2 \neq m^2\)) while 4-momentum is strictly conserved at vertices. In the static limit \(p^0 \to 0\), \(i/(-\vec{p}^2 - m^2)\) Fourier-transforms directly into Yukawa's screened nuclear force \(V(r) = -(g^2/4\pi r)e^{-mr}\).",
+                "hist_note": "Hideki Yukawa used this exact relation in 1935 to estimate the pion mass m_π ≈ 100–140 MeV from the ~1.4 fm nuclear range.",
+            },
+        ],
         "eq_title": "Time-Ordered Feynman Propagator",
         "eq_west": r"D_F(x-y) \equiv \langle 0 | T\phi(x)\phi(y) | 0 \rangle = \int \frac{d^4p}{(2\pi)^4} \frac{i\,e^{-ip\cdot(x-y)}}{p^2 - m^2 + i\epsilon}",
         "eq_east": r"D_F(x-y) \equiv \langle 0 | T\phi(x)\phi(y) | 0 \rangle = \int \frac{d^4p}{(2\pi)^4} \frac{-i\,e^{+ip\cdot(x-y)}}{p^2 + m^2 - i\epsilon}",
         "eq_plain_read": "Time-ordering T puts whichever field occurs later on the left, and the infinitesimal iε nudges poles at p⁰ = ±(ω_p − iε) so closing the contour picks up forward-time quanta.",
-        "eq_terms": [
-            (r"T\phi(x)\phi(y)", "[E]^2", "θ(x⁰−y⁰)φ(x)φ(y) + θ(y⁰−x⁰)φ(y)φ(x): causal chronological ordering needed by Dyson’s S-matrix."),
-            (r"p^2 - m^2", "[E]^2", "Off-shell virtuality denominator: vanishes on the mass shell (p⁰)² = |p⃗|² + m², creating simple poles."),
-            (r"+i\epsilon", "Pole router", "Shifts poles to p⁰ = +(ω_p − iε) [lower half-plane, x⁰>y⁰] and p⁰ = −(ω_p − iε) [upper half-plane, x⁰<y⁰]."),
+        "symbol_rows": [
+            {"sym_id": "sym-df-prop", "plain": "Position-space Feynman propagator from event y^μ to event x^μ."},
+            {"sym_id": "sym-time-order", "west": r"T\phi(x)\phi(y)", "east": r"T\phi(x)\phi(y)", "dim": "[E]^2", "plain": "θ(x^0−y^0)φ(x)φ(y) + θ(y^0−x^0)φ(y)φ(x): chronological product."},
+            {"sym_id": "sym-d4p-measure", "plain": "Sums over all unconstrained off-shell 4-momenta p^μ = (p^0, p⃗)."},
+            {"sym_id": "sym-plane-wave", "plain": "Spacetime Fourier phase dictating whether we close in upper or lower Im(p^0)."},
+            {"sym_id": "sym-mass-m", "west": r"p^2 - m^2", "east": r"p^2 + m^2", "dim": "[E]^2", "name": "Off-shell inverse wave denominator", "plain": "Vanishes on the relativistic mass shell (p^0)^2 = |p⃗|^2 + m^2."},
+            {"sym_id": "sym-ieps", "plain": "Causal pole router shifting poles into 2nd and 4th quadrants (also enables Wick rotation!)."},
         ],
         "grad_derivation": [
             r"1. Factor denominator (West Coast): \((p^0)^2 - \omega_{\vec{p}}^2 + i\epsilon \approx \big(p^0 - (\omega_{\vec{p}} - i\epsilon')\big)\big(p^0 + (\omega_{\vec{p}} - i\epsilon')\big)\).",
@@ -211,6 +385,12 @@ STOPS_PART1 = [
             "hint": "Set p² = 0 − |p⃗|² = −k², switch to spherical coordinates d³p = 2π k² dk sinθ dθ, and close the contour around k = +im.",
             "solution": r"At \(p^0 = 0\), \(\frac{i(-ig)^2}{-\vec{p}^2 - m^2} = \frac{+ig^2}{\vec{p}^2 + m^2}\). Comparing with Born’s \(-i\tilde{V}(\vec{p})\) gives \(\tilde{V}(\vec{p}) = -\frac{g^2}{\vec{p}^2+m^2}\). Fourier transforming: \(V(r) = -\int \frac{d^3p}{(2\pi)^3}\frac{g^2 e^{i\vec{p}\cdot\vec{r}}}{p^2+m^2} = -\frac{g^2}{4\pi^2 i r}\int_{-\infty}^\infty \frac{p\,dp\,e^{ipr}}{(p-im)(p+im)} = -\frac{g^2}{4\pi r}e^{-mr}\)! Massless mediator \(m \to 0\) reproduces the \(1/r\) Coulomb law.",
         },
+        "readings": [
+            {"badge": "Free PDF · Tong Ch.2", "title": "David Tong QFT Ch. 2.5: The Feynman Propagator", "why": "Side-by-side contour diagrams comparing retarded vs Feynman Green's functions.", "url": "https://www.damtp.cam.ac.uk/user/tong/qft/two.pdf"},
+            {"badge": "Free PDF · Srednicki Ch.8", "title": "Mark Srednicki QFT Draft (Ch. 8: Path Integrals & +iε Prescription)", "why": "Derives the exact same +iε shift directly from ground-state projection.", "url": "https://web.physics.ucsb.edu/~mark/ms-qft-DRAFT.pdf"},
+            {"badge": "Nobel", "title": "Richard Feynman's 1965 Nobel Lecture: Space-Time View of QED", "why": "Feynman's personal story of discovering backward-in-time positrons and propagators.", "url": "https://www.nobelprize.org/prizes/physics/1965/feynman/lecture/"},
+            {"badge": "Wiki", "title": "Propagator & Feynman Prescription", "why": "Quick reference comparing retarded, advanced, and Feynman propagators.", "url": "https://en.wikipedia.org/wiki/Propagator"},
+        ],
     },
     {
         "id": "stop-06",
@@ -220,16 +400,47 @@ STOPS_PART1 = [
         "plate_id": "p04",
         "lab_id": "feynman",
         "title": "Feynman Path Integral & Generating Functional Z[J]",
-        "plain_hook": "Canonical operators get painfully clumsy for non-Abelian gauge theories and non-perturbative tunneling. Mark Srednicki’s superpower is introducing the Path Integral early: sum e^{iS[φ]} over ALL classical field configurations φ(x), couple an artificial dial J(x)φ(x), and pull down exact time-ordered Green’s functions simply by taking ordinary derivatives δ/δJ(x)!",
-        "book_merge": "Merged Srednicki Ch. 6–9 (cleanest Gaussian generating functional Z_0[J] & connected W[J] derivation in print) with Peskin & Schroeder Ch. 9 (time-slicing & Euclidean statistical mechanics analogy Z = Tr e^{−βH}).",
+        "digest": [
+            "Replaces non-commuting operator algebra with an integral over classical field histories φ(x), turning all free and interacting correlators into ordinary derivatives wrt a probe source J(x).",
+            "Merges Srednicki Ch. 6–9 (Gaussian Z_0[J] and connected W[J] = −i ln Z[J]) with Peskin & Schroeder Ch. 9 (time-slicing and statistical mechanics bridge).",
+        ],
+        "prereqs": [{"stop": "stop-02", "label": "Stop 02 · Action S[φ]"}, {"stop": "stop-05", "label": "Stop 05 · Feynman Propagator"}],
+        "history": {
+            "era": "1933–1951 · CAMBRIDGE, PRINCETON & HARVARD",
+            "headline": "A single sentence in a 1933 obscure Soviet journal by Paul Dirac sparked Feynman's PhD thesis",
+            "story": "At a Princeton beer party in 1941, visiting European physicist Herbert Jehle showed graduate student Richard Feynman a 1933 paper by Dirac noting that ⟨q_f|q_i⟩ was 'analogous' to exp(iS/ħ). Feynman asked 'What does analogous mean—is it PROPORTIONAL?', computed the proportionality constant on the blackboard before Jehle's eyes, and Julian Schwinger added external sources J(x) in 1951.",
+        },
+        "subtopics": [
+            {
+                "num": "6.1",
+                "title": "Sum over histories makes Lorentz symmetry manifest and time-ordering automatic",
+                "body": r"In canonical quantization, picking time slices \(t\) hides Lorentz covariance until the end. Inside the path integral \(\int\mathcal{D}\phi\,e^{iS[\phi]}\), \(\phi(x)\) is an ordinary number at each point \(x^\mu\), Lorentz invariance of \(S[\phi]\) is obvious from line one, and slicing time automatically delivers chronological \(T\)-ordering!",
+                "hist_note": "Non-Abelian gauge fixing (Stop 19) and instanton tunneling are dramatically simpler in path integrals than with operators.",
+            },
+            {
+                "num": "6.2",
+                "title": "Completing the Gaussian square solves free QFT in three lines",
+                "body": r"For a quadratic free action plus linear source \(J(x)\phi(x)\), completing the square \(\phi' = \phi + D_F J\) reduces the infinite-dimensional integral to \(\mathcal{Z}_0[J] = \exp(-\frac{1}{2}\int J D_F J)\). Every pair of functional derivatives \(\frac{1}{i}\frac{\delta}{\delta J(x)}\) snips off two sources and leaves one Feynman propagator \(D_F(x-y)\).",
+                "hist_note": "Adding +½iε φ² to L damps large field oscillations exp(−½ε ∫ φ²), giving the exact Feynman +iε pole shift automatically!",
+            },
+            {
+                "num": "6.3",
+                "title": "Taking W[J] = −i ln Z[J] throws away disconnected vacuum bubbles",
+                "body": r"Expanding \(\mathcal{Z}[J]\) generates both connected scattering diagrams and disconnected vacuum bubbles happening miles away in empty space. Because disconnected pieces exponentiate as \(\mathcal{Z}[J] = \exp(i W[J])\), taking the logarithm \(W[J] = -i\ln\mathcal{Z}[J]\) isolates strictly connected Green's functions!",
+                "hist_note": "In statistical mechanics (after Wick rotation), ln Z is the Helmholtz free energy −βF.",
+            },
+        ],
         "eq_title": "Generating Functional Z[J] & Free Gaussian Master Formula",
         "eq_west": r"\mathcal{Z}[J] = \int \mathcal{D}\phi\,\exp\!\left(i\int d^4x\,\big[\mathcal{L}(\phi) + J(x)\phi(x)\big]\right), \quad \mathcal{Z}_0[J] = \exp\!\left(-\tfrac{1}{2}\!\int d^4x\,d^4y\,J(x)D_F(x-y)J(y)\right)",
         "eq_east": r"\mathcal{Z}[J] = \int \mathcal{D}\phi\,\exp\!\left(i\int d^4x\,\big[\mathcal{L}(\phi) + J(x)\phi(x)\big]\right), \quad \mathcal{Z}_0[J] = \exp\!\left(-\tfrac{1}{2}\!\int d^4x\,d^4y\,J(x)D_F(x-y)J(y)\right)",
         "eq_plain_read": "Coupling a probe source J(x) turns the infinite-dimensional path integral of a free field into a single Gaussian exponential of source pairs linked by the Feynman propagator D_F(x−y).",
-        "eq_terms": [
-            (r"\mathcal{D}\phi = \prod_x d\phi(x)", "Measure", "Sum over all spacetime field histories—manifestly Lorentz-covariant from line one!"),
-            (r"\frac{1}{i}\frac{\delta}{\delta J(x)}", "Field puller", "Each functional derivative brings down one φ(x) inside automatic time-ordering ⟨Ω|T φ(x_1)⋯φ(x_n)|Ω⟩!"),
-            (r"W[J] = -i\ln\mathcal{Z}[J]", "Connected", "Taking the logarithm automatically discards disconnected vacuum bubbles and keeps only connected diagrams!"),
+        "symbol_rows": [
+            {"sym_id": "sym-z-func", "plain": "Full generating functional Z[J] and exact free-field Gaussian functional Z_0[J]."},
+            {"sym_id": "sym-path-measure", "plain": "Functional integral over all classical field configurations φ(x) (normalized so Z_0[0] = 1)."},
+            {"sym_id": "sym-d4x", "plain": "Spacetime volume integral turning Lagrangian density L into dimensionless action S."},
+            {"sym_id": "sym-lag-density", "west": r"\mathcal{L}(\phi)", "east": r"\mathcal{L}(\phi)", "plain": "Classical Lagrangian density (including +½iε φ² vacuum damping)."},
+            {"sym_id": "sym-source-j", "plain": "Classical probe source; differentiate with (−i)δ/δJ(x_k) and set J = 0 at the end."},
+            {"sym_id": "sym-df-prop", "plain": "Feynman propagator linking source emission at y to absorption at x."},
         ],
         "grad_derivation": [
             r"1. Recall finite-dimensional Gaussian identity: \(\int d^n\phi\,\exp\!\left(\frac{i}{2}\phi^T A \phi + i J^T\phi\right) = \sqrt{\frac{(2\pi i)^n}{\det A}}\exp\!\left(-\frac{i}{2}J^T A^{-1} J\right)\) via completing the square \(\phi' = \phi + A^{-1}J\).",
@@ -253,6 +464,11 @@ STOPS_PART1 = [
             "hint": "Expand Z_0[J] to quadratic order in the exponent: ½! (−½ ∫ J D_F J)² = (1/8)(∫ J D_F J)².",
             "solution": r"Only the \(\frac{1}{2!}\left(-\frac{1}{2}\int J D_F J\right)^2\) term survives four derivatives at \(J=0\). Differentiating wrt \(J_1,J_2,J_3,J_4\) gives \(24/8 = 3\) distinct pairings: \((-i)^4 \times (\text{3 pairings with minus signs}^2) = D_F(x_1-x_2)D_F(x_3-x_4) + D_F(x_1-x_3)D_F(x_2-x_4) + D_F(x_1-x_4)D_F(x_2-x_3)\)—Wick’s theorem in 30 seconds!",
         },
+        "readings": [
+            {"badge": "Free PDF · Srednicki Ch.6–9", "title": "Mark Srednicki QFT Draft (Ch. 6–9: Path Integrals & Scalar Diagrammatics)", "why": "Gold-standard pedagogical treatment of Z[J] and W[J] right at the start of QFT.", "url": "https://web.physics.ucsb.edu/~mark/ms-qft-DRAFT.pdf"},
+            {"badge": "arXiv", "title": "Richard MacKenzie: Path Integral Methods and Applications (arXiv:quant-ph/0004090)", "why": "Accessible 55-page graduate primer from 1D QM to QFT generating functionals.", "url": "https://arxiv.org/abs/quant-ph/0004090"},
+            {"badge": "Wiki", "title": "Partition Function & Generating Functional (QFT)", "why": "Summary of Z[J], connected W[J], and 1PI effective action Γ[φ_cl].", "url": "https://en.wikipedia.org/wiki/Partition_function_(quantum_field_theory)"},
+        ],
     },
     {
         "id": "stop-07",
@@ -262,16 +478,47 @@ STOPS_PART1 = [
         "plate_id": "p04",
         "lab_id": "feynman",
         "title": "Interacting Fields, Dyson’s Formula, Wick’s Theorem & Symmetry Factors",
-        "plain_hook": "Turn on −(λ/4!)φ⁴! Now modes talk to each other. Both the Interaction-Picture operator route (Dyson + Wick contractions) and Srednicki’s functional route produce the exact same graphical shorthand: Feynman diagrams! Even better, dividing by 4! in L cancels almost every combinatorial factor—except when identical internal lines can swap places, leaving symmetry factor 1/S.",
-        "book_merge": "Merged Peskin & Schroeder §4.2–4.4 (canonical Interaction Picture, Gell-Mann–Low vacuum projection, & symmetry-factor counting) with Tong Ch. 3.3–3.5.",
+        "digest": [
+            "Turns on non-linear interactions like −(λ/4!)φ⁴ and proves how both operator contractions and path integrals generate the exact same Feynman diagrams and 1/S symmetry factors.",
+            "Merges Peskin & Schroeder §4.2–4.4 (Interaction Picture, vacuum projection, symmetry factors) with Tong Ch. 3.3–3.5.",
+        ],
+        "prereqs": [{"stop": "stop-05", "label": "Stop 05 · Propagator"}, {"stop": "stop-06", "label": "Stop 06 · Path Integral Z[J]"}],
+        "history": {
+            "era": "1948–1950 · GREYHOUND BUS ACROSS NEBRASKA & PRINCETON",
+            "headline": "24-year-old Freeman Dyson unified Schwinger's pages of algebra with Feynman's doodles",
+            "story": "In summer 1948, nobody understood why Feynman's intuitive stick-figure diagrams gave the same answers as Julian Schwinger and Sin-Itiro Tomonaga's dense operator equations. Riding a Greyhound bus from California to Princeton after 48 hours without sleep, Freeman Dyson saw in a flash that expanding the time-ordered Interaction-Picture evolution operator U_I = T exp(−i∫ H_I dt) bridges both worlds—formalized algebraically by Gian-Carlo Wick in 1950.",
+        },
+        "subtopics": [
+            {
+                "num": "7.1",
+                "title": "Interaction Picture splits solvable free waves from perturbative kicks",
+                "body": r"In an interacting theory, exact Heisenberg fields no longer obey linear equations. Splitting \(H = H_0 + H_{\text{int}}\) lets Interaction Picture fields \(\phi_I(x)\) evolve cleanly via the free Hamiltonian \(H_0\) (so we still know their ladder operators!) while states evolve via Dyson's time-ordered exponential \(T\exp(-i\int d^4z\,\mathcal{H}_I)\).",
+                "hist_note": "Tilting time slightly into the complex plane T → ∞(1 − iε) projects the bare vacuum |0⟩ onto the true dressed ground state |Ω⟩.",
+            },
+            {
+                "num": "7.2",
+                "title": "Wick's theorem turns operator strings into pairwise propagator lines",
+                "body": r"Inside \(\langle 0|T\{\phi_I(x_1)\cdots\}|0\rangle\), any normal-ordered operator string with an uncontracted \(a_p\) on the right or \(a_p^\dagger\) on the left gives zero. Wick's theorem proves only terms where EVERY field is paired into a Feynman propagator \(D_F(x_i-x_j)\) survive—drawing Feynman graphs automatically!",
+                "hist_note": "Disconnected vacuum bubbles factorize as exp(∑ V_i) and cancel identically between numerator and denominator.",
+            },
+            {
+                "num": "7.3",
+                "title": "Why L has 1/4! and when loop symmetry factors 1/S ≠ 1 survive",
+                "body": r"Writing \(-\frac{\lambda}{4!}\phi^4\) is deliberate: 4 distinct lines attaching to one vertex can pair with the 4 \(\phi\)'s in \(4! = 24\) ways, canceling \(\frac{1}{4!}\) to leave vertex rule \(-i\lambda\). Whenever identical internal propagators or vertices can permute without changing the graph (like 2 propagators in a 1-loop bubble), over-cancellation fails and leaves symmetry factor \(1/S = 1/2\).",
+                "hist_note": "Missing a factor of 1/2 on a scalar or gluon loop is the #1 combinatorial bug on QFT homework!",
+            },
+        ],
         "eq_title": "Dyson Time-Evolution & Wick Contraction Identity",
         "eq_west": r"\langle \Omega | T\{\phi(x_1)\cdots\phi(x_n)\} | \Omega \rangle = \lim_{T\to\infty(1-i\epsilon)} \frac{\langle 0 | T\Big\{\phi_I(x_1)\cdots\phi_I(x_n)\,\exp\!\big(-i\int_{-T}^T d^4z\,\mathcal{H}_I(z)\big)\Big\} | 0 \rangle}{\langle 0 | T\exp\!\big(-i\int_{-T}^T d^4z\,\mathcal{H}_I(z)\big) | 0 \rangle}",
         "eq_east": r"\langle \Omega | T\{\phi(x_1)\cdots\phi(x_n)\} | \Omega \rangle = \lim_{T\to\infty(1-i\epsilon)} \frac{\langle 0 | T\Big\{\phi_I(x_1)\cdots\phi_I(x_n)\,\exp\!\big(-i\int_{-T}^T d^4z\,\mathcal{H}_I(z)\big)\Big\} | 0 \rangle}{\langle 0 | T\exp\!\big(-i\int_{-T}^T d^4z\,\mathcal{H}_I(z)\big) | 0 \rangle}",
         "eq_plain_read": "Expectation values in the unknown interacting vacuum |Ω⟩ reduce to free-field contractions weighted by exp(iS_int), with disconnected vacuum bubbles canceling between numerator and denominator.",
-        "eq_terms": [
-            (r"T\exp(-i\int\mathcal{H}_I)", "Dyson series", "Chronologically orders non-commuting interaction Hamiltonians at different times."),
-            (r"\infty(1-i\epsilon)", "Vacuum filter", "Damps excited energy eigenstates e^{−i E_n T(1−iε)} → 0 relative to ground state E_0, projecting |0⟩ → |Ω⟩."),
-            (r"\frac{1}{S}", "Symmetry factor", "Size of the automorphism group of internal lines/vertices keeping external legs fixed (e.g. S=2 for a 2-propagator bubble)."),
+        "symbol_rows": [
+            {"sym_id": "sym-omega-vac", "plain": "True interacting ground state |Ω⟩ (left) projected from free Fock vacuum |0⟩ (right)."},
+            {"sym_id": "sym-time-order", "plain": "Chronological ordering across both external points x_k and internal vertices z."},
+            {"sym_id": "sym-phi", "west": r"\phi(x_k),\; \phi_I(x_k)", "east": r"\phi(x_k),\; \phi_I(x_k)", "plain": "Full Heisenberg field φ vs free-evolving Interaction-Picture field φ_I."},
+            {"sym_id": "sym-ieps", "west": r"T\to\infty(1-i\epsilon)", "east": r"T\to\infty(1-i\epsilon)", "dim": "[E]^{-1}", "name": "Gell-Mann–Low adiabatic vacuum filter", "plain": "Damps excited states exp(−iE_n T(1−iε)) → 0 relative to ground state |Ω⟩."},
+            {"sym_id": "sym-ham-int", "plain": "Interaction energy density (e.g. +λφ_I⁴/4! for −λφ⁴/4! in L)."},
+            {"sym_id": "sym-d4x", "west": r"\int_{-T}^T d^4z", "east": r"\int_{-T}^T d^4z", "plain": "Integrates every internal interaction vertex z^μ over all spacetime."},
         ],
         "grad_derivation": [
             r"1. Split \(H = H_0 + H_{\text{int}}\) and define interaction-picture fields \(\phi_I(t,\vec{x}) = e^{iH_0 t}\phi(0,\vec{x})e^{-iH_0 t}\), which obey the FREE Klein–Gordon equation!",
@@ -295,6 +542,11 @@ STOPS_PART1 = [
             "hint": "Count how many of the (2!) × (4!)² = 1152 denominator factors fail to be canceled by vertex swap + leg contractions.",
             "solution": r"Start with \(\frac{1}{2!}\left(\frac{-i\lambda}{4!}\right)^2\) for two vertices \(z_1, z_2\). Incoming legs \(p_1, p_2\) attach to one vertex (\(2\) choices of vertex \(\times 4 \times 3\) leg choices \(= 24\)); outgoing legs \(p_3, p_4\) attach to the other (\(4 \times 3 = 12\) choices); the remaining two legs on \(z_1\) contract with the two on \(z_2\) in \(2! = 2\) ways. Total contractions \(= 24 \times 12 \times 2 = 576\). Divide by \(2! \times (4!)^2 = 2 \times 576 = 1152\): ratio is \(\frac{576}{1152} = \frac{1}{2} \implies S = 2\) (corresponding to swapping the two identical internal propagators!).",
         },
+        "readings": [
+            {"badge": "Free PDF · Tong Ch.3", "title": "David Tong QFT Ch. 3: Interacting Fields, Dyson's Formula & Wick's Theorem", "why": "Walks through every contraction, vacuum bubble cancellation, and symmetry factor.", "url": "https://www.damtp.cam.ac.uk/user/tong/qft/three.pdf"},
+            {"badge": "Free PDF · Srednicki Ch.9", "title": "Mark Srednicki QFT Draft (Ch. 9: Feynman Diagrams in Scalar Theory)", "why": "Derives identical symmetry factors 1/S from functional derivatives of W[J].", "url": "https://web.physics.ucsb.edu/~mark/ms-qft-DRAFT.pdf"},
+            {"badge": "Wiki", "title": "Wick's Theorem & Dyson Series", "why": "Clean reference for operator contraction rules and time-ordered exponentials.", "url": "https://en.wikipedia.org/wiki/Wick%27s_theorem"},
+        ],
     },
     {
         "id": "stop-08",
@@ -304,16 +556,45 @@ STOPS_PART1 = [
         "plate_id": "p04",
         "lab_id": "feynman",
         "title": "The LSZ Reduction Formula: Amputating Legs to Reach the S-Matrix",
-        "plain_hook": "How do off-shell position-space correlation functions ⟨Ω|T φ(x_1)⋯φ(x_n)|Ω⟩ become real particle scattering amplitudes ⟨p_3, p_4 | S | p_1, p_2⟩? Lehmann, Symanzik, and Zimmermann proved a miraculous bridge: Fourier transform to momentum space and look at the multi-pole as each external momentum goes on-shell p_i² → m_phys²! Only diagrams with amputated external propagators survive!",
-        "book_merge": "Merged Srednicki Ch. 5 (clearest wavepacket derivation of LSZ right near the start of QFT) with Schwartz Ch. 6 (intuitive physical explanation of field-strength renormalization Z and external leg amputation).",
+        "digest": [
+            "Provides the exact non-perturbative dictionary translating off-shell vacuum Green's functions into physical on-shell collider S-matrix elements by amputating external legs.",
+            "Merges Srednicki Ch. 5 (wavepacket LSZ derivation) with Schwartz Ch. 6 (physical pole residue Z and external-leg amputation).",
+        ],
+        "prereqs": [{"stop": "stop-05", "label": "Stop 05 · Propagator Poles"}, {"stop": "stop-07", "label": "Stop 07 · Connected Diagrams"}],
+        "history": {
+            "era": "1954–1955 · GÖTTINGEN & HAMBURG",
+            "headline": "Lehmann, Symanzik, and Zimmermann rescued scattering from the 'adiabatic switching-off' fiction",
+            "story": "Early QFT books pretended interactions magically switched off at t = ±∞—a terrible lie because an electron NEVER sheds its own electromagnetic cloud even when alone in deep space! In 1955, Harry Lehmann, Kurt Symanzik, and Wolfhart Zimmermann proved you never switch interactions off: instead, physical particles sit on the isolated p² = m_phys² pole of the dressed propagator with overlap residue Z.",
+        },
+        "subtopics": [
+            {
+                "num": "8.1",
+                "title": "Källén–Lehmann spectral decomposition: isolated pole vs. multi-particle continuum",
+                "body": r"Inserting a complete set of exact eigenstates into \(\langle\Omega|T\phi(x)\phi(0)|\Omega\rangle\) proves the exact momentum-space propagator splits into an isolated 1-particle pole \(iZ/(p^2 - m_{\text{phys}}^2 + i\epsilon)\) plus a continuous branch cut above \(p^2 \ge (2m_{\text{phys}})^2\) where two or more real particles can be created.",
+                "hist_note": "Gunnar Källén (1952) and Harry Lehmann (1954) proved 0 ≤ Z ≤ 1 from Hilbert-space positivity alone!",
+            },
+            {
+                "num": "8.2",
+                "title": "Why multiplying by (p_k² − m_phys²) kills everything except amputated diagrams",
+                "body": r"As external momentum \(p_k^2 \to m_{\text{phys}}^2\), multiplying the Fourier-transformed Green's function \(\tilde{G}^{(n)}\) by \((p_k^2 - m_{\text{phys}}^2)\) annihilates any diagram lacking an external pole! Only diagrams with a full external propagator survive, and canceling that propagator snips ('amputates') the external leg cleanly.",
+                "hist_note": "Disconnected pieces where one particle flies past without interacting have too few poles or wrong support, vanishing from iT.",
+            },
+            {
+                "num": "8.3",
+                "title": "External leg loops collapse into √Z per particle",
+                "body": r"What about 1PI loop bubbles sitting on an external leg? Resumming them shifts the bare leg to \(iZ/(p_k^2 - m_{\text{phys}}^2)\). Applying the LSZ inverse factor \((p_k^2 - m_{\text{phys}}^2)/(i\sqrt{Z})\) leaves \(Z/\sqrt{Z} = \sqrt{Z}\) per external leg—which equals \(1\) in the on-shell renormalization scheme!",
+                "hist_note": "That single theorem saves you from ever drawing self-energy blobs on external legs in Feynman amplitude homework.",
+            },
+        ],
         "eq_title": "Lehmann–Symanzik–Zimmermann (LSZ) Reduction Formula",
         "eq_west": r"\langle f | S - \mathbf{1} | i \rangle = \prod_{k=1}^{n} \lim_{p_k^2 \to m^2} \left(\frac{p_k^2 - m^2}{i\sqrt{Z}}\right) \tilde{G}^{(n)}(p_1,\dots,-p_n)",
         "eq_east": r"\langle f | S - \mathbf{1} | i \rangle = \prod_{k=1}^{n} \lim_{p_k^2 \to -m^2} \left(\frac{p_k^2 + m^2}{-i\sqrt{Z}}\right) \tilde{G}^{(n)}(p_1,\dots,-p_n)",
         "eq_plain_read": "Multiplying the Fourier-transformed n-point Green’s function by inverse propagators (p_k² − m²)/i strips off external legs and isolates the exact on-shell scattering matrix element iM.",
-        "eq_terms": [
-            (r"p_k^2 - m^2", "[E]^2", "Zeros out any non-singular analytic background—ONLY terms with a 1/(p_k² − m²) external pole survive on-shell!"),
-            (r"\sqrt{Z}", "[E]^0", "Overlap ⟨p|φ(0)|Ω⟩ = √Z e^{…}: probability amplitude that bare field φ creates a single dressed physical particle (Z=1 at tree level)."),
-            (r"(2\pi)^4\delta^{(4)}(\Sigma p)\,i\mathcal{M}", "Amplitude", "Translational invariance factors out overall energy-momentum conservation, leaving invariant matrix element iM."),
+        "symbol_rows": [
+            {"sym_id": "sym-s-matrix", "west": r"\langle f | S - \mathbf{1} | i \rangle = \langle f | iT | i \rangle", "east": r"\langle f | S - \mathbf{1} | i \rangle = \langle f | iT | i \rangle", "plain": "Nontrivial transition amplitude from initial state |i⟩ to final state |f⟩; equals (2π)⁴δ⁴(∑p) iM."},
+            {"sym_id": "sym-mass-m", "west": r"p_k^2 \to m^2", "east": r"p_k^2 \to -m^2", "dim": "[E]^2", "name": "Physical on-shell pole limit", "plain": "Sends each external 4-momentum p_k onto the physical pole mass m = m_phys."},
+            {"sym_id": "sym-z-residue", "west": r"\sqrt{Z}", "east": r"\sqrt{Z}", "plain": "Wavefunction overlap ⟨p|φ(0)|Ω⟩ = √Z per external leg (= 1 in on-shell scheme)."},
+            {"sym_id": "sym-green-n", "plain": "Fourier-transformed connected n-point correlation function (outgoing momenta reversed)."},
         ],
         "grad_derivation": [
             r"1. Källén–Lehmann spectral representation: inserting a complete set of eigenstates into \(\langle\Omega|T\phi(x)\phi(0)|\Omega\rangle\) shows the exact 2-point function has an isolated 1-particle pole \(\frac{iZ}{p^2 - m_{\text{phys}}^2 + i\epsilon} + \int_{4m^2}^\infty dM^2\,\rho(M^2)\frac{i}{p^2-M^2+i\epsilon}\).",
@@ -337,6 +618,11 @@ STOPS_PART1 = [
             "hint": "Sum the geometric series of 1PI self-energy insertions −iΠ(p²) along an external leg before applying the LSZ factor (p² − m_phys²)/i.",
             "solution": r"Summing 1PI blobs along an external leg gives the exact dressed propagator \(\frac{i}{p^2 - m_0^2 - \Pi(p^2)} = \frac{iZ}{p^2 - m_{\text{phys}}^2} + \text{regular}\), where \(Z^{-1} = 1 - \Pi'(m_{\text{phys}}^2)\). LSZ multiplies by \(\lim_{p^2\to m_{\text{phys}}^2}\frac{p^2-m_{\text{phys}}^2}{i\sqrt{Z}}\), turning the entire dressed external leg into \(Z/\sqrt{Z} = \sqrt{Z}\). In the on-shell scheme, counterterms set \(\Pi'(m_{\text{phys}}^2)=0 \implies Z=1\), so amputating external blobs completely accounts for them!",
         },
+        "readings": [
+            {"badge": "Free PDF · Srednicki Ch.5", "title": "Mark Srednicki QFT Draft (Ch. 5: The LSZ Reduction Formula)", "why": "Widely praised as the clearest, earliest derivation of LSZ in any QFT textbook.", "url": "https://web.physics.ucsb.edu/~mark/ms-qft-DRAFT.pdf"},
+            {"badge": "Free PDF · Tong Ch.3", "title": "David Tong QFT Ch. 3.1–3.2: Scattering & Asymptotic States", "why": "Intuitive overview connecting S-matrix elements to amputated Feynman rules.", "url": "https://www.damtp.cam.ac.uk/user/tong/qft/three.pdf"},
+            {"badge": "Wiki", "title": "LSZ Reduction Formula & Källén–Lehmann Representation", "why": "Concise reference on pole mass m_phys, residue Z, and multi-particle cuts.", "url": "https://en.wikipedia.org/wiki/LSZ_reduction_formula"},
+        ],
     },
     {
         "id": "stop-09",
@@ -346,16 +632,45 @@ STOPS_PART1 = [
         "plate_id": "p04",
         "lab_id": "feynman",
         "title": "From iM to Cross Sections dσ/dΩ, Decay Widths Γ & the Optical Theorem",
-        "plain_hook": "Detectors at CERN don’t measure Green’s functions—they count hits per second per solid angle! Squaring ⟨f|iT|i⟩ produces [(2π)⁴δ⁴(P_f − P_i)]² = (2π)⁴δ⁴(P_f − P_i) × V·T: the spacetime volume V·T divides out cleanly into flux × interaction time, leaving a pure area σ (in barns: 1 b = 10⁻²⁴ cm²)!",
-        "book_merge": "Merged Schwartz Ch. 4–5 (cleanest wavepacket-free & wavepacket derivations of cross sections + Optical Theorem unitarity cuts) with Peskin & Schroeder §4.5.",
+        "digest": [
+            "Converts abstract Feynman amplitudes iM into laboratory event rates—differential cross sections dσ/dΩ in barns and particle lifetimes τ = 1/Γ—plus unitarity loop cuts.",
+            "Merges Schwartz Ch. 4–5 (cross sections and Optical Theorem unitarity cuts) with Peskin & Schroeder §4.5 (wavepacket rigorous derivation).",
+        ],
+        "prereqs": [{"stop": "stop-04", "label": "Stop 04 · Lorentz Phase Space"}, {"stop": "stop-08", "label": "Stop 08 · LSZ Matrix Element iM"}],
+        "history": {
+            "era": "1942–1960 · PURDUE, BERKELEY & CARNEGIE TECH",
+            "headline": "Why nuclear physicists named a cross-section unit 'as big as a barn'—and how unitarity tamed loops",
+            "story": "In 1942 at Purdue, Holloway and Baker joked that a uranium nucleus slow-neutron cross section of 10⁻²⁴ cm² was 'as big as a barn', birthing collider physics' favorite unit (1 fb⁻¹ at the LHC = 10³⁹ cm⁻²!). In 1958–1960, Stanley Mandelstam and Richard Cutkosky revealed that probability conservation S†S = 1 locks the imaginary part of 1-loop diagrams directly to tree-level cross sections.",
+        },
+        "subtopics": [
+            {
+                "num": "9.1",
+                "title": "Squaring δ⁴(∑p) cancels box volume V·T against incident beam flux",
+                "body": r"Squaring \(\langle f|iT|i\rangle = (2\pi)^4\delta^{(4)}(P_f - P_i)\,i\mathcal{M}\) appears to give \([\delta^{(4)}(0)]\), which equals spacetime volume \(V\cdot T\). Dividing transition probability per unit time (\(/T\)) by incident particle flux (\(/V\)) cancels \(V\cdot T\) cleanly, leaving a pure area \(d\sigma \propto |\mathcal{M}|^2\,d\Pi_{\text{LIPS}}\)!",
+                "hist_note": "Peskin §4.5 proves wavepackets give the exact same formula without ever invoking a periodic box.",
+            },
+            {
+                "num": "9.2",
+                "title": "2 → 2 CM cross section, Mandelstam s, t, u, and identical-particle 1/n!",
+                "body": r"In the center-of-mass frame (\(\vec{p}_1 + \vec{p}_2 = 0\), \(E_{\text{cm}} = \sqrt{s}\)), 2-body phase space collapses to \((d\sigma/d\Omega)_{\text{CM}} = \frac{|\vec{p}_f|}{64\pi^2 s |\vec{p}_i|}|\mathcal{M}|^2\). If \(n\) final-state particles are identical (like \(\phi\phi \to \phi\phi\) or \(gg\)), divide total phase-space integration by \(n!\) so swapped configurations aren't double-counted.",
+                "hist_note": "Crossing symmetry relates s-channel annihilation, t-channel scattering, and u-channel exchange by analytic continuation of one M(s,t,u).",
+            },
+            {
+                "num": "9.3",
+                "title": "The Optical Theorem: loop imaginary parts diagnose real particle production",
+                "body": r"Writing \(S = \mathbf{1} + iT\) inside unitarity \(S^\dagger S = \mathbf{1}\) gives \(-i(T - T^\dagger) = T^\dagger T\). Taking the forward matrix element \(a \to a\) proves \(2\operatorname{Im}\mathcal{M}(a\to a) = \sum_X \int d\Pi_X |\mathcal{M}(a\to X)|^2\): a loop amplitude develops an imaginary part precisely above the energy threshold \(s > (\sum m_X)^2\) where virtual lines can go on-shell!",
+                "hist_note": "Feynman used this exact unitarity check in 1962 to catch the missing ghost loop in Yang–Mills theory (Stop 19)!",
+            },
+        ],
         "eq_title": "2 → 2 Center-of-Mass Differential Cross Section & Optical Theorem",
         "eq_west": r"\left(\frac{d\sigma}{d\Omega}\right)_{\!\text{CM}} = \frac{|\vec{p}_f|}{64\pi^2 E_{\text{cm}}^2 |\vec{p}_i|}\,|\mathcal{M}|^2, \qquad \operatorname{Im}\mathcal{M}(a\to a) = 2E_{\text{cm}}|\vec{p}_i|\,\sigma_{\text{tot}}(a\to\text{anything})",
         "eq_east": r"\left(\frac{d\sigma}{d\Omega}\right)_{\!\text{CM}} = \frac{|\vec{p}_f|}{64\pi^2 E_{\text{cm}}^2 |\vec{p}_i|}\,|\mathcal{M}|^2, \qquad \operatorname{Im}\mathcal{M}(a\to a) = 2E_{\text{cm}}|\vec{p}_i|\,\sigma_{\text{tot}}(a\to\text{anything})",
-        "eq_plain_read": "Differential cross section equals kinematic flux & phase-space ratio times |M|²; unitarity S†S = 1 forces the imaginary part of forward loop scattering to equal the total cross section!",
-        "eq_terms": [
-            (r"d\Pi_{\text{LIPS}}", "Phase space", "(2π)⁴ δ⁴(P_in − ∑p_f) ∏ [d³p_f / ((2π)³ 2E_f)] — reduces in 2-body CM frame to |p⃗_f| dΩ / (16π² E_cm)!"),
-            (r"\mathcal{M}", "[E]^{4-n}", "For n external legs in 4D, [M] = E^{4−n}: dimensionless E⁰ for 2→2 (n=4), and [E]¹ for 1→2 decay (n=3)!"),
-            (r"\Gamma = \frac{|\vec{p}_f|}{8\pi M^2}|\mathcal{M}|^2", "[E]^1", "2-body rest-frame decay rate (divide by n! for n identical final particles); lifetime τ = ħ/Γ."),
+        "eq_plain_read": "Differential cross section equals kinematic flux and phase-space ratio times |M|²; unitarity S†S = 1 forces the imaginary part of forward loop scattering to equal the total cross section!",
+        "symbol_rows": [
+            {"sym_id": "sym-dsigma", "plain": "Differential cross section per steradian dΩ = d(cosθ)dφ and total cross section σ_tot."},
+            {"sym_id": "sym-ecm-mom", "plain": "CM collision energy E_cm = √s, incoming 3-momentum |p⃗_i|, and outgoing 3-momentum |p⃗_f|."},
+            {"sym_id": "sym-inv-amp", "west": r"|\mathcal{M}|^2,\; \operatorname{Im}\mathcal{M}", "east": r"|\mathcal{M}|^2,\; \operatorname{Im}\mathcal{M}", "plain": "Squared scattering amplitude (dimensionless [E]^0 for 2→2) and imaginary part of forward scattering."},
+            {"sym_id": "sym-pi-lips", "west": r"\frac{1}{64\pi^2 E_{\text{cm}}^2}", "east": r"\frac{1}{64\pi^2 E_{\text{cm}}^2}", "dim": "[E]^{-2}", "plain": "Combined product of 1/(4|p⃗_i|E_cm) incident flux and |p⃗_f|/(16π² E_cm) 2-body phase space."},
         ],
         "grad_derivation": [
             r"1. General master formula: \(d\sigma = \frac{1}{2E_1 2E_2 |v_1 - v_2|}|\mathcal{M}|^2\,d\Pi_{\text{LIPS}}\), where collinear flux is \(4|\vec{p}_i|E_{\text{cm}}\) in the CM frame (\(E_{\text{cm}} = E_1+E_2\)).",
@@ -379,6 +694,11 @@ STOPS_PART1 = [
             "hint": "At tree level iM = −iλ, and since the two outgoing scalars are identical, integrate solid angle over 4π and divide by 2!.",
             "solution": r"At tree level, \(i\mathcal{M} = -i\lambda \implies |\mathcal{M}|^2 = \lambda^2\) (independent of angle). For equal-mass elastic scattering, \(|\vec{p}_f| = |\vec{p}_i|\), so \(\left(\frac{d\sigma}{d\Omega}\right)_{\text{CM}} = \frac{\lambda^2}{64\pi^2 s}\). Integrating over \(\int d\Omega = 4\pi\) and dividing by \(\frac{1}{2!}\) because swapping the two identical final \(\phi\)’s gives the same quantum state: \(\sigma = \frac{1}{2}\cdot 4\pi \cdot \frac{\lambda^2}{64\pi^2 s} = \frac{\lambda^2}{32\pi s}\).",
         },
+        "readings": [
+            {"badge": "Free PDF · Srednicki Ch.11", "title": "Mark Srednicki QFT Draft (Ch. 11: Cross Sections & Decay Rates)", "why": "Step-by-step Mandelstam kinematics, CM phase space, and 1 → 2 decay width formulas.", "url": "https://web.physics.ucsb.edu/~mark/ms-qft-DRAFT.pdf"},
+            {"badge": "Free PDF · Tong Ch.3", "title": "David Tong QFT Ch. 3.5–3.6: Scattering Examples & Yukawa Forces", "why": "Worked tree-level examples translating Feynman diagrams into dσ/dΩ.", "url": "https://www.damtp.cam.ac.uk/user/tong/qft/three.pdf"},
+            {"badge": "PDG", "title": "Particle Data Group: Kinematics, Cross-Section & Monte Carlo Review", "why": "Standard reference sheet for relativistic kinematics and phase space.", "url": "https://pdg.lbl.gov/"},
+        ],
     },
     {
         "id": "stop-10",
@@ -388,16 +708,47 @@ STOPS_PART1 = [
         "plate_id": "p05",
         "lab_id": "anomaly",
         "title": "Chiral Weyl Spinors, Clifford Algebra & the Dirac / Majorana Equations",
-        "plain_hook": "Forget memorizing 4×4 gamma matrices blindly! Nature’s fundamental spin-1/2 building block is a TWO-component chiral Weyl spinor: left-handed ψ_L ∈ (1/2, 0) and right-handed ψ_R ∈ (0, 1/2). Because parity P swaps L ↔ R, parity-respecting QED packs both into a 4-component Dirac spinor ψ = (ψ_L, ψ_R)^T—whereas the weak force in the Standard Model talks ONLY to ψ_L!",
-        "book_merge": "Merged Srednicki Ch. 34–38 (2-component Weyl spinor clarity & Majorana vs. Dirac masses) with Schwartz Ch. 10–11 and Tong Ch. 4 (helicity vs. chirality physical distinction).",
+        "digest": [
+            "Demystifies 4×4 gamma matrices by showing every spin-1/2 Dirac fermion is built from two 2-component chiral Weyl spinors ψ_L and ψ_R that decouple at massless speed c and flip into each other via mass m.",
+            "Merges Srednicki Ch. 34–38 (2-component Weyl and Majorana clarity) with Schwartz Ch. 10–11 and Tong Ch. 4 (chirality vs. helicity).",
+        ],
+        "prereqs": [{"stop": "stop-03", "label": "Stop 03 · Lorentz (½,0) ⊕ (0,½)"}],
+        "history": {
+            "era": "1928–1957 · CAMBRIDGE, ZÜRICH & NEW YORK",
+            "headline": "Pauli mocked Hermann Weyl's chiral 2-spinor as 'unphysical math'—until nature broke parity in 1957",
+            "story": "After Paul Dirac unveiled his 4×4 electron equation in 1928, Hermann Weyl noticed in 1929 that for m = 0 it splits into two decoupled 2-component equations that violate mirror parity. Wolfgang Pauli dismissed Weyl's spinors because everyone assumed nature respected mirrors—until Chien-Shiung Wu's 1957 cobalt-60 experiment proved the weak force couples ONLY to left-handed Weyl spinors!",
+        },
+        "subtopics": [
+            {
+                "num": "10.1",
+                "title": "Taking the square root of E² = p² + m² forces 4×4 Clifford matrices",
+                "body": r"For \((i\gamma^\mu\partial_\mu - m)\) to square into the Klein–Gordon operator without cross-derivative terms \(\partial_\mu\partial_\nu\), the coefficients cannot be numbers—they must obey the Clifford algebra \(\{\gamma^\mu, \gamma^\nu\} = 2\eta^{\mu\nu}\mathbf{1}_4\). In 3+1D, the smallest faithful representation is \(4\times 4\).",
+                "hist_note": "Dirac worked out the 4×4 matrices in St John's College, Cambridge, and saw electron spin g = 2 fall out automatically!",
+            },
+            {
+                "num": "10.2",
+                "title": "Why ψ̄ = ψ†γ⁰ is Lorentz-invariant while ψ†ψ is NOT",
+                "body": r"Spatial rotations act unitarily on spinors, but Lorentz boosts \(e^{\vec{\eta}\cdot\vec{K}}\) are Hermitian rather than unitary! Consequently \(\psi^\dagger\psi\) transforms as the time component \(j^0\) of a 4-vector (charge density), whereas inserting \(\gamma^0\) swaps \(\psi_L \leftrightarrow \psi_R\) so the Dirac adjoint bilinear \(\bar{\psi}\psi\) is a true Lorentz scalar.",
+                "hist_note": "Writing ψ†ψ instead of ψ̄ψ as a mass term breaks Lorentz boost invariance immediately.",
+            },
+            {
+                "num": "10.3",
+                "title": "Chirality vs. helicity and Dirac vs. Majorana mass terms",
+                "body": r"Chirality (\(\gamma^5 = \mp 1\) on \(\psi_{L,R}\)) is 100% Lorentz-invariant, whereas helicity (\(\vec{S}\cdot\hat{p}\)) flips if a fast observer overtakes a massive particle! A Dirac mass \(-m(\psi_L^\dagger\psi_R + \text{h.c.})\) links distinct L and R spinors (conserving charge), whereas a neutral singlet \(\nu_R\) allows a Majorana mass \(-\frac{1}{2}M(\nu_R^T i\sigma^2\nu_R + \text{h.c.})\).",
+                "hist_note": "Ettore Majorana discovered self-conjugate neutral spinors in 1937 shortly before his mysterious disappearance at sea.",
+            },
+        ],
         "eq_title": "Clifford Algebra & Chiral Decomposition of the Dirac Lagrangian",
         "eq_west": r"\{\gamma^\mu, \gamma^\nu\} = 2\eta^{\mu\nu}\mathbf{1}_4, \qquad \mathcal{L}_{\text{Dirac}} = \bar{\psi}(i\gamma^\mu\partial_\mu - m)\psi = i\psi_L^\dagger\bar{\sigma}^\mu\partial_\mu\psi_L + i\psi_R^\dagger\sigma^\mu\partial_\mu\psi_R - m(\psi_L^\dagger\psi_R + \psi_R^\dagger\psi_L)",
         "eq_east": r"\{\gamma^\mu, \gamma^\nu\} = -2\eta^{\mu\nu}\mathbf{1}_4, \qquad \mathcal{L}_{\text{Dirac}} = \bar{\psi}(i\gamma^\mu\partial_\mu - m)\psi = i\psi_L^\dagger\bar{\sigma}^\mu\partial_\mu\psi_L + i\psi_R^\dagger\sigma^\mu\partial_\mu\psi_R - m(\psi_L^\dagger\psi_R + \psi_R^\dagger\psi_L)",
-        "eq_plain_read": "Kinetic energy preserves chirality (L stays L, R stays R), while a Dirac mass m acts as a continuous ‘ping-pong’ coupling flipping left-handed spinors into right-handed ones and back!",
-        "eq_terms": [
-            (r"\bar{\psi} \equiv \psi^\dagger\gamma^0", "[E]^{3/2}", "Dirac adjoint! Why γ⁰? Boosts K_i are anti-unitary on ψ (ψ†ψ is NOT a Lorentz scalar!), and γ⁰ swaps L ↔ R to make ψ̄ψ invariant!"),
-            (r"P_{L,R} = \tfrac{1}{2}(1 \mp \gamma^5)", "[E]^0", "Chiral projectors (P_L + P_R = 1, P_L P_R = 0): Lorentz-invariant intrinsic handedness (equals helicity ONLY when m = 0!)."),
-            (r"\sigma^\mu = (1, \vec{\sigma}),\, \bar{\sigma}^\mu = (1, -\vec{\sigma})", "Weyl basis", "2×2 Pauli-matrix blocks inside Weyl/chiral gamma matrices γ^μ = [[0, σ^μ], [σ̄^μ, 0]]."),
+        "eq_plain_read": "Kinetic energy preserves chirality (L stays L, R stays R), while a Dirac mass m acts as a continuous ping-pong coupling flipping left-handed spinors into right-handed ones and back!",
+        "symbol_rows": [
+            {"sym_id": "sym-gamma-mu", "plain": "4×4 Dirac matrices built in Weyl basis from off-diagonal 2×2 blocks σ^μ and σ̄^μ."},
+            {"sym_id": "sym-eta-metric", "plain": "Minkowski metric (+2η^{μν} in West Coast Clifford algebra; −2η^{μν} in East Coast)."},
+            {"sym_id": "sym-psi-dirac", "plain": "4-component Dirac spinor ψ = (ψ_L, ψ_R)^T and Lorentz-covariant adjoint ψ̄ = ψ†γ^0."},
+            {"sym_id": "sym-psi-chiral", "plain": "2-component left-handed (½,0) and right-handed (0,½) Weyl spinors."},
+            {"sym_id": "sym-sigma-weyl", "plain": "2×2 Pauli-matrix 4-vectors driving decoupled left and right kinetic propagation."},
+            {"sym_id": "sym-mass-m", "plain": "Dirac mass coupling ψ_L ↔ ψ_R (forbidden before Higgs SSB in the chiral Standard Model!)."},
         ],
         "grad_derivation": [
             r"1. To take the first-order square root of Klein–Gordon, \((i\gamma^\mu\partial_\mu - m)(-i\gamma^\nu\partial_\nu - m) = \gamma^\mu\gamma^\nu\partial_\mu\partial_\nu + m^2 = \big(\frac{1}{2}\{\gamma^\mu,\gamma^\nu\}\partial_\mu\partial_\nu + m^2\big)\), we demand \(\{\gamma^\mu,\gamma^\nu\} = 2\eta^{\mu\nu}\) (West Coast).",
@@ -421,6 +772,11 @@ STOPS_PART1 = [
             "hint": "Use cyclicity Tr(AB) = Tr(BA) for the trace, and commute γ_μ past γ^ν using γ_μ γ^ν = 2δ_μ^ν − γ^ν γ_μ with η_μ^μ = d.",
             "solution": r"1) \(\operatorname{Tr}(\gamma^\mu\gamma^\nu) = \frac{1}{2}\operatorname{Tr}(\gamma^\mu\gamma^\nu + \gamma^\nu\gamma^\mu) = \frac{1}{2}\operatorname{Tr}(2\eta^{\mu\nu}\mathbf{1}_4) = \eta^{\mu\nu}\operatorname{Tr}(\mathbf{1}_4) = 4\eta^{\mu\nu}\). 2) Contract \(\gamma_\mu \gamma^\nu \gamma^\mu = (2\delta_\mu^\nu - \gamma^\nu\gamma_\mu)\gamma^\mu = 2\gamma^\nu - \gamma^\nu(\gamma_\mu\gamma^\mu)\). Since \(\gamma_\mu\gamma^\mu = \frac{1}{2}\eta_{\mu\nu}\{\gamma^\mu,\gamma^\nu\} = \eta_{\mu\nu}\eta^{\mu\nu}\mathbf{1} = d\mathbf{1}\), we get \((2 - d)\gamma^\nu\) (= \(-2\gamma^\nu\) in \(d=4\), and \(-(2-\epsilon)\gamma^\nu\) in DimReg!).",
         },
+        "readings": [
+            {"badge": "Free PDF · Tong Ch.4", "title": "David Tong QFT Ch. 4: The Dirac Equation, Spinors & Chirality", "why": "Crystal-clear comparison of helicity vs chirality and Weyl vs Dirac spinors.", "url": "https://www.damtp.cam.ac.uk/user/tong/qft/four.pdf"},
+            {"badge": "Free PDF · Srednicki Ch.34–38", "title": "Mark Srednicki QFT Draft (Ch. 34–38: Left/Right Weyl & Dirac Spinors)", "why": "Builds every spinor calculation from 2-component Weyl blocks up.", "url": "https://web.physics.ucsb.edu/~mark/ms-qft-DRAFT.pdf"},
+            {"badge": "arXiv", "title": "Dreiner, Haber & Martin: Two-Component Spinor Techniques (arXiv:0812.1594)", "why": "Definitive modern reference on Weyl, Dirac, and Majorana spinor algebra.", "url": "https://arxiv.org/abs/0812.1594"},
+        ],
     },
     {
         "id": "stop-11",
@@ -430,16 +786,46 @@ STOPS_PART1 = [
         "plate_id": "p05",
         "lab_id": "feynman",
         "title": "Spin-Statistics Theorem, Grassmann Path Integrals & Casimir Spin Sums",
-        "plain_hook": "Try quantizing the Dirac field with bosonic commutators [b, b†] = 1: the antiparticle oscillators contribute NEGATIVE energy −E_p d†d, so the vacuum decays into an infinite cascade of pairs! Switching to anticommutators {b, b†} = 1 and {d, d†} = 1 flips −d†d = +dd† − 1, making all particle and antiparticle energies strictly positive AND deriving Pauli’s Exclusion Principle from relativity!",
-        "book_merge": "Merged Tong Ch. 5.1–5.2 (vacuum energy catastrophe proof of spin-statistics) with Peskin & Schroeder §5.1 (Casimir completeness spin sums ∑ uū = p̸ + m) and Srednicki Ch. 44 (Berezin Grassmann integrals).",
+        "digest": [
+            "Proves why quantizing spin-1/2 fields with commutators makes the vacuum explode to E → −∞, how anticommutators {ψ, ψ†} derive Pauli exclusion, and how Casimir's trace trick automates spin sums.",
+            "Merges Tong Ch. 5.1–5.2 (vacuum stability proof) with Peskin & Schroeder §5.1 (∑ uū = p̸ + m traces) and Srednicki Ch. 44 (Berezin Grassmann integrals).",
+        ],
+        "prereqs": [{"stop": "stop-04", "label": "Stop 04 · Canonical Quantization"}, {"stop": "stop-10", "label": "Stop 10 · Dirac Spinors"}],
+        "history": {
+            "era": "1925–1961 · HAMBURG, ZÜRICH & MOSCOW",
+            "headline": "Wolfgang Pauli postulated exclusion as an ad-hoc rule in 1925—then proved it from relativity in 1940",
+            "story": "In non-relativistic QM, nothing stops you from putting spin-1/2 particles into symmetric states; Pauli had to bolt exclusion on by hand to explain atomic shells. Fifteen years later, Markus Fierz (1939) and Pauli (1940) proved that in relativistic QFT, integer spin MUST commute and half-integer spin MUST anticommute to save causality and positive energy—completed for path integrals when Felix Berezin invented Grassmann integration in 1961.",
+        },
+        "subtopics": [
+            {
+                "num": "11.1",
+                "title": "Bosonic Dirac fields would cascade to −∞ energy; anticommutators save the vacuum",
+                "body": r"Because the Dirac equation is first-order in \(\partial_t\), its free Hamiltonian contains \(b_p^\dagger b_p - d_p d_p^\dagger\). With bosonic commutators, \(-d_p d_p^\dagger = -d_p^\dagger d_p\) gives antiparticles NEGATIVE energy! Imposing anticommutators \(\{d_p, d_p^\dagger\} = +1\) flips \(-d_p d_p^\dagger = +d_p^\dagger d_p - \text{const}\), making all energies positive and forcing \((b_p^\dagger)^2 = 0\) (Pauli exclusion!).",
+                "hist_note": "Anticommuting fields eliminate Dirac's awkward 'infinite negative-energy electron sea' in favor of clean positron creation operators d_p†.",
+            },
+            {
+                "num": "11.2",
+                "title": "Casimir's trace trick collapses external spinors into 4×4 matrix traces",
+                "body": r"Never write out 4-component column spinors \(u^s(p)\) by hand unless measuring polarization! Summing an unpolarized cross section over spins uses outer-product completeness \(\sum_{s=1,2} u^s(p)\bar{u}^s(p) = \not{p} + m\), turning \(|\bar{u}(p')\Gamma u(p)|^2\) into \(\operatorname{Tr}[(\not{p}'+m)\Gamma(\not{p}+m)\bar{\Gamma}]\).",
+                "hist_note": "Hendrik Casimir published this trace shortcut in 1933 when he was just 24 years old.",
+            },
+            {
+                "num": "11.3",
+                "title": "Grassmann Berezin integrals explain why every closed fermion loop gets a (−1)",
+                "body": r"In path integrals, anticommuting fermions are represented by Grassmann numbers \(\theta_i\theta_j = -\theta_j\theta_i\) (\(\theta_i^2 = 0\)). Berezin's rule \(\int d\theta\,\theta = 1\) makes Gaussian fermion integrals evaluate to \(+\det A\) instead of bosonic \((\det A)^{-1}\), multiplying every closed fermion or ghost loop by \((-1)\)!",
+                "hist_note": "That (−1) loop sign makes fermions screen vacuum energy opposite to bosons—and cancels UV quadratics in supersymmetry.",
+            },
+        ],
         "eq_title": "Fermion Anticommutators, Spin Completeness & Grassmann Determinant",
         "eq_west": r"\{\psi_\alpha(t,\vec{x}), \psi_\beta^\dagger(t,\vec{y})\} = \delta_{\alpha\beta}\delta^{(3)}(\vec{x}-\vec{y}), \qquad \sum_{s=1,2} u^s(p)\bar{u}^s(p) = \not{p} + m, \quad \sum_{s=1,2} v^s(p)\bar{v}^s(p) = \not{p} - m",
         "eq_east": r"\{\psi_\alpha(t,\vec{x}), \psi_\beta^\dagger(t,\vec{y})\} = \delta_{\alpha\beta}\delta^{(3)}(\vec{x}-\vec{y}), \qquad \sum_{s=1,2} u^s(p)\bar{u}^s(p) = -\not{p} + m, \quad \sum_{s=1,2} v^s(p)\bar{v}^s(p) = -\not{p} - m",
         "eq_plain_read": "Fermions anticommute (enforcing b†b† = 0 Pauli exclusion and (−1) per closed fermion loop), while summing over unobserved spins collapses ugly spinors into clean 4×4 matrix traces!",
-        "eq_terms": [
-            (r"\{b_{\vec{p}}^r, b_{\vec{q}}^{s\dagger}\} = (2\pi)^3\delta^{rs}\delta^3(\vec{p}-\vec{q})", "Pauli exclusion", "Setting p⃗=q⃗, r=s gives (b†)² = 0: two identical fermions can never occupy the same quantum state!"),
-            (r"u^s(p)\bar{u}^s(p)", "4×4 outer product", "Notice u is a 4×1 column and ū is a 1×4 row, so uū is a 4×4 matrix (p̸ + m)!"),
-            (r"\int \mathcal{D}\bar{\psi}\mathcal{D}\psi\,e^{i\int\bar{\psi}A\psi} = +\det A", "Grassmann loop −1", "Unlike bosons (det A)^{−1}, anticommuting Berezin integrals give +det A = exp(+Tr ln A): every closed fermion loop gets a minus sign!"),
+        "symbol_rows": [
+            {"sym_id": "sym-anticommutator", "west": r"\{\psi_\alpha(t,\vec{x}), \psi_\beta^\dagger(t,\vec{y})\}", "east": r"\{\psi_\alpha(t,\vec{x}), \psi_\beta^\dagger(t,\vec{y})\}", "dim": "[E]^3", "plain": "Equal-time canonical anticommutator ψ_α ψ_β† + ψ_β† ψ_α."},
+            {"sym_id": "sym-dirac-delta3", "west": r"\delta_{\alpha\beta}\delta^{(3)}(\vec{x}-\vec{y})", "east": r"\delta_{\alpha\beta}\delta^{(3)}(\vec{x}-\vec{y})", "indices": "Spinor α, β ∈ {1..4}", "plain": "Kronecker spinor delta times 3D spatial locality delta."},
+            {"sym_id": "sym-spinors-uv", "plain": "4×1 particle spinor u^s(p) and antiparticle spinor v^s(p); outer product uū is a 4×4 matrix!"},
+            {"sym_id": "sym-feynman-slash", "plain": "Slash contraction γ^μ p_μ (flips sign in completeness sum between West and East Coast!)."},
+            {"sym_id": "sym-mass-m", "plain": "Fermion rest mass (+m for particle projector uū; −m for antiparticle projector vv̄)."},
         ],
         "grad_derivation": [
             r"1. Free Dirac Hamiltonian: \(H = \int \frac{d^3p}{(2\pi)^3}\sum_s \omega_{\vec{p}}\big(b_{\vec{p}}^{s\dagger}b_{\vec{p}}^s - d_{\vec{p}}^s d_{\vec{p}}^{s\dagger}\big)\). Only anticommutators \(\{d, d^\dagger\} = +1\) turn \(-d d^\dagger = +d^\dagger d - \delta^3(0)\), making \(:H: \ge 0\) AND keeping bilinear observables \([\bar{\psi}(x)\psi(x), \bar{\psi}(y)\psi(y)] = 0\) causal!",
@@ -463,6 +849,11 @@ STOPS_PART1 = [
             "hint": "Look at the final state |k_1, k_2⟩ = b†(k_1) b†(k_2)|0⟩ when contracting ψ(x)ψ(y) in the two crossed ways.",
             "solution": r"In Wick’s theorem, the two outgoing electrons sit in \(\langle 0|b_{\vec{k}_2} b_{\vec{k}_1} \cdots \overline{\psi}(x)\cdots\overline{\psi}(y)\cdots\). Contracting \(\overline{\psi}(x)\) with \(b_{\vec{k}_1}\) and \(\overline{\psi}(y)\) with \(b_{\vec{k}_2}\) requires adjacent pairing, whereas swapping \(k_1 \leftrightarrow k_2\) to form the crossed \(u\)-channel diagram moves one anticommuting fermion operator past another: \(b_{\vec{k}_2}b_{\vec{k}_1} = -b_{\vec{k}_1}b_{\vec{k}_2}\)! Thus \(\mathcal{M}_{\text{total}} = \mathcal{M}_t - \mathcal{M}_u\), vanishing if final electrons have identical momentum & spin.",
         },
+        "readings": [
+            {"badge": "Free PDF · Tong Ch.5", "title": "David Tong QFT Ch. 5: Quantizing the Dirac Field & Yukawa Theory", "why": "Crystal-clear proof of vacuum instability without anticommutators and worked fermion rules.", "url": "https://www.damtp.cam.ac.uk/user/tong/qft/five.pdf"},
+            {"badge": "Free PDF · Srednicki Ch.42–44", "title": "Mark Srednicki QFT Draft (Ch. 42–44: Spin-Statistics & Grassmann Path Integrals)", "why": "Complete Berezin integral derivation of fermion propagators and loop (−1) signs.", "url": "https://web.physics.ucsb.edu/~mark/ms-qft-DRAFT.pdf"},
+            {"badge": "Wiki", "title": "Spin-Statistics Theorem & Berezin Integral", "why": "Overview of Pauli's 1940 proof and anticommuting integration rules.", "url": "https://en.wikipedia.org/wiki/Spin%E2%80%93statistics_theorem"},
+        ],
     },
     {
         "id": "stop-12",
@@ -472,16 +863,48 @@ STOPS_PART1 = [
         "plate_id": "p09",
         "lab_id": "feynman",
         "title": "Massless Spin-1, Gauge Redundancy, Photon Propagator & Ward Identity",
-        "plain_hook": "Try quantizing Maxwell’s Lagrangian L = −¼F_{μν}F^{μν} directly: A_0 has NO time derivative (π⁰ = ∂L/∂Ȧ_0 = 0!), the kinetic matrix p²η^{μν} − p^μ p^ν is non-invertible (zero determinant!), and η_{00} creates negative-norm timelike photon ghosts! Matthew Schwartz shows how gauge invariance saves everything: adding gauge-fixing −(∂·A)²/(2ξ) makes the propagator invertible while the Ward identity k_μ M^μ = 0 kills all unphysical polarizations!",
-        "book_merge": "Merged Schwartz Ch. 8 (brilliant bottom-up derivation of gauge invariance from massless spin-1 Lorentz transformation of ε_μ(p)) with Tong Ch. 6 and Peskin §9.4 (Faddeev–Popov R_ξ photon propagator).",
+        "digest": [
+            "Explains why gauge invariance is NOT an arbitrary postulate: stuffing 2 massless photon helicities (±1) into a 4-vector A_μ(x) forces A_μ → A_μ + ∂_μ α, gauge fixing, and Ward identities k_μ M^μ = 0.",
+            "Merges Schwartz Ch. 8 (bottom-up derivation of gauge redundancy from Lorentz boosts) with Tong Ch. 6 and Peskin §9.4 (R_ξ photon propagator).",
+        ],
+        "prereqs": [{"stop": "stop-03", "label": "Stop 03 · Massless Helicity ±1"}, {"stop": "stop-06", "label": "Stop 06 · Path Integrals"}],
+        "history": {
+            "era": "1918–1950 · ZÜRICH, DUBLIN & OXFORD",
+            "headline": "Hermann Weyl guessed the right symmetry for the wrong reason—and John Ward turned it into unitarity",
+            "story": "In 1918, Hermann Weyl tried unifying gravity and electromagnetism by letting ruler lengths ('Eich' = gauge) rescale locally; Einstein immediately pointed out clocks would depend on their history. After quantum mechanics arrived, Fock, London, and Weyl (1929) realized local phase shifts ψ → e^{−ieα(x)}ψ work flawlessly! In 1950, John Clive Ward proved in a half-page letter that gauge invariance forces unphysical photon polarizations to decouple from every QED process.",
+        },
+        "subtopics": [
+            {
+                "num": "12.1",
+                "title": "The 4-vector photon crisis: zero kinetic determinant & negative-norm A_0 ghosts",
+                "body": r"In Maxwell's \(\mathcal{L} = -\frac{1}{4}F_{\mu\nu}F^{\mu\nu}\), \(A_0\) has no time derivative (\(\dot{A}_0\) cancels out of \(F_{0i}\)), the momentum-space kinetic matrix \(q^2\eta^{\mu\nu} - q^\mu q^\nu\) annihilates \(q_\nu\) (zero determinant—non-invertible!), and \(\eta_{00}\) has the opposite sign to \(\eta_{ii}\), threatening negative-probability timelike photons!",
+                "hist_note": "Gupta and Bleuler (1950) first tamed negative-norm photons canonically before path-integral gauge fixing streamlined the proof.",
+            },
+            {
+                "num": "12.2",
+                "title": "Lorentz boosts shift ε^μ(k) → ε^μ + c k^μ, forcing the Ward identity",
+                "body": r"As shown in Stop 03, a massless spin-1 photon has only 2 transverse polarization vectors \(\epsilon_\mu^{(\pm)}(k)\). Under a Lorentz boost, \(\epsilon_\mu(k)\) picks up a longitudinal piece proportional to \(k_\mu\)! Therefore \(\mathcal{M} = \epsilon_\mu(k)\mathcal{M}^\mu(k)\) is Lorentz-invariant ONLY IF \(k_\mu\mathcal{M}^\mu(k) = 0\), which requires \(A_\mu\) to couple to a conserved current via \(D_\mu = \partial_\mu + ieQ A_\mu\).",
+                "hist_note": "Matthew Schwartz Ch. 8 makes this bottom-up argument the centerpiece of modern spin-1 QFT.",
+            },
+            {
+                "num": "12.3",
+                "title": "R_ξ gauge fixing slices gauge orbits cleanly while ξ cancels in observables",
+                "body": r"In the path integral \(\int\mathcal{D}A_\mu\), integrating along infinite gauge orbits \(A_\mu + \partial_\mu\alpha\) overcounts identical physics. Adding \(-\frac{1}{2\xi}(\partial_\mu A^\mu)^2\) slices each orbit once and makes the photon propagator invertible for any \(\xi\) (e.g. Feynman gauge \(\xi = 1\)), while \(k_\mu\mathcal{M}^\mu = 0\) guarantees all \(\xi\)-dependence drops out of physical cross sections!",
+                "hist_note": "Keeping ξ symbolic in loop calculations is a built-in algebraic lie detector: if ξ doesn't cancel at the end, you dropped a diagram!",
+            },
+        ],
         "eq_title": "Maxwell + R_ξ Gauge-Fixed Lagrangian, Photon Propagator & Ward Identity",
         "eq_west": r"\mathcal{L} = -\tfrac{1}{4}F_{\mu\nu}F^{\mu\nu} - \frac{1}{2\xi}(\partial_\mu A^\mu)^2, \qquad D_F^{\mu\nu}(q) = \frac{-i}{q^2+i\epsilon}\!\left(\eta^{\mu\nu} - (1-\xi)\frac{q^\mu q^\nu}{q^2}\right), \qquad k_\mu\mathcal{M}^\mu(k) = 0",
         "eq_east": r"\mathcal{L} = -\tfrac{1}{4}F_{\mu\nu}F^{\mu\nu} - \frac{1}{2\xi}(\partial_\mu A^\mu)^2, \qquad D_F^{\mu\nu}(q) = \frac{-i}{q^2-i\epsilon}\!\left(\eta^{\mu\nu} - (1-\xi)\frac{q^\mu q^\nu}{q^2}\right), \qquad k_\mu\mathcal{M}^\mu(k) = 0",
         "eq_plain_read": "Gauge-fixing picks one slice per gauge orbit so the photon propagator exists for any parameter ξ, and current conservation ∂_μ j^μ = 0 guarantees every ξ-dependent term drops out of physical observables!",
-        "eq_terms": [
-            (r"F_{\mu\nu} = \partial_\mu A_\nu - \partial_\nu A_\mu", "[E]^2", "Gauge-invariant electromagnetic field strength tensor (E_i = F_{0i}, B_i = −½ε_{ijk}F_{jk})."),
-            (r"\xi", "Gauge dial", "ξ = 1 is Feynman gauge (−iη^{μν}/q², simplest for loops!); ξ = 0 is Landau gauge (strictly transverse)."),
-            (r"k_\mu \mathcal{M}^\mu = 0", "Ward identity", "Replacing an external photon polarization ε_μ(k) with its momentum k_μ gives ZERO—proving longitudinal/timelike photons decouple!"),
+        "symbol_rows": [
+            {"sym_id": "sym-f-abelian", "plain": "Gauge-invariant field strength F_{μν} = ∂_μ A_ν − ∂_ν A_μ (−¼F^2 = ½(E⃗^2 − B⃗^2))."},
+            {"sym_id": "sym-gauge-a", "plain": "4-vector photon potential carrying 2 physical transverse states plus gauge redundancy."},
+            {"sym_id": "sym-xi-gauge", "plain": "Arbitrary R_ξ gauge-fixing parameter (ξ = 1 Feynman gauge; ξ = 0 Landau gauge)."},
+            {"sym_id": "sym-photon-prop", "plain": "Invertible virtual photon propagator carrying 4-momentum transfer q^μ."},
+            {"sym_id": "sym-eta-metric", "plain": "Minkowski metric tensor contracting Lorentz vector indices μ, ν."},
+            {"sym_id": "sym-ieps", "plain": "Feynman causal pole shift on massless photon pole q^2 = 0."},
+            {"sym_id": "sym-inv-amp", "west": r"k_\mu\mathcal{M}^\mu(k) = 0", "east": r"k_\mu\mathcal{M}^\mu(k) = 0", "name": "On-shell QED Ward identity", "plain": "Replacing external photon polarization ε_μ(k) by its 4-momentum k_μ yields exact zero!"},
         ],
         "grad_derivation": [
             r"1. Under a Lorentz boost \(\Lambda\), a transverse polarization vector \(\epsilon^\mu(p) = (0,\vec{\epsilon})\) with \(\vec{p}\cdot\vec{\epsilon}=0\) picks up a longitudinal piece: \(\Lambda^\mu{}_\nu\epsilon^\nu \to \epsilon'^\mu + c\,p'^\mu\)! Thus \(\mathcal{M} = \epsilon_\mu(k)\mathcal{M}^\mu(k)\) is Lorentz invariant ONLY IF shifting \(\epsilon_\mu \to \epsilon_\mu + \alpha k_\mu\) leaves \(\mathcal{M}\) unchanged, i.e., \(k_\mu\mathcal{M}^\mu = 0\)!",
@@ -492,18 +915,23 @@ STOPS_PART1 = [
         "upgraded": ["dof", "sym", "lag", "prop", "vert"],
         "board": {
             "dof": "4-vector A_μ(x) reduced by gauge redundancy to 2 transverse helicities λ = ±1",
-            "sym": "Local Abelian U(1)_em: ψ → e^{−ieQα(x)}ψ, A_μ → A_μ + ∂_μ α(x)",
+            "sym": "Local Abelian U(1)_em gauge invariance: ψ → e^{−ieQα(x)}ψ, A_μ → A_μ + ∂_μ α(x)",
             "lag": "L_QED = −¼F_{μν}F^{μν} + ψ̄(iγ^μ D_μ − m)ψ − (∂·A)²/(2ξ)",
-            "prop": "Feynman gauge (ξ=1): −iη_{μν} / (q² + iε)",
-            "vert": "Universal QED vertex: −ieQ γ^μ",
-            "rg": "Ward–Takahashi identity forces Z_1 = Z_2 → charge renormalization depends ONLY on photon Z_3!",
-            "vac": "Unbroken U(1)_em → strictly m_γ = 0 (< 10^{−18} eV experimentally!)",
-            "obs": "Repulsive Coulomb force between like charges (spin-1 mediator flips sign vs spin-0 attraction!)",
+            "prop": "Photon D_F^{μν}(q) = −i η^{μν} / (q² + iε) in Feynman gauge ξ = 1",
+            "vert": "Universal minimal QED vertex: −ieQ γ^μ (couples identically to e, μ, τ, quarks!)",
+            "rg": "Ward identity Z_1 = Z_2 guarantees charge universality is preserved by loops!",
+            "vac": "Massless Coulomb phase V(r) = −α / r (photon mass m_γ < 10^{−18} eV experimentally!)",
+            "obs": "Exact charge conservation & independence of physical cross sections from gauge parameter ξ",
         },
         "exercise": {
-            "prompt": "Why do like charges REPEL via spin-1 photon exchange (−iη_{μν}/q²), whereas identical masses ATTRACT via spin-0 scalar exchange (+i/q²)? Track the signs for static fermions!",
-            "hint": "Compare the 00-component of the photon propagator (−iη_{00}/q² = −i/(−q⃗²) = +i/|q⃗|²) with the scalar propagator (+i/(−q⃗²) = −i/|q⃗|²) at q⁰ = 0.",
-            "solution": r"For static heavy fermions, \(\bar{u}\gamma^0 u = u^\dagger u > 0\) while \(\bar{u}\gamma^i u \approx 0\), so only the \(\mu=\nu=0\) timelike virtual photon contributes! In West Coast metric (\(\eta_{00}=+1, q^2 = -|\vec{q}|^2\)): Scalar exchange gives \((-ig)^2 \frac{+i}{-|\vec{q}|^2} = +\frac{ig^2}{|\vec{q}|^2} \equiv -i\tilde{V}_{\text{scalar}} \implies V(r) = -\frac{g^2}{4\pi r} < 0\) (attractive!). Vector exchange has an extra minus sign in \(-i\eta_{00}/q^2\): \((-ie)^2 \frac{-i(+1)}{-|\vec{q}|^2} = -\frac{ie^2}{|\vec{q}|^2} \equiv -i\tilde{V}_{\text{EM}} \implies V(r) = +\frac{e^2}{4\pi r} > 0\) (repulsive for like charges!).",
+            "prompt": "Verify explicitly that the momentum-space kinetic operator K_{μν}(q) = −q² η_{μν} + (1 − 1/ξ) q_μ q_ν and the propagator i D_F^{νρ}(q) = [η^{νρ} − (1 − ξ) q^ν q^ρ / q²] / (−q²) multiply to δ_μ^ρ.",
+            "hint": "Expand the product of the two brackets and use q_μ q^ν = q² when contracted with q_ν.",
+            "solution": r"Multiply \(\big[-q^2\eta_{\mu\nu} + (1 - \xi^{-1})q_\mu q_\nu\big]\frac{1}{-q^2}\big[\eta^{\nu\rho} - (1-\xi)\frac{q^\nu q^\rho}{q^2}\big] = \delta_\mu^\rho - (1-\xi)\frac{q_\mu q^\rho}{q^2} - (1 - \xi^{-1})\frac{q_\mu q^\rho}{q^2} + (1 - \xi^{-1})(1-\xi)\frac{q_\mu q^\rho (q_\nu q^\nu)}{q^4}\). Using \(q_\nu q^\nu = q^2\), the coefficient of \(\frac{q_\mu q^\rho}{q^2}\) is \(-(1-\xi) - (1-\xi^{-1}) + (1 - \xi - \xi^{-1} + 1) = -1 + \xi - 1 + \xi^{-1} + 2 - \xi - \xi^{-1} = 0\)! Only \(\delta_\mu^\rho\) survives!",
         },
+        "readings": [
+            {"badge": "Free PDF · Tong Ch.6", "title": "David Tong QFT Ch. 6.1–6.3: Quantizing the Electromagnetic Field", "why": "Walks through Lorenz/Coulomb gauges, Gupta–Bleuler, and photon propagators.", "url": "https://www.damtp.cam.ac.uk/user/tong/qft/six.pdf"},
+            {"badge": "Free PDF · Srednicki Ch.54–57", "title": "Mark Srednicki QFT Draft (Ch. 54–57: Photons, Path Integrals & Ward Identities)", "why": "Clean Faddeev–Popov R_ξ path-integral derivation for Abelian photons.", "url": "https://web.physics.ucsb.edu/~mark/ms-qft-DRAFT.pdf"},
+            {"badge": "Wiki", "title": "Ward–Takahashi Identity & Gauge Fixing", "why": "Summary of how current conservation enforces k_μ M^μ = 0.", "url": "https://en.wikipedia.org/wiki/Ward%E2%80%93Takahashi_identity"},
+        ],
     },
 ]

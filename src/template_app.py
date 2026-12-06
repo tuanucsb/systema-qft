@@ -1,28 +1,61 @@
 # -*- coding: utf-8 -*-
-"""Renders the complete standalone HTML edition of Systema Camporum (Graduate QFT & The Standard Model)."""
+"""Renders the v2 HTML edition of Systema Camporum (Variant A Guided Spine, Local Vendored KaTeX, Command-Palette Search, Singleton Popover & Print Cheat-Sheet)."""
 import html
 import json
 from src.template_css import APP_CSS
-from src.template_js import APP_JS
 
 
 def esc(s: str) -> str:
     return html.escape(str(s), quote=True)
 
 
-def render_app(acts, lanes, floors, traps, spec_rows, threads, stops, equations, tree_nodes, myths, ledger, books, plates) -> str:
+def render_app(
+    acts,
+    lanes,
+    floors,
+    traps,
+    spec_rows,
+    threads,
+    three_doors,
+    view_guides,
+    lab_guides,
+    symbols_registry,
+    glossary_terms,
+    stops,
+    equations,
+    tree_nodes,
+    myths,
+    ledger,
+    books,
+    plates,
+) -> str:
     plates_by_id = {p["id"]: p for p in plates}
     acts_by_id = {a["id"]: a for a in acts}
 
-    # 1. Five Floors buttons (DOM order 1..5, visually stacked ground-up via column-reverse!)
+    # 0. Three-Door "Start By Your Goal" Onboarding Strip
+    doors_html = ""
+    for dr in three_doors:
+        doors_html += (
+            f'<button type="button" class="goal-door" style="border-block-start:4px solid {dr["color"]};" '
+            f'onclick="switchView(\'{dr["view"]}\', \'{dr["sub"]}\', true)">'
+            f'<div>'
+            f'<span class="eyebrow" style="color:{dr["color"]};">{esc(dr["tag"])}</span>'
+            f'<h2 style="font-size:19px;margin-block-end:6px;">{esc(dr["title"])}</h2>'
+            f'<p>{esc(dr["body"])}</p>'
+            f'</div>'
+            f'<span style="font-family:var(--mono);font-size:12.5px;font-weight:700;color:{dr["color"]};">{esc(dr["cta"])}</span>'
+            f'</button>'
+        )
+
+    # 1. Five Floors buttons (DOM order 1..5, visually stacked ground-up via column-reverse)
     floors_btns_html = ""
     for i, fl in enumerate(floors):
         pr = "true" if i == 0 else "false"
         floors_btns_html += (
             f'<button type="button" class="floor-btn" data-floor="{i}" aria-pressed="{pr}" style="--fc:{fl["color"]}" onclick="selectFloor({i})">'
             f'<span class="floor-bar" aria-hidden="true"></span>'
-            f'<span><strong style="display:block;font-size:16px;margin-block-end:2px;">{esc(fl["name"])}</strong>'
-            f'<span style="font-size:14px;color:var(--ink-2);">{esc(fl["one_line"])}</span></span>'
+            f'<span><strong style="display:block;font-size:16.5px;margin-block-end:2px;">{esc(fl["name"])}</strong>'
+            f'<span style="font-size:15px;color:var(--ink-2);">{esc(fl["one_line"])}</span></span>'
             f'<span style="font-family:var(--mono);font-size:12px;color:var(--ink-3);white-space:nowrap;">{esc(fl["badge"])}</span>'
             f'</button>'
         )
@@ -34,8 +67,8 @@ def render_app(acts, lanes, floors, traps, spec_rows, threads, stops, equations,
             f'<article class="trap-quiz-card">'
             f'<div>'
             f'<span class="pill-tag"><strong style="color:var(--c-crisis);">{esc(tr["num"])}</strong> {esc(tr["tag"])}</span>'
-            f'<h3 style="font-size:17.5px;margin-block-end:6px;">{esc(tr["title"])}</h3>'
-            f'<p style="font-size:14px;color:var(--ink-2);">{esc(tr["q"])}</p>'
+            f'<h3 style="font-size:18px;margin-block-end:6px;">{esc(tr["title"])}</h3>'
+            f'<p style="font-size:15px;color:var(--ink-2);">{esc(tr["q"])}</p>'
             f'</div>'
             f'<div>'
             f'<div class="quiz-choices">'
@@ -66,7 +99,7 @@ def render_app(acts, lanes, floors, traps, spec_rows, threads, stops, equations,
         pr = "true" if i == 0 else "false"
         threads_btns_html += (
             f'<button type="button" class="thread-btn" data-thread="{i}" aria-pressed="{pr}" onclick="selectThread({i})">'
-            f'<span style="display:block;font-family:var(--mono);font-size:11.5px;color:var(--ink-3);margin-block-end:3px;">{esc(th["tag"])}</span>'
+            f'<span style="display:block;font-family:var(--mono);font-size:12px;color:var(--ink-3);margin-block-end:3px;">{esc(th["tag"])}</span>'
             f'{esc(th["q"])}</button>'
         )
 
@@ -76,8 +109,8 @@ def render_app(acts, lanes, floors, traps, spec_rows, threads, stops, equations,
         pr = "true" if i == 0 else "false"
         act_rail_html += (
             f'<button type="button" class="act-pill" data-act="{ac["id"]}" aria-pressed="{pr}" style="--ac:{ac["color"]}" onclick="jumpActFirstStop(\'{ac["id"]}\')">'
-            f'<span style="display:block;font-family:var(--mono);font-size:11.5px;font-weight:800;color:{ac["color"]};">Act {ac["roman"]} · {esc(ac["stops_span"])}</span>'
-            f'<strong style="font-size:12.5px;">{esc(ac["name"])}</strong></button>'
+            f'<span style="display:block;font-family:var(--mono);font-size:12px;font-weight:700;color:{ac["color"]};">Act {ac["roman"]} · {esc(ac["stops_span"])}</span>'
+            f'<strong style="font-size:13.5px;">{esc(ac["name"])}</strong></button>'
         )
 
     stop_dots_html = ""
@@ -87,7 +120,7 @@ def render_app(acts, lanes, floors, traps, spec_rows, threads, stops, equations,
         cr_cls = " is-crisis" if st["crisis_flag"] else ""
         stop_dots_html += (
             f'<button type="button" class="stop-dot{cr_cls}" data-sidx="{idx}"{cur} style="--sc:{ac["color"]}" '
-            f'title="Stop {st["num"]}: {esc(st["title"])}" onclick="goToStop({idx})">{st["num"]:02d}</button>'
+            f'title="Stop {st["num"]:02d}: {esc(st["title"])}" onclick="goToStop({idx})">{st["num"]:02d}</button>'
         )
 
     stairs_html = ""
@@ -100,17 +133,17 @@ def render_app(acts, lanes, floors, traps, spec_rows, threads, stops, equations,
             cards += (
                 f'<article class="eq-meta-box" style="cursor:pointer;border-color:color-mix(in srgb, {ac["color"]} 35%, var(--line));" onclick="goToStop({s_idx})">'
                 f'<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-block-end:4px;">'
-                f'<span style="font-family:var(--mono);font-size:12px;font-weight:800;color:{ac["color"]};">Stop {s["num"]:02d}</span>'
+                f'<span style="font-family:var(--mono);font-size:12px;font-weight:700;color:{ac["color"]};">Stop {s["num"]:02d} · {esc(s["history"]["era"].split("·")[0].strip())}</span>'
                 f'{cr_badge}</div>'
-                f'<strong style="display:block;font-size:15px;margin-block-end:4px;">{esc(s["title"])}</strong>'
-                f'<p style="font-size:13px;color:var(--ink-2);margin:0;">{esc(s["eq_plain_read"])}</p>'
+                f'<strong style="display:block;font-size:16px;margin-block-end:4px;">{esc(s["title"])}</strong>'
+                f'<p style="font-size:15px;color:var(--ink-2);margin:0;">{esc(s["digest"][0])}</p>'
                 f'</article>'
             )
         stairs_html += (
             f'<div class="sec-card" style="border-block-start:4px solid {ac["color"]};">'
             f'<span class="eyebrow" style="color:{ac["color"]};">Act {ac["roman"]} · {esc(ac["stops_span"])} · {esc(ac["lead_books"])}</span>'
             f'<h3 style="font-size:22px;margin-block-end:4px;">{esc(ac["name"])}</h3>'
-            f'<p style="color:var(--ink-2);font-size:14.5px;margin-block-end:14px;">{esc(ac["summary"])}</p>'
+            f'<p style="color:var(--ink-2);font-size:15.5px;margin-block-end:14px;">{esc(ac["summary"])}</p>'
             f'<div class="cards-3">{cards}</div>'
             f'</div>'
         )
@@ -126,7 +159,7 @@ def render_app(acts, lanes, floors, traps, spec_rows, threads, stops, equations,
             f'<span>{esc(eq["title"].split("(")[0].strip())}</span></button>'
         )
 
-    # 7. How We Know: 10 Myths & Sign Traps + Empirical Table + 6 Books + 12 Vector Plates
+    # 7. How We Know: 10 Myths & Sign Traps + Empirical Table + 6 Books + 12 Deduplicated Vector Plates
     myths_html = ""
     for m in myths:
         myths_html += (
@@ -135,9 +168,9 @@ def render_app(acts, lanes, floors, traps, spec_rows, threads, stops, equations,
             f'<span class="pill-tag" style="margin:0;color:var(--c-crisis);">Trap #{m["num"]:02d} · {esc(m["cat"])}</span>'
             f'<button type="button" class="tool-pill" onclick="switchView(\'journey\', \'{m["stop"]}\', true)">{m["stop"].upper()} →</button>'
             f'</div>'
-            f'<p style="font-weight:800;font-size:15.5px;color:var(--c-crisis);margin-block-end:6px;">{esc(m["myth"])}</p>'
-            f'<p style="font-weight:700;font-size:14.5px;color:var(--c-act2);margin-block-end:6px;">✓ QFT Reality: {esc(m["truth"])}</p>'
-            f'<p style="font-size:13.5px;color:var(--ink-2);margin:0;">{esc(m["detail"])}</p>'
+            f'<p style="font-weight:800;font-size:16px;color:var(--c-crisis);margin-block-end:6px;">{esc(m["myth"])}</p>'
+            f'<p style="font-weight:700;font-size:15.5px;color:var(--c-act2);margin-block-end:6px;">QFT Reality: {esc(m["truth"])}</p>'
+            f'<p style="font-size:15px;color:var(--ink-2);margin:0;">{esc(m["detail"])}</p>'
             f'</article>'
         )
 
@@ -158,7 +191,7 @@ def render_app(acts, lanes, floors, traps, spec_rows, threads, stops, equations,
     for bk in books:
         extra_link = ""
         if "url2" in bk:
-            extra_link = f' <a class="tool-pill" href="{esc(bk["url2"])}" target="_blank" rel="noopener noreferrer">Standard Model Notes PDF ↗</a>'
+            extra_link = f' <a class="reading-pill" href="{esc(bk["url2"])}" target="_blank" rel="noopener noreferrer"><span class="reading-badge">Free PDF</span> Standard Model Notes ↗</a>'
         books_html += (
             f'<article class="sec-card" style="margin-block-end:0;padding:20px;border-block-start:4px solid {bk["color"]};">'
             f'<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-block-end:6px;">'
@@ -167,9 +200,9 @@ def render_app(acts, lanes, floors, traps, spec_rows, threads, stops, equations,
             f'</div>'
             f'<h3 style="font-size:19px;margin-block-end:4px;">{esc(bk["title"])}</h3>'
             f'<p style="font-family:var(--mono);font-size:12.5px;color:var(--ink-3);margin-block-end:8px;">{esc(bk["author"])}</p>'
-            f'<p style="font-size:14px;color:var(--ink-2);margin-block-end:12px;"><strong>What we took for Systema Camporum:</strong> {esc(bk["best_for"])}</p>'
+            f'<p style="font-size:15px;color:var(--ink-2);margin-block-end:12px;"><strong>What we took for Systema Camporum:</strong> {esc(bk["best_for"])}</p>'
             f'<div style="display:flex;flex-wrap:wrap;gap:8px;">'
-            f'<a class="tool-pill" href="{esc(bk["url"])}" target="_blank" rel="noopener noreferrer">Open Official Resource / PDF ↗</a>'
+            f'<a class="reading-pill" href="{esc(bk["url"])}" target="_blank" rel="noopener noreferrer"><span class="reading-badge">Source</span> Open Official Resource / PDF ↗</a>'
             f'{extra_link}</div></article>'
         )
 
@@ -183,22 +216,34 @@ def render_app(acts, lanes, floors, traps, spec_rows, threads, stops, equations,
             f'<h3 style="font-size:19px;margin:0;">{esc(p["title"])}</h3></div>'
             f'<a class="tool-pill" href="{esc(svg_href)}" download="{esc(p["slug"])}.svg">Download Print SVG ↓</a>'
             f'</div>'
-            f'<div class="plate-svg-wrap">{p["svg"]}</div>'
-            f'<figcaption style="font-size:14px;color:var(--ink-2);margin-block-start:8px;">{esc(p["say"])}</figcaption>'
+            f'<div class="plate-svg-wrap" id="plate-store-{esc(p["id"])}">{p["svg"]}</div>'
+            f'<figcaption style="font-size:15px;color:var(--ink-2);margin-block-start:8px;">{esc(p["say"])}</figcaption>'
             f'</figure>'
         )
 
-    payload = json.dumps({
-        "acts": acts,
-        "lanes": lanes,
-        "floors": floors,
-        "traps": traps,
-        "threads": threads,
-        "stops": stops,
-        "equations": equations,
-        "tree": tree_nodes,
-        "plates": plates,
-    }, ensure_ascii=False)
+    # Deduplicate SVGs: omit raw SVG strings from #sc-data JSON (~140 KB saved!)
+    plates_meta = [
+        {"id": p["id"], "slug": p["slug"], "act": p["act"], "title": p["title"], "say": p["say"]}
+        for p in plates
+    ]
+
+    payload = json.dumps(
+        {
+            "acts": acts,
+            "lanes": lanes,
+            "floors": floors,
+            "traps": traps,
+            "threads": threads,
+            "labGuides": lab_guides,
+            "symbols": symbols_registry,
+            "glossary": glossary_terms,
+            "stops": stops,
+            "equations": equations,
+            "tree": tree_nodes,
+            "plates": plates_meta,
+        },
+        ensure_ascii=False,
+    )
 
     return f"""<!doctype html>
 <html lang="en">
@@ -212,16 +257,16 @@ def render_app(acts, lanes, floors, traps, spec_rows, threads, stops, equations,
     }} catch (e) {{}}
   </script>
   <title>Systema Camporum · Graduate Quantum Field Theory &amp; The Standard Model</title>
-  <meta name="description" content="A Systema Intelligentiae step-by-step architecture for mastering graduate Quantum Field Theory and the Standard Model—merging Tong, Schwartz, Srednicki, Peskin &amp; Schroeder, and Weinberg.">
+  <meta name="description" content="A Systema Intelligentiae step-by-step graduate QFT learning system merging Tong, Schwartz, Srednicki, Peskin &amp; Schroeder, and Weinberg—with inline glossary popovers, historical context, complete symbol tables, and free PDFs.">
   <meta property="og:title" content="Systema Camporum · Graduate QFT &amp; The Standard Model">
-  <meta property="og:description" content="24 step-by-step graduate lessons, 10 interactive decoded equations, live (+−−−) ↔ (−+++) metric translator, 8-part repeating field board, and 5 physics simulators.">
+  <meta property="og:description" content="24 guided graduate QFT lessons, inline glossary tooltips, historical context, complete symbol-by-symbol equation legends, live (+−−−) ↔ (−+++) metric translator, and 5 physics simulators.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://tuanucsb.github.io/systema-qft/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600..900;1,9..144,600..800&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400..800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="assets/katex/katex.min.css">
   <style>{APP_CSS}</style>
 </head>
 <body>
@@ -237,7 +282,7 @@ def render_app(acts, lanes, floors, traps, spec_rows, threads, stops, equations,
           <i style="background:var(--c-act7)"></i>
         </span>
         <span lang="la">Systema Camporum</span>
-        <span class="brand-sub">Grad QFT &amp; SM</span>
+        <span class="brand-sub">Grad QFT</span>
       </a>
 
       <nav class="site-nav" aria-label="Primary sections">
@@ -250,11 +295,14 @@ def render_app(acts, lanes, floors, traps, spec_rows, threads, stops, equations,
       </nav>
 
       <div class="head-tools">
-        <button type="button" id="metricBtn" class="tool-pill" aria-pressed="false" onclick="toggleMetric()" title="Toggle between West Coast (+---) and East Coast (-+++) metric conventions">
-          <span style="font-family:var(--mono);color:var(--c-act5);">(+ − − −)</span> <span>Tong / Schwartz</span>
+        <button type="button" id="searchOpenBtn" class="tool-pill" onclick="openSearchDialog('search')" aria-label="Search QFT terms, symbols, stops, and physicists (shortcut /)">
+          <span class="kbd-chip">/</span> <span class="tool-label-hide-sm">Search</span>
+        </button>
+        <button type="button" id="metricBtn" class="tool-pill" aria-pressed="false" onclick="toggleMetric()" title="Toggle equations and symbol tables between West Coast (+---) and East Coast (-+++) metric conventions">
+          <span style="font-family:var(--mono);color:var(--c-act5);">(+ − − −)</span> <span class="tool-label-hide-sm">Equations</span>
         </button>
         <button type="button" id="expertBtn" class="tool-pill" aria-pressed="false" onclick="toggleExpertMode()">
-          <span>Grad Proofs</span>
+          <span id="expertBtnLabel"><span class="tool-label-hide-sm">Grad </span>Proofs</span>
         </button>
         <button type="button" id="themeBtn" class="tool-pill" onclick="toggleColorScheme()" aria-label="Switch color scheme">
           <span id="themeBtnLabel">Dark</span>
@@ -265,9 +313,11 @@ def render_app(acts, lanes, floors, traps, spec_rows, threads, stops, equations,
 
   <main class="wrap">
     <!-- ================================================================
-         VIEW 1: OVERVIEW (5 FLOORS, 3 TRAPS, 8-PART SPEC TABLE, 6 THREADS)
+         VIEW 1: OVERVIEW (ORIENTATION, HERO, 3 DOORS, 5 FLOORS, TRAPS, BOARD, THREADS)
          ================================================================ -->
     <section id="view-overview">
+      <div class="orient-banner">{esc(view_guides["overview"])}</div>
+
       <div class="hero-grid">
         <div>
           <span class="eyebrow">Systema Intelligentiae Architecture · Graduate QFT &amp; Standard Model Synthesis</span>
@@ -282,20 +332,19 @@ def render_app(acts, lanes, floors, traps, spec_rows, threads, stops, equations,
           </div>
           <p class="lede">
             Graduate Quantum Field Theory often feels like drinking from a firehose of gamma matrices and sign conventions.
-            <strong lang="la">Systema Camporum</strong> merges the clearest intuition of <strong>Tong</strong>, the modern EFT vision of <strong>Schwartz</strong>, the path-integral modularity of <strong>Srednicki</strong>, the calculation craft of <strong>Peskin &amp; Schroeder</strong>, and the symmetry inevitability of <strong>Weinberg</strong> into one step-by-step system.
+            <strong lang="la">Systema Camporum</strong> merges the clearest intuition of <strong>Tong</strong>, the modern EFT vision of <strong>Schwartz</strong>, the path-integral modularity of <strong>Srednicki</strong>, the calculation craft of <strong>Peskin &amp; Schroeder</strong>, and the symmetry inevitability of <strong>Weinberg</strong> into one digestible, step-by-step system.
           </p>
           <div class="edition-ledger">
-            <span><strong>24</strong> Grad Curriculum Stops</span><span>·</span>
-            <span><strong>7</strong> Acts</span><span>·</span>
-            <span><strong>10</strong> Interactive Decoded Equations</span><span>·</span>
-            <span><strong>8-Part</strong> Repeating Field Board</span><span>·</span>
-            <span><strong>5</strong> Live Simulators</span><span>·</span>
-            <span><strong>Live</strong> (+−−−) ↔ (−+++) Switch</span>
+            <span><strong>24</strong> Guided Stops</span><span>·</span>
+            <span><strong>72</strong> Subtopics + History</span><span>·</span>
+            <span><strong>66</strong> Inline Tooltips</span><span>·</span>
+            <span><strong>10</strong> Decoded Equations</span><span>·</span>
+            <span><strong>5</strong> Live Labs</span><span>·</span>
+            <span><strong>Free</strong> Chapter PDFs</span>
           </div>
           <div class="cta-row">
             <button type="button" class="btn-primary" onclick="switchView('journey', 'stop-01', true)">Start Step-by-Step Journey (Stop 01) →</button>
-            <button type="button" class="btn-ghost" onclick="switchView('equations', 'eq-sm', true)">Decode the Equations →</button>
-            <button type="button" class="btn-ghost" onclick="switchView('labs', 'units', true)">Open 5 Physics Labs →</button>
+            <button type="button" class="btn-ghost" onclick="openSearchDialog('az')">Browse A–Z Glossary &amp; Physicists →</button>
             <button type="button" id="resumeStopBtn" class="tool-pill" hidden onclick="switchView('journey', null, true)"></button>
           </div>
         </div>
@@ -304,12 +353,17 @@ def render_app(acts, lanes, floors, traps, spec_rows, threads, stops, equations,
         </div>
       </div>
 
-      <!-- 5-FLOOR ARCHITECTURAL BUILDING (Read from Ground Floor 1 up to Floor 5!) -->
+      <!-- 3-DOOR "START BY YOUR GOAL" STRIP -->
+      <div class="goal-strip" role="group" aria-label="Start by your study goal">
+        {doors_html}
+      </div>
+
+      <!-- 5-FLOOR ARCHITECTURAL BUILDING -->
       <div class="sec-card">
         <span class="eyebrow">Principle 1 · One Architectural Spine Read from the Ground Up</span>
         <h2 style="font-size:26px;margin-block-end:4px;">Five floors of Quantum Field Theory: each floor solves what broke below</h2>
         <p style="color:var(--ink-2);max-width:76ch;">
-          Click any floor from Ground Floor 1 (Relativistic Causality) up to Floor 5 (The Standard Model). Notice how flipping the <strong>(+−−−) / (−+++) Metric Switch</strong> in the top bar updates every equation automatically.
+          Click any floor from Ground Floor 1 (Relativistic Causality) up to Floor 5 (The Standard Model). Flipping the <strong>(+−−−) / (−+++) Equations</strong> switch in the top bar updates formulas and symbol legends live.
         </p>
         <div class="floors-building" role="group" aria-label="Five architectural floors of QFT">
           {floors_btns_html}
@@ -365,23 +419,26 @@ def render_app(acts, lanes, floors, traps, spec_rows, threads, stops, equations,
     </section>
 
     <!-- ================================================================
-         VIEW 2: 24-STOP GRADUATE JOURNEY (STOP-BY-STOP + STAIRCASE)
+         VIEW 2: 24-STOP GRADUATE JOURNEY (VARIANT A 6-BEAT GUIDED SPINE)
          ================================================================ -->
     <section id="view-journey" hidden>
-      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-block-end:14px;">
-        <div>
+      <div class="orient-banner">{esc(view_guides["journey"])}</div>
+
+      <div class="scrubber-bar">
+        <div class="journey-top-heading">
           <span class="eyebrow">Complete 2-Semester PhD / Graduate Core Sequence</span>
-          <h2 style="font-size:30px;margin:0;">7 Acts · 24 Step-by-Step Stops (Use ← / → Arrow Keys)</h2>
+          <h2 style="font-size:28px;margin:0;">7 Acts · 24 Guided Stops (Use ← / → Arrow Keys)</h2>
         </div>
-        <div style="display:flex;gap:8px;">
-          <button type="button" id="jmode-card" class="tool-pill" aria-pressed="true" onclick="setJourneyMode('card')">Stop-by-Stop Lesson</button>
-          <button type="button" id="jmode-stairs" class="tool-pill" aria-pressed="false" onclick="setJourneyMode('stairs')">7-Act Syllabus Map</button>
+        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+          <span id="progressCountBadge" class="pill-tag" style="margin:0;padding:5px 10px;">Completed: 0 / 24</span>
+          <button type="button" id="jmode-card" class="tool-pill" aria-pressed="true" onclick="setJourneyMode('card')">Lesson<span class="tool-label-hide-sm"> Spine</span></button>
+          <button type="button" id="jmode-stairs" class="tool-pill" aria-pressed="false" onclick="setJourneyMode('stairs')">Syllabus<span class="tool-label-hide-sm"> Map</span></button>
         </div>
       </div>
 
       <div id="journeyCardWrap">
         <div class="act-rail" role="group" aria-label="Jump to Act">{act_rail_html}</div>
-        <div class="stop-scrubber" role="group" aria-label="24 curriculum stops">{stop_dots_html}</div>
+        <div class="stop-scrubber" id="stopScrubber" role="group" aria-label="24 curriculum stops">{stop_dots_html}</div>
         <div id="stopCardMount" aria-live="polite"></div>
       </div>
 
@@ -391,14 +448,21 @@ def render_app(acts, lanes, floors, traps, spec_rows, threads, stops, equations,
     </section>
 
     <!-- ================================================================
-         VIEW 3: INTERACTIVE TERM-BY-TERM EQUATION DISSECTOR
+         VIEW 3: INTERACTIVE TERM-BY-TERM EQUATION DISSECTOR + PRINT BUTTON
          ================================================================ -->
     <section id="view-equations" hidden>
-      <span class="eyebrow">Equation Anatomy Workspace · Click Every Symbol &amp; Flip Metric Signatures Live</span>
-      <h2 style="font-size:30px;margin-block-end:6px;">10 Master Equations of QFT &amp; The Standard Model—Decoded Piece by Piece</h2>
-      <p style="color:var(--ink-2);max-width:78ch;margin-block-end:16px;">
-        Select any master equation below, then click each colored term to unpack its plain-English physical job, natural-units mass dimension <code>[E]^d</code>, suppressed Lorentz/spinor/color/weak indices, and how signs change between <strong>Tong/Schwartz/Peskin (+−−−)</strong> and <strong>Srednicki/Weinberg (−+++)</strong>.
-      </p>
+      <div class="orient-banner">{esc(view_guides["equations"])}</div>
+
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-block-end:12px;">
+        <div>
+          <span class="eyebrow">Equation Anatomy Workspace · Two-Way Chunk ↔ Symbol Row Highlighting</span>
+          <h2 style="font-size:28px;margin:0;">10 Master Equations of QFT &amp; The Standard Model</h2>
+        </div>
+        <button type="button" id="printEquationsBtn" class="btn-ghost no-print" onclick="printAllEquations()">
+          Print All 10 Equations &amp; Symbol Tables 🖨
+        </button>
+      </div>
+
       <div style="display:flex;flex-wrap:wrap;gap:8px;margin-block-end:18px;" role="group" aria-label="Select master equation">
         {eq_btns_html}
       </div>
@@ -406,26 +470,38 @@ def render_app(acts, lanes, floors, traps, spec_rows, threads, stops, equations,
     </section>
 
     <!-- ================================================================
-         VIEW 4: DEPENDENCY TREE OF QFT INVENTIONS (28 NODES × 8 LANES)
+         VIEW 4: DEPENDENCY TREE OF QFT INVENTIONS (28 NODES + MOBILE CARDS)
          ================================================================ -->
     <section id="view-tree" hidden>
-      <span class="eyebrow">Everything Rests on Something Older · 7 Acts × 8 Field Board Lanes</span>
-      <h2 style="font-size:30px;margin-block-end:6px;">Interactive Dependency Cladogram of Quantum Field Theory</h2>
-      <p style="color:var(--ink-2);max-width:78ch;margin-block-end:14px;">
-        Click any invention node on the map to trace what earlier concepts made it possible (<strong>← Rests On</strong>) and what advanced machinery it unlocks (<strong>→ Powers</strong>). Double-click a node for its modal dossier.
-      </p>
-      <div class="sec-card" style="padding:16px;">
-        <div id="treeSvgMount" class="plate-svg-wrap" style="overflow-x:auto;"></div>
+      <div class="orient-banner">{esc(view_guides["tree"])}</div>
+
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-block-end:12px;">
+        <div>
+          <span class="eyebrow">Everything Rests on Something Older · 7 Acts × 8 Field Board Lanes</span>
+          <h2 style="font-size:28px;margin:0;">Interactive Dependency Cladogram of Quantum Field Theory</h2>
+        </div>
+        <button type="button" id="treeToggleSvgBtn" class="tool-pill" aria-pressed="false" onclick="toggleTreeSvgMobile()">
+          View Full 980px Cladogram
+        </button>
       </div>
-      <div id="treeInspectorMount" class="sec-card" aria-live="polite"></div>
+
+      <div id="treeResponsiveWrap" class="tree-wrap-responsive">
+        <div class="sec-card tree-svg-card" style="padding:16px;">
+          <div id="treeSvgMount" class="plate-svg-wrap" style="overflow-x:auto;"></div>
+        </div>
+        <div id="treeCardsMount" class="tree-cards-wrap" role="region" aria-label="Act-grouped QFT dependency cards"></div>
+      </div>
+      <div id="treeInspectorMount" class="sec-card" aria-live="polite" style="margin-block-start:16px;"></div>
     </section>
 
     <!-- ================================================================
          VIEW 5: 5 LIVE INTERACTIVE PHYSICS SIMULATORS
          ================================================================ -->
     <section id="view-labs" hidden>
+      <div class="orient-banner">{esc(view_guides["labs"])}</div>
+
       <span class="eyebrow">Hands-On Mathematical Intuition · Manipulate Parameters in Real Time</span>
-      <h2 style="font-size:30px;margin-block-end:8px;">Five Live Graduate QFT &amp; Standard Model Laboratories</h2>
+      <h2 style="font-size:28px;margin-block-end:10px;">Five Live Graduate QFT &amp; Standard Model Laboratories</h2>
       <div class="labs-nav" role="group" aria-label="Select simulator">
         <button type="button" class="tool-pill lab-tab-btn" data-lab="units" aria-pressed="true" onclick="selectLab('units')">1 · EFT Power Counting [E]^d</button>
         <button type="button" class="tool-pill lab-tab-btn" data-lab="poles" aria-pressed="false" onclick="selectLab('poles')">2 · Complex p⁰ Poles &amp; Wick</button>
@@ -433,6 +509,7 @@ def render_app(acts, lanes, floors, traps, spec_rows, threads, stops, equations,
         <button type="button" class="tool-pill lab-tab-btn" data-lab="rg" aria-pressed="false" onclick="selectLab('rg')">4 · Running α_i(μ) &amp; Asymptotic Freedom</button>
         <button type="button" class="tool-pill lab-tab-btn" data-lab="higgs" aria-pressed="false" onclick="selectLab('higgs')">5 · Mexican-Hat Higgs &amp; N_c=3 Anomaly Audit</button>
       </div>
+      <div id="labOrientMount" class="orient-banner" style="background:var(--surface-2);"></div>
       <div class="sec-card" id="labMount" aria-live="polite"></div>
     </section>
 
@@ -440,11 +517,10 @@ def render_app(acts, lanes, floors, traps, spec_rows, threads, stops, equations,
          VIEW 6: HOW WE KNOW, 10 MYTHS/TRAPS, 6 MERGED BOOKS & 12 PLATES
          ================================================================ -->
     <section id="view-how" hidden>
+      <div class="orient-banner">{esc(view_guides["how"])}</div>
+
       <span class="eyebrow">Skeptics, Qualifying-Exam Guardrails &amp; Source Compendium</span>
-      <h2 style="font-size:30px;margin-block-end:6px;">How We Know QFT Works to 12 Decimal Places—and Where Every Book Shines</h2>
-      <p style="color:var(--ink-2);max-width:78ch;margin-block-end:20px;">
-        Cross-check empirical tests against world averages, inoculate yourself against the 10 most dangerous QFT misconceptions and minus-sign traps, and jump directly to the free PDF textbooks behind each module.
-      </p>
+      <h2 style="font-size:28px;margin-block-end:16px;">How We Know QFT Works to 12 Decimal Places—and Where Every Book Shines</h2>
 
       <!-- EMPIRICAL LEDGER -->
       <div class="sec-card">
@@ -481,13 +557,16 @@ def render_app(acts, lanes, floors, traps, spec_rows, threads, stops, equations,
         <div class="cards-2">{myths_html}</div>
       </div>
 
-      <!-- 12 PRINTABLE VECTOR PLATES -->
+      <!-- 12 PRINTABLE VECTOR PLATES (also serves as deduplicated in-DOM SVG store!) -->
       <div>
         <h3 style="font-size:24px;margin-block-end:12px;">4 · Complete Gallery of 12 Standalone Vector Plates (SVG)</h3>
         {plates_gallery_html}
       </div>
     </section>
   </main>
+
+  <!-- Dedicated Printable 10-Equation Cheat-Sheet Mount (populated on beforeprint / button click) -->
+  <section id="printAllEquations" class="print-only" aria-label="Printable 10 Master Equations and Symbol Tables"></section>
 
   <!-- Mobile Bottom Navigation Bar -->
   <nav class="mob-bar" aria-label="Mobile sections">
@@ -499,19 +578,36 @@ def render_app(acts, lanes, floors, traps, spec_rows, threads, stops, equations,
     <button type="button" class="mob-btn" data-nav-view="how" onclick="switchView('how', null, true)">How/PDFs</button>
   </nav>
 
-  <!-- Native Light-Dismiss Modal Dialog -->
+  <!-- Singleton Top-Layer Glossary & Physicist Popover -->
+  <div id="glossPopover" class="gloss-popover" popover="auto" role="tooltip"></div>
+
+  <!-- Native Command-Palette Search & A-Z Glossary Dialog -->
+  <dialog id="searchDialog" closedby="any" aria-labelledby="searchDialogTitle">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-block-end:10px;">
+      <h1 id="searchDialogTitle" style="font-size:21px;margin:0;">Search Stops, Equations, Symbols &amp; Physicists</h1>
+      <button type="button" class="tool-pill" onclick="document.getElementById('searchDialog').close()">Esc ✕</button>
+    </div>
+    <input id="searchInput" type="search" class="search-input" placeholder="Type off-shell, Ward identity, Schwinger, +iε, ghosts, CKM..." autocomplete="off" autofocus>
+    <div class="search-tabs" role="tablist" aria-label="Search or browse glossary">
+      <button type="button" id="stab-search" class="tool-pill" role="tab" aria-selected="true" aria-pressed="true" onclick="setSearchTab('search')">Instant Search</button>
+      <button type="button" id="stab-az" class="tool-pill" role="tab" aria-selected="false" aria-pressed="false" onclick="setSearchTab('az')">A–Z Glossary &amp; Physicists (66)</button>
+    </div>
+    <div id="searchResults" class="search-results" role="region" aria-live="polite"></div>
+  </dialog>
+
+  <!-- Native Light-Dismiss Tree Node Dossier Dialog -->
   <dialog id="nodeDialog" closedby="any" aria-labelledby="nodeDialogTitle">
     <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-block-end:10px;">
-      <h3 id="nodeDialogTitle" style="font-size:22px;margin:0;"></h3>
+      <h1 id="nodeDialogTitle" style="font-size:22px;margin:0;"></h1>
       <button type="button" class="tool-pill" onclick="document.getElementById('nodeDialog').close()">Close ✕</button>
     </div>
     <div id="nodeDialogBody"></div>
   </dialog>
 
   <script id="sc-data" type="application/json">{payload}</script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous" onload="if(window.__onKatexReady)window.__onKatexReady()"></script>
-  <script>{APP_JS}</script>
+  <script defer src="assets/katex/katex.min.js"></script>
+  <script defer src="assets/katex/contrib/auto-render.min.js"></script>
+  <script defer src="assets/app.js"></script>
 </body>
 </html>
 """
