@@ -13,7 +13,9 @@ import { createRequire } from 'node:module';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 
-const requireFromTank = createRequire('/Users/tuandinh/Scifi/world-tank-atlas/package.json');
+const requireFromTank = createRequire(
+  process.env.PLAYWRIGHT_PACKAGE_JSON || path.resolve(ROOT, '..', 'world-tank-atlas', 'package.json'),
+);
 const { chromium } = requireFromTank('playwright');
 
 const MIME = {

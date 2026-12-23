@@ -26,12 +26,12 @@ INLINE_MATH_RE = re.compile(r"\\\(([\s\S]*?)\\\)|\\\[([\s\S]*?)\\\]")
 
 
 def find_node_bin() -> str:
-    nvm_node = Path("/Users/tuandinh/.nvm/versions/node/v22.22.1/bin/node")
-    if nvm_node.exists():
-        return str(nvm_node)
     found = shutil.which("node")
     if found:
         return found
+    nvm_nodes = sorted((Path.home() / ".nvm" / "versions" / "node").glob("*/bin/node"))
+    if nvm_nodes:
+        return str(nvm_nodes[-1])
     raise RuntimeError("node binary not found for strict KaTeX validation")
 
 
